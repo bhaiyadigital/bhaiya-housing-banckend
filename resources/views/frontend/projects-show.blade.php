@@ -310,7 +310,7 @@
              </div>
          </section>
      @endif
-     <section class="relative z-10 w-full overflow-hidden" style="font-family:'Jost',sans-serif;">
+     {{-- <section class="relative z-10 w-full overflow-hidden" style="font-family:'Jost',sans-serif;">
 
          <!-- BG Image -->
          <div class="absolute inset-0" style="z-index:0;">
@@ -483,7 +483,7 @@
              </div>
          </div>
 
-     </section>
+     </section> --}}
 
 
      @if ($canSeeBody || $canSeeBody2)

@@ -188,7 +188,7 @@
         class="w-full rounded-lg border border-gray-300 px-3 py-2 text-sm text-gray-900 placeholder-gray-400 bg-white focus:outline-none focus:ring-2 focus:ring-[#0088CD]">
 </div>
 <div>
-    <label for="inquiry-estimate-budget" class="block text-sm font-medium text-gray-700 mb-1">Estimate Budget <span class="text-gray-400 text-xs">(optional)</span></label>
+    <label for="inquiry-estimate-budget" class="block text-sm font-medium text-gray-700 mb-1">Estimated Budget <span class="text-gray-400 text-xs">(optional)</span></label>
     <input id="inquiry-estimate-budget" name="estimate_budget" type="text"
         class="w-full rounded-lg border border-gray-300 px-3 py-2 text-sm text-gray-900 placeholder-gray-400 bg-white focus:outline-none focus:ring-2 focus:ring-[#0088CD]">
 </div>

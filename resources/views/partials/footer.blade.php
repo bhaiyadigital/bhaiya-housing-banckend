@@ -10,20 +10,24 @@
         text-decoration: none !important;
         transition: color 0.3s ease, padding-left 0.3s ease;
       }
+
       .mobile-nav-link:hover {
         color: #C0A46F !important;
         padding-left: 6px;
       }
+
       .mobile-corp-address,
       .mobile-corp-address *,
       .mobile-head-office-address,
       .mobile-head-office-address * {
-        color: #C0A46F !important; /* গোল্ডেন কালার */
+        color: #C0A46F !important;
+        /* গোল্ডেন কালার */
         font-size: 18px !important;
         font-weight: 300 !important;
         line-height: 1.7 !important;
         transition: color 0.3s ease;
       }
+
       .mobile-corp-address:hover,
       .mobile-corp-address:hover *,
       .mobile-head-office-address:hover,
@@ -41,6 +45,7 @@
         vertical-align: middle;
         transition: transform 0.3s ease, color 0.3s ease;
       }
+
       .mobile-social-link:hover svg,
       .mobile-social-link:hover i {
         color: #C0A46F !important;
@@ -50,6 +55,7 @@
 
     /* ─── ২. ডেস্কটপ ভিউ সিএসএস (প্রথম প্রম্পটের অরিজিনাল স্টাইল) ─── */
     @media (min-width: 1024px) {
+
       .desktop-corp-address,
       .desktop-corp-address *,
       .desktop-head-office-address,
@@ -57,15 +63,18 @@
         color: white !important;
         transition: color 0.3s ease;
       }
+
       .desktop-corp-address:hover,
       .desktop-corp-address:hover *,
       .desktop-head-office-address:hover,
       .desktop-head-office-address:hover * {
         color: #C0A46F !important;
       }
+
       .cc .text-sm {
         font-size: 17px !important;
       }
+
       .desktop-social-link svg,
       .desktop-social-link i {
         width: 20px !important;
@@ -269,7 +278,7 @@
         &copy; {{ date('Y') }} {{ $setting?->title ?? 'Bhaiya Housing Ltd.' }}
       </p>
       <p class="flex items-center gap-2 text-white text-xs font-light">
-    Design & Develop By  <a href="https://www.bhaiya.digital/" aria-label="link of bhaiya digital" target="_blank" rel="noopener noreferrer" class="text-white hover:text-[#C0A46F]">Bhaiya Digital</a>
+        Designed & Developed By <a href="https://www.bhaiya.digital/" aria-label="link of bhaiya digital" target="_blank" rel="noopener noreferrer" class="text-white hover:text-[#C0A46F]">Bhaiya Digital</a>
       </p>
     </div>
   </div>

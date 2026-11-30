@@ -1008,7 +1008,7 @@ font-size: clamp(150px, 14vw, 320px);                    font-weight:bolder;
             <h2 class="mb-10 md:mb-16 font-light leading-tight text-gray-900 scroll-move" data-axis="Y"
                 style="font-size: clamp(28px, 4.5vw, 64px);">
                 @php
-                    $partnerTitle = $partners->title ?? 'Be a partner, be a patron';
+                    $partnerTitle = $partners->title ?? 'Be a partner, Be a patron';
                     $titleParts = explode(',', $partnerTitle);
                 @endphp
 
