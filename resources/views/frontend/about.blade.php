@@ -37,7 +37,7 @@
                 .about-hero-content {
                     position: relative !important;
                     inset: auto !important;
-                    padding-top: 130px !important;
+                    padding-top: 175px !important;
                     padding-bottom: 32px !important;
                     justify-content: flex-start !important;
                 }
