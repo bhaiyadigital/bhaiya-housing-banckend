@@ -310,7 +310,8 @@
              </div>
          </section>
      @endif
-     {{-- <section class="relative z-10 w-full overflow-hidden" style="font-family:'Jost',sans-serif;">
+     @if (in_array(strtoupper((string) ($project->featured ?? '')), ['YES', '1', 'TRUE'], true))
+     <section class="relative z-10 w-full overflow-hidden" style="font-family:'Jost',sans-serif;">
 
          <!-- BG Image -->
          <div class="absolute inset-0" style="z-index:0;">
@@ -483,7 +484,8 @@
              </div>
          </div>
 
-     </section> --}}
+     </section>
+     @endif
 
 
      @if ($canSeeBody || $canSeeBody2)
