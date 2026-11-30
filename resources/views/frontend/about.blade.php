@@ -21,14 +21,29 @@
         }
     </style>
 
-    <section class="relative w-full"
+    <section class="about-hero relative w-full"
         style="min-height: 500px; height: clamp(400px, 45vw, 560px); margin: 0; padding: 0; left: 0; position: relative;">
         <img src="{{ asset($about->img_path ?? '') }}" alt="{{ $about->title ?? 'About' }}" width="1920" height="560"
             fetchpriority="high" loading="eager" decoding="async"
             class="absolute inset-0 w-full h-full object-cover object-center" />
         <div class="absolute inset-0 bg-black/55"></div>
 
-        <div class="container m-auto mx-auto absolute inset-0 flex flex-col justify-center p-4 md:p-0"
+        <style>
+            @media (max-width: 767px) {
+                .about-hero {
+                    height: auto !important;
+                }
+
+                .about-hero-content {
+                    position: relative !important;
+                    inset: auto !important;
+                    padding-top: 130px !important;
+                    padding-bottom: 32px !important;
+                    justify-content: flex-start !important;
+                }
+            }
+        </style>
+        <div class="about-hero-content container m-auto mx-auto absolute inset-0 flex flex-col justify-center p-4 md:p-0"
             style="padding-top: 88px;">
 
             <h1 data-aos="fade-up" data-aos-duration="1000" class="text-white leading-tight"
