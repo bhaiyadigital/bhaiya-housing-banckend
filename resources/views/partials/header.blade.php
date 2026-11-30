@@ -2,10 +2,9 @@
     <div id="top-ticker" class="fixed top-0 left-0 w-full z-[51] border-b border-black/10 bg-white py-1.5 md:py-2 px-3 md:px-4 text-center text-black text-xs leading-snug md:leading-normal md:text-base tracking-wide"
         style="font-family: 'Jost', sans-serif;">
         <p class="bh-ticker-text m-0">
-            <span class="md:hidden">We’re updating our website &amp; will be back soon! Urgent? Call</span>
-            <span class="hidden md:inline">We are currently updating some information on our website to serve you better. We’ll be back soon!
-            For urgent inquiries, please contact us at</span>
-            <a href="tel:+8801938886333" class="text-black font-semibold underline underline-offset-2 hover:opacity-70 transition-opacity">+880 1938-886333</a>
+            We are currently updating some information on our website to serve you better. We’ll be back soon!
+            For urgent inquiries, please contact us at
+            <a href="tel:+8801938886333" class="whitespace-nowrap text-black font-semibold underline underline-offset-2 hover:opacity-70 transition-opacity">+880 1938-886333</a>
         </p>
     </div>
 
