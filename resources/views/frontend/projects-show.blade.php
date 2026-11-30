@@ -310,7 +310,7 @@
              </div>
          </section>
      @endif
-     @if (in_array(strtoupper((string) ($project->featured ?? '')), ['YES', '1', 'TRUE'], true))
+     @if (in_array(strtoupper((string) ($extra['featured'] ?? $project->featured ?? '')), ['YES', '1', 'TRUE'], true))
      <section class="relative z-10 w-full overflow-hidden" style="font-family:'Jost',sans-serif;">
 
          <!-- BG Image -->
