@@ -23,12 +23,16 @@
      style="position: relative; z-index: 2;"></div>
 
  {{-- ── Top Bar ── --}}
+<style>
+    .contact-addr p, .contact-addr div { margin: 0 !important; padding: 0 !important; display: inline; }
+    .contact-addr { line-height: 1.4; }
+</style>
  <div class="w-full relative z-10 flex flex-col md:flex-row md:items-center gap-4 md:gap-6 py-8 md:py-0 md:h-40 px-6 sm:px-10 md:px-16 lg:px-[100px]"
      style="background:#152018;">
 
      <p class="text-white font-medium text-xl md:text-2xl md:mr-auto">Let's talk!</p>
 
-     <div class="flex flex-col sm:flex-row flex-wrap gap-4 md:gap-6">
+     <div class="flex flex-col sm:flex-row flex-wrap sm:items-center gap-4 md:gap-6">
 
          @if($setting?->body)
          <div class="flex items-center gap-2 text-white text-base md:text-xl font-light opacity-80">
@@ -36,7 +40,7 @@
                  <path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0118 0z" />
                  <circle cx="12" cy="10" r="3" />
              </svg>
-             <span>{!! $setting->body !!}</span>
+             <span class="contact-addr">{!! $setting->body !!}</span>
          </div>
          @endif
 
