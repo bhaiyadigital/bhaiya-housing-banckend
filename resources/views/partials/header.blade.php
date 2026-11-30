@@ -1,6 +1,32 @@
-<!-- ── Header ── -->
-<header id="site-header" class="fixed top-0 left-0 w-full z-50  py-4 md:py-6 p-4 md:p-0"
-    style="transition: transform 0.4s ease, background 0.4s ease; transform: translateZ(0); z-index: 50;">
+<!-- ── Top Announcement Ticker ── -->
+<div class="fixed top-0 left-0 w-full z-[51] border-b border-black/10 bg-white py-2 px-4 text-center text-black text-sm md:text-base tracking-wide"
+    style="font-family: 'Jost', sans-serif;">
+    <p class="bh-ticker-text m-0">
+        We are currently updating some information on our website to serve you better. We’ll be back soon!
+        For urgent inquiries, please contact us at
+        <a href="tel:+8801938886333" class="text-black font-semibold underline underline-offset-2 hover:opacity-70 transition-opacity">+880 1938-886333</a>
+    </p>
+</div>
+
+<style>
+    @keyframes bh-ticker-text-anim {
+        0% {
+            opacity: 0;
+            transform: translateY(-6px);
+        }
+        14%, 100% {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+    .bh-ticker-text {
+        animation: bh-ticker-text-anim 5s ease-out infinite;
+    }
+</style>
+
+    <!-- ── Header ── -->
+    <header id="site-header" class="fixed top-9 left-0 w-full z-50 py-4 md:py-6 p-4 md:p-0"
+        style="transition: transform 0.4s ease, background 0.4s ease; transform: translateZ(0); z-index: 50;">
     <div class="container  flex items-center justify-between mx-auto m-auto">
         <!-- Logo -->
         <a href="/" class="z-50 flex-shrink-0" aria-label="home page logo">
