@@ -350,7 +350,26 @@
                 try { return sessionStorage.getItem(DISMISS_KEY) === '1'; } catch (e) { return false; }
             }
 
+            // On mobile the ticker wraps to several lines, so its real height
+            // varies. Measure it (and the header) and cap the card so it
+            // never slides underneath them.
+            function fitInquiryCard() {
+                if (window.innerWidth >= 1024) {
+                    inquiryCard.style.maxHeight = '';
+                    return;
+                }
+                const ticker = document.querySelector('.bh-ticker-text');
+                const header = document.getElementById('site-header');
+                const tickerBottom = ticker && ticker.parentElement ? ticker.parentElement.getBoundingClientRect().bottom : 0;
+                const headerBottom = header ? header.getBoundingClientRect().bottom : 0;
+                const top = Math.max(tickerBottom, headerBottom, 0) + 8;
+                const bottomOffset = 96; // matches bottom-24
+                inquiryCard.style.maxHeight = Math.max(200, window.innerHeight - top - bottomOffset) + 'px';
+            }
+            window.addEventListener('resize', fitInquiryCard);
+
             function openInquiryCard() {
+                fitInquiryCard();
                 inquiryCard.classList.remove('hidden');
                 // reflow before animating in
                 requestAnimationFrame(() => {
