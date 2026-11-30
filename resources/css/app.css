@@ -604,6 +604,14 @@ body {
     padding: 10px 0;
 }
 
+/* Smaller menu links on mobile so "About Us", "Projects" etc. fit comfortably */
+@media (max-width: 767px) {
+    .header-menu-list {
+        font-size: 34px;
+        letter-spacing: -2px;
+    }
+}
+
 .main-hero-p {
     color: rgb(255, 255, 255);
     font-size: 1vw;

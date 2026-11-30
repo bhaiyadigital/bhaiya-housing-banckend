@@ -246,15 +246,18 @@
                 <!-- Side images row -->
                 <div class="grid grid-cols-2 gap-4 fade-in delay-2">
                     <!-- Image 1 -->
-                    <img src="{{ asset($extraImages[1] ?? '') }}" width="182" height="201" loading="lazy"
-                        alt="bhaiya housing appartment" decoding="async"
-                        class="img-shadow rounded-sm object-cover w-full h-[180px] sm:h-[220px]">
+                    @if (!empty($extraImages[1]))
+                        <img src="{{ asset($extraImages[1]) }}" width="182" height="201" loading="lazy"
+                            alt="bhaiya housing appartment" decoding="async"
+                            class="img-shadow rounded-sm object-cover w-full h-[180px] sm:h-[220px] {{ empty($extraImages[2]) ? 'col-span-2' : '' }}">
+                    @endif
 
-                    <!-- Image 2 -->
-                    <img src="{{ asset($extraImages[2] ?? '') }}" width="300" height="180" loading="lazy"
-                        decoding="async" alt="Bhaiya Housing interior or exterior detail"
-                        class="img-shadow rounded-sm object-cover w-full h-[180px] sm:h-[220px]"
-                        onerror="this.onerror=null; this.style.background='#cdc5bb'; this.removeAttribute('src');" />
+                    <!-- Image 2 (only when a third image has been uploaded) -->
+                    @if (!empty($extraImages[2]))
+                        <img src="{{ asset($extraImages[2]) }}" width="300" height="180" loading="lazy"
+                            decoding="async" alt="Bhaiya Housing interior or exterior detail"
+                            class="img-shadow rounded-sm object-cover w-full h-[180px] sm:h-[220px]" />
+                    @endif
                 </div>
 
                 <!-- Bottom image optimized -->
