@@ -38,10 +38,18 @@
 
                 {{-- Right: Meta --}}
                 <div class="mt-6 md:mt-0 space-y-3 text-left">
-                    @if($job->extra)
+                    @php
+                        // Department lives in body_4. Older entries kept it in `extra`; use that only when
+                        // it is real text (it may hold the project settings JSON by mistake).
+                        $department = trim(strip_tags((string) ($job->body_4 ?? '')));
+                        if ($department === '' && is_string($job->extra) && !str_starts_with(trim($job->extra), '{')) {
+                            $department = trim($job->extra);
+                        }
+                    @endphp
+                    @if($department !== '')
                     <div>
                         <p class="text-white/50 text-xs font-medium uppercase tracking-wider">Department</p>
-                        <p class="text-white ">{{ $job->extra }}</p>
+                        <p class="text-white ">{{ $department }}</p>
                     </div>
                     @endif
                     @if($job->location)

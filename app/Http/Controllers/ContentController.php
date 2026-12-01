@@ -8,6 +8,13 @@ use Illuminate\Support\Facades\Log;
 
 class ContentController extends Controller
 {
+    /**
+     * Content types whose `extra` column is a plain text value typed into the form
+     * (Hotline number, Background colour). Every other type stores the
+     * project/section settings JSON in `extra`.
+     */
+    private const PLAIN_EXTRA_TYPES = ['settings', 'social'];
+
     public function store(Request $request)
     {
 
@@ -89,7 +96,7 @@ class ContentController extends Controller
             'start_date'       => $request->input('start_date'),
             'end_date'         => $request->input('end_date'),
             'location'         => $request->input('location'),
-            'extra'            => $extra,
+            'extra'            => in_array($request->input('type'), self::PLAIN_EXTRA_TYPES, true) ? $request->input('extra') : $extra,
             'status'           => $request->has('status') ? 1 : 0,
         ]);
 
@@ -241,7 +248,7 @@ class ContentController extends Controller
             'start_date'       => $request->input('start_date'),
             'end_date'         => $request->input('end_date'),
             'location'         => $request->input('location'),
-            'extra'            => $request->input('type') == 'settings' ? $request->input('extra') : $extra,
+            'extra'            => in_array($request->input('type'), self::PLAIN_EXTRA_TYPES, true) ? $request->input('extra') : $extra,
             'status'           => $request->input('status', 0),
         ]);
 

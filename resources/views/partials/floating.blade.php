@@ -74,7 +74,7 @@
                         aria-label="{{ $social->title }}"
                         tabindex="-1">
                         <div class="w-12 h-12 flex items-center justify-center rounded-full shadow-lg cursor-pointer transition-colors duration-300 hover:opacity-80"
-                            style="background:{{ $social->extra ?? '#1a73e8' }};">
+                            style="background:{{ ($social->extra && !str_starts_with(trim($social->extra), '{')) ? $social->extra : '#1a73e8' }};">
                             {!! $social->short !!}
                         </div>
                     </a>
