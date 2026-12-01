@@ -99,7 +99,7 @@
             <div class="hidden md:block md:w-1/2 bg-white"></div>
             <div class="w-full md:w-1/2 relative bg-white">
                 @if ($missionVision?->img_path)
-                    <img src="{{ asset($missionVision->img_path) }}" alt="Mission Vision Background"
+                    <img src="{{ asset($missionVision->img_path) }}" alt="" aria-hidden="true"
                         class="w-full h-full object-cover">
                 @endif
             </div>
@@ -124,7 +124,7 @@
                     data-aos-duration="1000">
                     @if ($leftImg)
                         <img src="{{ asset($leftImg) }}" width="600" height="900" loading="lazy" decoding="async"
-                            alt="Left Image" class="w-full h-auto object-cover shadow-sm">
+                            alt="Bhaiya Housing project" class="w-full h-auto object-cover shadow-sm">
                     @endif
                 </div>
 
@@ -136,17 +136,17 @@
                             data-aos-duration="1200">
 
                             <img src="{{ asset($topRightImg) }}" width="800" height="600" loading="lazy"
-                                decoding="async" alt="right image top" class="w-full h-auto object-cover shadow-sm">
+                                decoding="async" alt="Bhaiya Housing project" class="w-full h-auto object-cover shadow-sm">
 
                             <!-- Stone decoration — hidden on small screens to prevent overflow -->
                             <div class="hidden sm:block absolute -bottom-16 md:-bottom-24 -left-8 md:-left-16 scroll-move z-[100]"
                                 data-axis="Y" style="width: clamp(90px, 7vw, 160px); height: auto;">
-                                <img src="{{ asset('images/mission-stone.webp') }}" alt="mission-stone" width="160"
+                                <img src="{{ asset('images/mission-stone.webp') }}" alt="" aria-hidden="true" width="160"
                                     height="160" loading="lazy"
                                     class="w-full h-auto object-contain drop-shadow-lg relative">
                                 <div class="w-8 h-8 md:w-12 md:h-12 absolute top-0 left-0">
                                     <img src="{{ asset('images/stone-bg.svg') }}" width="48" height="48"
-                                        loading="lazy" alt="stone-bg" class="w-full h-full object-contain">
+                                        loading="lazy" alt="" aria-hidden="true" class="w-full h-full object-contain">
                                 </div>
                             </div>
                         </div>
@@ -166,13 +166,13 @@
                             <div class="relative scroll-move" data-axis="Y">
 
                                 <img src="{{ asset($bottomRightImg) }}" width="600" height="400" loading="lazy"
-                                    decoding="async" alt="right bottom image"
+                                    decoding="async" alt="Bhaiya Housing project"
                                     class="w-full h-auto object-cover shadow-sm">
 
                                 <!-- Stone decoration — hidden on small screens -->
                                 <div class="hidden sm:block absolute -bottom-6 md:-bottom-8 -right-6 md:-right-12 z-[999] scroll-move"
                                     data-axis="Y">
-                                    <img src="{{ asset('images/mission-stone-bottom.webp') }}" alt="mission-stone-bottom"
+                                    <img src="{{ asset('images/mission-stone-bottom.webp') }}" alt="" aria-hidden="true"
                                         class="object-contain drop-shadow-md relative z-[999]"
                                         style="width: clamp(90px, 7vw, 160px); height: auto;">
                                 </div>
@@ -250,7 +250,7 @@
         </div>
         <!-- Background Image -->
         <div class="absolute inset-0 z-0">
-            <img src="{{ asset('images/timeline-bg.avif') }}" alt="Background" width="1920" height="1080"
+            <img src="{{ asset('images/timeline-bg.avif') }}" alt="" aria-hidden="true" width="1920" height="1080"
                 loading="lazy" decoding="async" class="w-full h-full object-cover ">
         </div>
 
@@ -315,7 +315,7 @@
     <section class="relative w-full py-16 md:py-20 lg:py-32 bg-[#05100a] text-white overflow-hidden">
 
         <div class="absolute inset-0 z-0 pointer-events-none">
-            <img src="{{ asset($leadersMessage?->img_path ?? '') }}" alt="leader" class="w-full h-full object-cover">
+            <img src="{{ asset($leadersMessage?->img_path ?? '') }}" alt="Message from our leaders" class="w-full h-full object-cover">
         </div>
 
         <div class="container mx-auto px-0 md:px-6 lg:px-14 relative z-10">
@@ -334,21 +334,21 @@
 
                         <div class="w-full md:w-1/2 relative px-0">
                             <div class="relative z-10 overflow-hidden shadow-2xl">
-                                <img src="{{ asset($leader->img_path ?? '') }}" alt="{{ $leader->title ?? '' }}"
+                                <img src="{{ asset($leader->img_path ?? '') }}" alt="{{ $leader->title ?: 'Bhaiya Housing leadership' }}"
                                     width="600" height="650" loading="lazy" decoding="async"
                                     class="w-full h-[380px] sm:h-[480px] md:h-[550px] lg:h-[650px] grayscale hover:grayscale-0 transition-all duration-700 object-cover">
                             </div>
                             <div class="absolute -bottom-6 left-4 md:-left-6 w-10 h-10 md:w-12 md:h-12 z-20 scroll-move"
                                 data-axis="y">
                                 <img src="{{ asset('images/stone-bg.svg') }}" width="48" height="48"
-                                    loading="lazy" alt="stone" class="w-full h-full opacity-80">
+                                    loading="lazy" alt="" aria-hidden="true" class="w-full h-full opacity-80">
                             </div>
                         </div>
 
                         <div class="w-full md:w-1/2 scroll-move px-6 md:px-0" data-axis="y" data-aos="fade-left">
                             <div class="mb-4 md:mb-6">
                                 <img src="{{ asset('images/comma.svg') }}" width="48" height="48" loading="lazy"
-                                    alt="comma" class="w-8 md:w-12">
+                                    alt="" aria-hidden="true" class="w-8 md:w-12">
                             </div>
                             <h3 class="text-2xl sm:text-3xl md:text-4xl font-bold mb-1">{{ $leader->title }}</h3>
                             <p class="text-sm md:text-lg tracking-widest text-gray-200 mb-4 md:mb-8">{{ $leader->name }}
@@ -367,7 +367,7 @@
                         <div class="w-full md:w-1/2 px-6 md:px-0" data-aos="fade-right">
                             <div class="mb-4 md:mb-6">
                                 <img src="{{ asset('images/comma.svg') }}" width="48" height="48" loading="lazy"
-                                    alt="comma" class="w-8 md:w-12">
+                                    alt="" aria-hidden="true" class="w-8 md:w-12">
                             </div>
                             <h3 class="text-2xl sm:text-3xl md:text-4xl font-bold mb-1">{{ $leader->title ?? '' }}</h3>
                             <p class="text-sm md:text-lg tracking-widest text-gray-200 mb-4 md:mb-8">
@@ -380,14 +380,14 @@
 
                         <div class="w-full md:w-1/2 relative px-0">
                             <div class="relative z-10 overflow-hidden shadow-2xl border-l-4 border-emerald-900/30">
-                                <img src="{{ asset($leader->img_path ?? '') }}" alt="{{ $leader->title ?? '' }}"
+                                <img src="{{ asset($leader->img_path ?? '') }}" alt="{{ $leader->title ?: 'Bhaiya Housing leadership' }}"
                                     width="600" height="650" loading="lazy" decoding="async"
                                     class="w-full h-[380px] sm:h-[480px] md:h-[550px] lg:h-[650px] grayscale hover:grayscale-0 transition-all duration-700 object-cover">
                             </div>
                             <div class="absolute -bottom-8 left-4 md:-left-6 w-10 h-10 md:w-12 md:h-12 z-20 transform rotate-180 scroll-move"
                                 data-axis="y">
                                 <img src="{{ asset('images/stone-bg.svg') }}" width="48" height="48"
-                                    loading="lazy" alt="stone" class="w-full h-full opacity-80">
+                                    loading="lazy" alt="" aria-hidden="true" class="w-full h-full opacity-80">
                             </div>
                         </div>
                     </div>
@@ -401,7 +401,7 @@
     <section class="relative w-full pt-16 md:pt-20 bg-[#f9f9f9] overflow-hidden mb-0 pb-0">
 
         <div class="absolute inset-0 z-0 opacity-40">
-            <img src="{{ asset('images/visionaries-bg.webp') }}" alt="background" class="w-full h-full object-cover">
+            <img src="{{ asset('images/visionaries-bg.webp') }}" alt="" aria-hidden="true" class="w-full h-full object-cover">
         </div>
 
         <div class="container mx-auto px-4 sm:px-6 md:px-12 relative z-10 mb-10">
@@ -418,7 +418,7 @@
                     <div class="group" data-aos="fade-up" data-aos-delay="{{ (($index % 4) + 1) * 100 }}">
                         <div class="aspect-[4/5] overflow-hidden bg-gray-200 mb-3 md:mb-4 shadow-sm">
                             <img src="{{ asset($member->img_path) }}" width="400" height="500" loading="lazy"
-                                decoding="async" class="w-full h-full object-cover">
+                                decoding="async" alt="{{ trim(($member->title ?? '') . ', ' . ($member->name ?? ''), ', ') }}" class="w-full h-full object-cover">
                         </div>
                         <p class="text-lg sm:text-xl md:text-2xl font-bold text-gray-800">{{ $member->title }}</p>
                         <p class="text-sm sm:text-base md:text-lg text-gray-500 font-medium">{{ $member->name }}</p>
@@ -457,14 +457,14 @@
                 @if ($aboutBhaiya?->img_path)
                     <div class="md:col-span-4 scroll-move" data-axis="y" data-aos="fade-right"
                         data-aos-duration="1000">
-                        <img src="{{ asset($aboutBhaiya->img_path) }}" alt="About"
+                        <img src="{{ asset($aboutBhaiya->img_path) }}" alt="About Bhaiya Housing"
                             class="w-full h-full object-cover ">
                     </div>
                 @endif
                 @if ($aboutRightImg)
                     <div class="md:col-span-8" data-aos="fade-left" data-aos-duration="1000">
                         <img src="{{ asset($aboutRightImg) }}" width="1200" height="600" loading="lazy"
-                            decoding="async" alt="About" class="w-full h-full object-cover ">
+                            decoding="async" alt="About Bhaiya Housing" class="w-full h-full object-cover ">
                     </div>
                 @endif
             </div>
@@ -504,7 +504,7 @@
         <div class="relative w-full overflow-visible mb-0 pb-0">
             @if ($aboutBhaiyaGroup?->img_path)
                 <div class="w-full">
-                    <img src="{{ asset($aboutBhaiyaGroup->img_path) }}" alt="Cover" width="1920" height="350"
+                    <img src="{{ asset($aboutBhaiyaGroup->img_path) }}" alt="Bhaiya Group" width="1920" height="350"
                         loading="lazy" decoding="async" class="w-full h-[220px] md:h-[350px] object-cover block">
                 </div>
             @endif
@@ -514,9 +514,9 @@
                     data-aos="fade-down" data-aos-duration="1200" data-aos-easing="ease-out-back">
                     <div class="absolute -top-4 -left-8 md:-top-6 md:-left-12 w-10 h-10 md:w-16 md:h-16 z-30">
                         <img src="{{ asset('images/stone-bg.svg') }}" width="48" height="48" loading="lazy"
-                            alt="stone-bg" class="w-full h-full object-contain">
+                            alt="" aria-hidden="true" class="w-full h-full object-contain">
                     </div>
-                    <img src="{{ asset($groupOverflowImg) }}" alt="Building" width="400" height="300"
+                    <img src="{{ asset($groupOverflowImg) }}" alt="Bhaiya Housing building" width="400" height="300"
                         loading="lazy" decoding="async"
                         class="w-[100px] sm:w-[160px] md:w-[300px] lg:w-[400px] h-auto object-cover block">
                 </div>
