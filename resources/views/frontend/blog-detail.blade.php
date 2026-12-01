@@ -147,7 +147,7 @@
         <div class="container mx-auto px-6 md:px-10  ">
             <!-- Image Overlap using Negative Margin -->
             <div class="flex   gap-2 text-sm bg-white/70  px-4 py-2 rounded-full  border-gray-100"
-                style="flex-wrap:wrap; align-items:baseline; border-radius:22px;">
+                style="align-items:center;">
 
                 <a href="{{ route('front.home') }}" aria-label="url" class="text-gray-600 hover:text-black">
                     Home
@@ -161,10 +161,11 @@
 
                 <span class="text-gray-300">›</span>
 
-                {{-- Full title; if it is too long for one line it wraps by whole words --}}
-                <span class="text-black font-semibold" style="min-width:0; overflow-wrap:normal; word-break:normal;">
-                    {{ $blog->title }}
-                </span>
+                {{-- One line. Shows as many whole words as fit, then "..." (see fit-words script below).
+                     Without JS the CSS ellipsis is the fallback. --}}
+                <span class="text-black font-semibold fit-words" data-lines="1" data-full="{{ $blog->title }}"
+                    title="{{ $blog->title }}"
+                    style="flex:1 1 0; min-width:0; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">{{ $blog->title }}</span>
 
             </div>
         </div>
@@ -311,6 +312,36 @@
 
 @endsection
 @push('scripts')
+<script>
+    // Show as many WHOLE words as fit (1 line for the breadcrumb, 3 lines for related posts),
+    // then "...". Never cuts in the middle of a word.
+    (function () {
+        function fits(el, lines) {
+            if (lines === 1) return el.scrollWidth <= el.clientWidth + 1;
+            var lh = parseFloat(getComputedStyle(el).lineHeight) || 20;
+            return el.getBoundingClientRect().height <= lh * lines + 1;
+        }
+        function fit(el) {
+            var full = el.getAttribute('data-full') || el.textContent;
+            var lines = parseInt(el.getAttribute('data-lines') || '1', 10);
+            el.textContent = full;
+            if (fits(el, lines)) return;
+            var words = full.split(/\s+/);
+            while (words.length > 1) {
+                words.pop();
+                var text = words.join(' ').replace(/[\s,:;\-–—]+$/, '') + '...';
+                el.textContent = text;
+                if (fits(el, lines)) return;
+            }
+        }
+        function run() { document.querySelectorAll('.fit-words').forEach(fit); }
+        var t;
+        window.addEventListener('resize', function () { clearTimeout(t); t = setTimeout(run, 120); });
+        if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', run); else run();
+        window.addEventListener('load', run);
+        if (document.fonts && document.fonts.ready) document.fonts.ready.then(run);
+    })();
+</script>
 <script>
     (function() {
         function trackBlog() {
