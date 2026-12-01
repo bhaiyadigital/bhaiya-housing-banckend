@@ -779,7 +779,10 @@ font-size: clamp(150px, 14vw, 320px);                    font-weight:bolder;
         {{-- Bottom Images --}}
 
         {{-- Mobile: stacked layout --}}
-        <div class="block md:hidden mt-16 px-4">
+        {{-- With the stories slider above, keep the usual gap. Without it the section's own pt-16
+             already provides the top space, so pull the images up instead of doubling it. --}}
+        <div class="block md:hidden px-4"
+            style="margin-top: {{ isset($storiesItems) && count($storiesItems) > 0 ? '4rem' : '-2rem' }};">
             <div class="w-full overflow-hidden mb-0" style="height: clamp(220px, 60vw, 380px);">
                 <img src="{{ $storiesSection->img_path ?? '' }}" alt="Interior" class="w-full h-full object-cover"
                     onerror="this.parentElement.style.background='#c8c0b8'; this.style.display='none';" />
