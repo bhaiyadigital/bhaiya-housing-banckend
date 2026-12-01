@@ -310,7 +310,9 @@
              </div>
          </section>
      @endif
-     @if (in_array(strtoupper((string) ($extra['featured'] ?? $project->featured ?? '')), ['YES', '1', 'TRUE'], true))
+     {{-- MODERN FACILITIES SECTION HIDDEN: remove `false &&` below to show it again (featured projects only).
+          Its text is the same hard-coded list for every project (2,250 sq. ft., gym, rooftop garden...). --}}
+     @if (false && in_array(strtoupper((string) ($extra['featured'] ?? $project->featured ?? '')), ['YES', '1', 'TRUE'], true))
      <section class="relative z-10 w-full overflow-hidden" style="font-family:'Jost',sans-serif;">
 
          <!-- BG Image -->
