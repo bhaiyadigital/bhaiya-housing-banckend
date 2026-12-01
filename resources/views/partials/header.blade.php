@@ -27,6 +27,17 @@
         }
     </style>
 
+    <style>
+        /* Mobile only: line the logo and menu button up with the page content (24px gutter).
+           The logo SVG is 180x75; a 180x60 box letterboxed it and left an 18px gap on the left,
+           and .container added another 32px of padding on top of the header padding. */
+        @media (max-width: 767px) {
+            #site-header { padding-left: 24px; padding-right: 24px; }
+            #site-header .container { padding-left: 0; padding-right: 4px; }
+            #site-header img[alt="Bhaiya Logo"] { width: 144px; height: 60px; aspect-ratio: 144 / 60; }
+        }
+    </style>
+
         <!-- ── Header ── -->
         <header id="site-header" class="fixed {{ $showBanner ? 'top-9' : 'top-0' }} left-0 w-full z-50 py-4 md:py-6 p-4 md:p-0"
             style="transition: transform 0.4s ease, background 0.4s ease; transform: translateZ(0); z-index: 50;">

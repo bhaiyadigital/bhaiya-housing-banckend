@@ -125,7 +125,7 @@
 
                  <!-- ── Right: Contact Form ── -->
                  <div id="contact-section" class="w-full md:flex-1 pt-2" style="scroll-margin-top: 110px;">
-                     <div class="absolute -right-32 -top-32 inset-y-0 mt-32 font-migra-italic  opacity-80 scroll-move"
+                     <div class="absolute -right-32 -top-32 inset-y-0 mt-32 font-migra-italic  opacity-80 scroll-move pointer-events-none"
                          data-axis="-X" style="z-index:0;">
                          <span
                              style=" font-size:clamp(80px,15vw,220px); font-weight:700; color:rgba(0,0,0,0.045);  letter-spacing: 4px; white-space:nowrap;">GetIn</span>
@@ -203,7 +203,7 @@
                              style="background:#152018; letter-spacing:0.08em;">
                              Submit
                          </button>
-                         <div class="absolute right-32 -bottom-64 mt-64 inset-y-0  font-migra-italic opacity-80 scroll-move"
+                         <div class="absolute right-32 -bottom-64 mt-64 inset-y-0  font-migra-italic opacity-80 scroll-move pointer-events-none"
                              data-axis="X" style="z-index:0;">
 
                              <span

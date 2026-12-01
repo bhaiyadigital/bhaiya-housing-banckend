@@ -38,6 +38,15 @@
 
          </div>
 
+         <!-- Logo list title -->
+         @if (count($rows) > 0)
+             <div class="mx-auto px-4 sm:px-6 lg:px-14 pb-8 md:pb-10">
+                 <h2 class="text-gray-900" style="font-size: clamp(28px, 4vw, 56px); font-weight: 300; line-height: 1.2;">
+                     Our Concern <em style="font-family: 'Migra', serif; font-style: italic; font-weight: 300;">List</em>
+                 </h2>
+             </div>
+         @endif
+
          <!-- Logo Grid -->
          @if (count($rows) > 0)
              <div class="w-full" style="border-top:1px solid #d8d0c8;">
