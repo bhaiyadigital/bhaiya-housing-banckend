@@ -414,7 +414,10 @@
             // will NOT auto-open again on subsequent page loads this
             // session — it just sits as a normal floating button that
             // opens only when clicked.
-            if (!wasInquiryDismissed()) {
+            // Exception: the customer / landowner contact pages already have
+            // their own form, so the popup must not cover it on arrival.
+            const skipInquiryAutoOpen = @json(request()->routeIs('contact', 'landowner'));
+            if (!skipInquiryAutoOpen && !wasInquiryDismissed()) {
                 setTimeout(openInquiryCard, 900);
             }
 

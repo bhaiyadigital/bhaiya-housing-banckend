@@ -123,7 +123,7 @@
              </div>
 
              <!-- ── Right: Contact Form ── -->
-             <div id="landowner-section" class="w-full md:flex-1 pt-2">
+             <div id="landowner-section" class="w-full md:flex-1 pt-2" style="scroll-margin-top: 110px;">
                  <div class="absolute -right-32 -top-32 inset-y-0 mt-32 font-migra-italic opacity-80 scroll-move" data-axis="-X" style="z-index:0;">
                      <span style="font-size:clamp(80px,15vw,220px); font-weight:700; color:rgba(0,0,0,0.045); letter-spacing: 4px; white-space:nowrap;">GetIn</span>
                  </div>

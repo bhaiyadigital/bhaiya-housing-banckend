@@ -148,7 +148,7 @@
                     @endforeach
 
                     <!-- Contact Us -->
-                    <a href="{{ route('contact') }}"
+                    <a href="{{ route('contact') }}#contact-section"
                         class="header-menu-list group transition-opacity duration-300 hover:opacity-100 flex items-center gap-4 md:gap-6 md:ml-32"
                         data-img="{{ isset($menuImages['contact']) ? asset($menuImages['contact']->img_path) : asset('assets/images/m1.jpg') }}"
                         onmouseover="hoverLink(this)" onmouseout="unhoverLink(this)">
@@ -159,14 +159,14 @@
 
                     <!-- Sub links -->
                     <div class="flex flex-col sm:flex-row items-start sm:items-center  gap-4 md:gap-6 pl-1 mt-1 md:ml-48">
-                        <a href="{{ route('landowner') }}" aria-label="landowner contact"
+                        <a href="{{ route('landowner') }}#landowner-section" aria-label="landowner contact"
                             class="group text-white/50 hover:text-white transition-colors duration-200 flex items-center gap-2"
                             style="font-family:'Jost',sans-serif; font-size:12px; font-weight:300; letter-spacing:0.08em;">
                             <span
                                 class="block h-px bg-white/40 w-0 group-hover:w-6 transition-all duration-300 ease-out flex-shrink-0"></span>
                             As A Landowner
                         </a>
-                        <a href="{{ route('contact') }}" aria-label="customer contact"
+                        <a href="{{ route('contact') }}#contact-section" aria-label="customer contact"
                             class="group text-white/50 hover:text-white transition-colors duration-200 flex items-center gap-2"
                             style="font-family:'Jost',sans-serif; font-size:12px; font-weight:300; letter-spacing:0.08em;">
                             <span

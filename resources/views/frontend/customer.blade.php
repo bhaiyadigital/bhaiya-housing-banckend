@@ -124,7 +124,7 @@
 
 
                  <!-- ── Right: Contact Form ── -->
-                 <div id="contact-section" class="w-full md:flex-1 pt-2">
+                 <div id="contact-section" class="w-full md:flex-1 pt-2" style="scroll-margin-top: 110px;">
                      <div class="absolute -right-32 -top-32 inset-y-0 mt-32 font-migra-italic  opacity-80 scroll-move"
                          data-axis="-X" style="z-index:0;">
                          <span
