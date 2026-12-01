@@ -160,8 +160,8 @@
 
                 <span class="text-gray-300">›</span>
 
-                <span class="text-black font-semibold">
-                    {{ $blog->title }}
+                <span class="text-black font-semibold" title="{{ $blog->title }}">
+                    {{ Str::limit($blog->title, 50, '...', true) }}
                 </span>
 
             </div>
@@ -280,7 +280,7 @@
                             Related Blog
                         </h3>
                         <div class="flex flex-col gap-10">
-                            @foreach ($blogs as $rb)
+                            @foreach ($blogs->where('id', '!=', $blog->id) as $rb)
                                 <a href="{{ route('blog.details', $rb->name) }}" class="flex items-start gap-4 group"
                                     aria-label="Read related blog post">
                                     <div class="w-28 h-28 flex-shrink-0 overflow-hidden bg-gray-100 rounded-sm">
@@ -294,7 +294,7 @@
                                         </span>
                                         <h4
                                             class="text-gray-900 font-bold leading-snug text-sm transition-colors group-hover:text-[#5B5F4C]">
-                                            {{ Str::limit($rb->title, 55) }}
+                                            {{ Str::limit($rb->title, 55, '...', true) }}
                                         </h4>
                                     </div>
                                 </a>
