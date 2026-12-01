@@ -445,10 +445,10 @@
             </div>
 
             <div class="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-10 lg:gap-24 mb-12 md:mb-16 lg:mb-24">
-                <div class="text-[#595959] text-sm md:text-lg leading-relaxed pl-16 scroll-move" data-axis="Y">
+                <div class="text-[#595959] text-sm md:text-[15px] leading-relaxed pl-16 scroll-move" data-axis="Y">
                     {{ $aboutBhaiya?->short ?? '' }}
                 </div>
-                <div class="text-[#595959] text-sm md:text-lg leading-relaxed px-5">
+                <div class="text-[#595959] text-sm md:text-[15px] leading-relaxed px-5">
                     {!! $aboutBhaiya?->body ?? '' !!}
                 </div>
             </div>
