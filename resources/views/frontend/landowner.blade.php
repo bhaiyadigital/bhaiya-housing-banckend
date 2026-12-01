@@ -1,4 +1,4 @@
- @extends('layouts.front')
+@extends('layouts.front')
 @section('meta')
     @include('partials.meta', ['pageKey' => 'landowner'])
 @endsection
@@ -132,7 +132,7 @@
                  @if(session('success'))
                  <div id="successMsg"
                      class="flex items-center gap-3 mt-6 px-5 py-4 text-sm font-light"
-                     style="background:#e6f0e7; border-left:3px solid #152018; color:#152018;">
+                     style="background:#e6f0e7; border-left:3px solid #152018; color:#152018; scroll-margin-top: 140px;">
                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                          <polyline points="20 6 9 17 4 12" />
                      </svg>
@@ -221,24 +221,38 @@
  </section>
     <div class="cursor-dot" id="cursor-dot"></div>
 
+ {{-- ── After submit: scroll to success message / first error ── --}}
  @if($errors->any() || session('success'))
  <script>
      document.addEventListener('DOMContentLoaded', function() {
-         const form = document.getElementById('contactForm');
-         if (form) {
-             form.scrollIntoView({
-                 behavior: 'smooth',
-                 block: 'start'
-             });
+         const target = document.getElementById('successMsg') ||
+             document.querySelector('#contactForm .text-xs[style*="#c0392b"]') ||
+             document.getElementById('landowner-section');
+
+         if (target) {
+             // browser scroll restoration override korar jonno ektu delay
+             setTimeout(function() {
+                 target.scrollIntoView({
+                     behavior: 'smooth',
+                     block: 'center'
+                 });
+             }, 150);
+         }
+
+         // Success message 6s por auto-hide
+         const successMsg = document.getElementById('successMsg');
+         if (successMsg) {
+             setTimeout(function() {
+                 successMsg.style.transition = 'opacity .4s';
+                 successMsg.style.opacity = '0';
+                 setTimeout(function() {
+                     successMsg.remove();
+                 }, 400);
+             }, 6000);
          }
      });
  </script>
  @endif
-
-
-
-
-
 
  @endsection
  @push('scripts')
@@ -256,7 +270,7 @@
              contactForm.addEventListener('submit', function(e) {
                  e.preventDefault();
                  const fbEventId = 'lead_' + Date.now() + '_' + Math.random().toString(36).substr(2, 9);
-                 
+
                  let input = document.createElement('input');
                  input.type = 'hidden';
                  input.name = 'fb_event_id';
@@ -268,7 +282,7 @@
                      const phone = document.querySelector('input[name="phone"]')?.value || '';
                      const email = document.querySelector('input[name="email"]')?.value || '';
                      const locality = document.querySelector('input[name="locality"]')?.value || '';
-                     
+
                      fbq('track', 'Lead', {
                          content_name: 'landowner_contact',
                          em: email,
