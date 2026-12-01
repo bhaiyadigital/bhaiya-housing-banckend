@@ -788,7 +788,7 @@ font-size: clamp(150px, 14vw, 320px);                    font-weight:bolder;
                 {!! $storiesSection->body ??
                     'Bhaiya Housing is devoted to designing inspiring residential and commercial spaces that transcend expectations. With a focus on modern aesthetics, impeccable craftsmanship, and an unwavering commitment to integrity, we create environments that harmoniously balance sophistication and purpose, delivering timeless value.' !!}
             </p>
-            <div class="w-full overflow-hidden" style="height: clamp(240px, 65vw, 400px);">
+            <div class="w-full overflow-hidden" style="height: clamp(240px, 65vw, 400px); margin-top: 24px;">
                 <img src="{{ $sectionImages[0] ?? '' }}" alt="Interior" class="w-full h-full object-cover"
                     onerror="this.parentElement.style.background='#bab4ac'; this.style.display='none';" />
             </div>
