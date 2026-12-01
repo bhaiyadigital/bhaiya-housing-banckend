@@ -260,7 +260,7 @@
                 <div>
                     <div class="flex items-center gap-4 mb-4">
                         <p class="text-white text-sm font-normal">Upload Your Resume</p>
-                        <p class="text-white/40 text-xs font-light">PDF Files Only || Max 2MB</p>
+                        <p class="text-white/40 text-xs font-light">PDF only, max 2 MB</p>
                     </div>
                     <label for="resumeUpload" class="flex items-center gap-3 cursor-pointer w-fit">
                         <div

@@ -166,7 +166,7 @@
         }, 1500);
     </script>
         <noscript>
-        <img height="1" width="1" style="display:none"
+        <img height="1" width="1" alt="" style="display:none"
             src="https://www.facebook.com/tr?id=1810581886992684&ev=PageView&noscript=1" />
     </noscript>
 

@@ -165,7 +165,7 @@
                             @endif
                         </div>
 
-                        {{-- Footer: Hours/Off Day & Get Direction --}}
+                        {{-- Footer: Hours/Off Day & Get Directions --}}
                         <div class="pt-4 border-t border-gray-100 flex items-center justify-between gap-3 mt-2">
                             <div>
                                 @if ($office->body_4)
@@ -187,7 +187,7 @@
                             @if ($office->url)
                                 <a href="{{ $office->url }}" target="_blank" rel="noopener noreferrer"
                                     class="inline-flex items-center gap-1.5 px-3.5 py-1.5 border border-rose-500 text-rose-500 hover:bg-rose-500 hover:text-white rounded-lg text-xs font-medium transition-all duration-200">
-                                    <span>Get Direction</span>
+                                    <span>Get Directions</span>
                                     <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                                         <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
                                         <polyline points="15 3 21 3 21 9"></polyline>
