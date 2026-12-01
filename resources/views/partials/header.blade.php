@@ -35,6 +35,8 @@
             #site-header { padding-left: 24px; padding-right: 24px; }
             #site-header .container { padding-left: 0; padding-right: 4px; }
             #site-header img[alt="Bhaiya Logo"] { width: 144px; height: 60px; aspect-ratio: 144 / 60; }
+            /* centre the three menu lines vertically so they sit on the same line as the logo */
+            #site-header #menuToggle { justify-content: center; }
         }
     </style>
 
