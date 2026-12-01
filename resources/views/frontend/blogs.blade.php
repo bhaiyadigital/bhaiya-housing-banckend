@@ -24,7 +24,15 @@
     <div class="h-[600px] md:h-[700px] lg:h-[900px] w-full pointer-events-none" style="position: relative; z-index: 2;">
     </div>
     <section class="relative z-10 w-full py-10 bg-white overflow-hidden">
-        <div class="min-h-screen p-8">
+        <style>
+            /* Mobile: the wrapper padding (32px) and .container padding (32px) stacked up to 64px per side,
+               leaving the cards very narrow. Use a 16px gutter instead. */
+            @media (max-width: 767px) {
+                .blog-list-wrap { padding: 16px; }
+                .blog-list-wrap .container { padding-left: 0; padding-right: 0; }
+            }
+        </style>
+        <div class="min-h-screen p-8 blog-list-wrap">
             <div class="container  mx-auto">
                 <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                     @forelse($blogs as $blog)

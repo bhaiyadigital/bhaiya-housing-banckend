@@ -146,7 +146,8 @@
     <section class="  bg-white" style="border: 1px solid gainsboro; margin-top:150px">
         <div class="container mx-auto px-6 md:px-10  ">
             <!-- Image Overlap using Negative Margin -->
-            <div class="flex   gap-2 text-sm bg-white/70  px-4 py-2 rounded-full  border-gray-100">
+            <div class="flex   gap-2 text-sm bg-white/70  px-4 py-2 rounded-full  border-gray-100"
+                style="flex-wrap:wrap; align-items:baseline; border-radius:22px;">
 
                 <a href="{{ route('front.home') }}" aria-label="url" class="text-gray-600 hover:text-black">
                     Home
@@ -160,8 +161,9 @@
 
                 <span class="text-gray-300">›</span>
 
-                <span class="text-black font-semibold" title="{{ $blog->title }}">
-                    {{ Str::limit($blog->title, 50, '...', true) }}
+                {{-- Full title; if it is too long for one line it wraps by whole words --}}
+                <span class="text-black font-semibold" style="min-width:0; overflow-wrap:normal; word-break:normal;">
+                    {{ $blog->title }}
                 </span>
 
             </div>
@@ -294,7 +296,7 @@
                                         </span>
                                         <h4
                                             class="text-gray-900 font-bold leading-snug text-sm transition-colors group-hover:text-[#5B5F4C]">
-                                            {{ Str::limit($rb->title, 55, '...', true) }}
+                                            {{ $rb->title }}
                                         </h4>
                                     </div>
                                 </a>
