@@ -247,6 +247,15 @@ class ContentController extends Controller
 
         return redirect()->back()->with('status', $request->input('type') . ' updated successfully!');
     }
+    public function toggleStatus($id)
+    {
+        $content = Content::findOrFail($id);
+        $content->status = $content->status == 1 ? 0 : 1;
+        $content->save();
+
+        return response()->json(['status' => (int) $content->status]);
+    }
+
     public function destroy($type, $id)
     {
         // Delete the content instance

@@ -296,11 +296,18 @@ class WebController extends Controller
                 'avatar' => $t->img_path ?? asset('assets/images/4.jpeg'),
             ])->values();
 
+        // Upcoming events first (soonest on top), then everything else newest first.
+        $today = now()->startOfDay();
         $newsEvents = Content::whereIn('type', ['news', 'events'])
             ->where('status', 1)
             ->orderBy('start_date', 'desc')
+            ->get()
+            ->sortBy(function ($item) use ($today) {
+                $d = $item->start_date ? \Carbon\Carbon::parse($item->start_date) : null;
+                return $d && $d->gte($today) ? [0, $d->timestamp] : [1, -($d?->timestamp ?? 0)];
+            })
             ->take(6)
-            ->get();
+            ->values();
         $partners = $this->fetchContent('partners', 1);
 
         

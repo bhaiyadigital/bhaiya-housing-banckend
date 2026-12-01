@@ -182,7 +182,7 @@
 
             <div class="flex-1 p-2 md:p-3 flex flex-col justify-between">
                 <div class="flex items-center justify-end gap-2">
-                    <span class="text-[10px] tracking-[1.5px] uppercase text-white/50 hidden sm:inline">View</span>
+                    <span class="text-[10px] tracking-[1.5px] uppercase text-white/50 hidden sm:inline">Play</span>
                     <div
                         class="w-7 h-7 md:w-8 md:h-8 rounded-full border border-white/30 bg-white/5 flex items-center justify-center">
                         <svg width="9" height="11" viewBox="0 0 12 14" fill="none">
@@ -191,7 +191,7 @@
                     </div>
                 </div>
                 <div class="flex justify-end">
-                    <p class="text-sm md:text-base font-light text-white/90">Watch our video</p>
+                    <p class="text-sm md:text-base font-light text-white/90">Watch Video</p>
                 </div>
             </div>
         </div>
@@ -317,8 +317,7 @@
                         </p>
                         <div class="fade-in delay-4">
                             <a href="{{ route('front.about') }}" aria-label="Read more about our mission and vision"
-                                class="circle-btn hover-lg z-20">Learn More<span class="sr-only">about our mission and
-                                    vision</span></a>
+                                class="circle-btn hover-lg z-20">Learn More<span class="sr-only">about our mission and vision</span></a>
                         </div>
                     </div>
                 </div>
@@ -392,8 +391,7 @@
 
                     <div class="fade-in delay-4">
                         <a href="{{ route('front.about') }}" aria-label="Detailed history of our decade-long excellence"
-                            class="circle-btn hover-lg z-20">Learn More<span class="sr-only">about our decade-long
-                                history</span></a>
+                            class="circle-btn hover-lg z-20">Learn More<span class="sr-only">about our decade-long history</span></a>
                     </div>
                 </div>
 
@@ -447,7 +445,7 @@
                     aria-label="View details and amenities of {{ $first->title }}"
                     class="circle-learn-btn flex items-center justify-center rounded-full border border-white text-white tracking-widest transition-all duration-300 hover-lg hover:text-black"
                     style="width: 10vw; height: 10vw;  font-weight: 400; letter-spacing: 0.1em; font-size: 13px">
-                    View More
+                    View Project
                 </a>
             </div>
 
@@ -469,7 +467,7 @@
                     aria-label="Detailed information about the featured project {{ $first->title }}"
                     class="md:hidden inline-flex items-center justify-center mt-4 text-xs tracking-[2px] uppercase border border-white/60 text-white px-6 py-4 min-h-[48px] min-w-[140px] hover:bg-white hover:text-black transition-all duration-300"
                     style="font-weight: 400">
-                    View More
+                    View Project
                 </a>
             </div>
 
@@ -550,7 +548,7 @@ font-size: clamp(150px, 14vw, 320px);                    font-weight:bolder;
                       font-size:clamp(28px,7vw,82px);
                        font-weight:normal;
                        letter-spacing:0.01em;">
-                    {{ $expertise->title ?? '12+ years of expertise.' }}
+                    {{ $expertise->title ?? 'Since 2012, building trust.' }}
                 </h2>
 
                 <div class="flex items-center justify-center my-2">
@@ -834,6 +832,8 @@ font-size: clamp(150px, 14vw, 320px);                    font-weight:bolder;
     </section>
     @endif
 
+    {{-- NEWS & EVENTS HIDDEN: change `false` to `true` in the 2 @if lines (here and near the bottom script) to show again --}}
+    @if (false)
     <!-- ===== NEWS & EVENTS ===== -->
     <section class="py-16 md:py-20 px-4 sm:px-6 md:px-12 lg:px-24 overflow-hidden relative z-10"
         style="background: url('{{ asset('images/testimonial-bg.webp') }}') center center / cover no-repeat, #F6F6F6;">
@@ -967,6 +967,9 @@ font-size: clamp(150px, 14vw, 320px);                    font-weight:bolder;
                             @if ($date)
                                 <p class="text-xs md:text-sm text-[#857f77] sm:mt-1 leading-tight">
                                     {{ \Carbon\Carbon::parse($date)->format('d F Y') }}
+                                    @if (strtolower($item['type']) === 'events' && \Carbon\Carbon::parse($date)->lt(now()->startOfDay()))
+                                        <span class="ml-1 text-[10px] uppercase tracking-wider border border-[#857f77]/50 rounded-sm px-1.5 py-0.5 align-middle">Past</span>
+                                    @endif
                                 </p>
                             @endif
                         </div>
@@ -989,6 +992,7 @@ font-size: clamp(150px, 14vw, 320px);                    font-weight:bolder;
             </div>
         </div>
     </section>
+    @endif
 
 
 
@@ -1369,6 +1373,7 @@ font-size: clamp(150px, 14vw, 320px);                    font-weight:bolder;
             }
         });
     </script>
+    @if (false) {{-- NEWS & EVENTS hover script: set to true together with the section --}}
     <script>
         (function() {
             const hoverImg = document.getElementById('newsHoverImg');
@@ -1396,6 +1401,7 @@ font-size: clamp(150px, 14vw, 320px);                    font-weight:bolder;
             });
         })();
     </script>
+    @endif
     <script>
         document.querySelectorAll('.quality-col').forEach(col => {
             const wrap = col.querySelector('.quality-img-wrap');

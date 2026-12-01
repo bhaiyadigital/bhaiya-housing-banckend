@@ -69,11 +69,14 @@
 
                                         @elseif($field == 'status')
                                             <td>
-                                                @if($item->status == 1)
-                                                    <span class="badge bg-success">Active</span>
-                                                @else
-                                                    <span class="badge bg-danger">Inactive</span>
-                                                @endif
+                                                <div class="form-check form-switch d-flex align-items-center gap-2 m-0">
+                                                    <input class="form-check-input status-toggle" type="checkbox" role="switch"
+                                                        id="status-{{ $item->id }}"
+                                                        data-url="{{ route('content.toggle-status', $item->id) }}"
+                                                        {{ $item->status == 1 ? 'checked' : '' }}>
+                                                    <label class="form-check-label status-label badge {{ $item->status == 1 ? 'bg-success' : 'bg-danger' }}"
+                                                        for="status-{{ $item->id }}">{{ $item->status == 1 ? 'Active' : 'Inactive' }}</label>
+                                                </div>
                                             </td>
 
                                         @else
@@ -94,7 +97,8 @@
                                     <a href="{{ route('content.edit', [$type, $item->id]) }}"
                                         class="btn btn-sm btn-primary">Edit</a>
                                     <form action="{{ route('content.destroy', [$type, $item->id]) }}" method="POST"
-                                        class="d-inline">
+                                        class="d-inline"
+                                        onsubmit="return confirm('Are you sure you want to delete this item? This cannot be undone.');">
                                         @csrf
                                         @method('DELETE')
                                         <button type="submit" class="btn btn-sm btn-danger">Delete</button>
@@ -122,6 +126,30 @@
             "paging": false,
             "ordering": false, // এটি অবশ্যই false হতে হবে
             "searching": true
+        });
+
+        // Status toggle (Active / Inactive)
+        $(document).on('change', '.status-toggle', function() {
+            const box = $(this);
+            const label = box.siblings('.status-label');
+            const wanted = box.is(':checked');
+            box.prop('disabled', true);
+            $.ajax({
+                url: box.data('url'),
+                method: 'POST',
+                data: { _token: '{{ csrf_token() }}' },
+                success: function(res) {
+                    const on = res.status === 1;
+                    box.prop('checked', on);
+                    label.text(on ? 'Active' : 'Inactive')
+                         .toggleClass('bg-success', on).toggleClass('bg-danger', !on);
+                },
+                error: function() {
+                    box.prop('checked', !wanted);
+                    alert('Could not update status. Please try again.');
+                },
+                complete: function() { box.prop('disabled', false); }
+            });
         });
 
         // Sortable logic

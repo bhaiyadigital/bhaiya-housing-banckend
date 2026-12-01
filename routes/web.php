@@ -50,6 +50,7 @@ Route::middleware(['auth'])->group(function () {
     Route::post('/contents/store', [ContentController::class, 'store'])->name('content.store');
     Route::post('/contents/update', [ContentController::class, 'update'])->name('content.update');
     Route::delete('/contents/destroy/{type}/{id}', [ContentController::class, 'destroy'])->name('content.destroy');
+    Route::post('/contents/{id}/toggle-status', [ContentController::class, 'toggleStatus'])->name('content.toggle-status');
     Route::get('contacts',              [ContactController::class, 'index'])->name('contacts.index');
     Route::post('/contacts/{id}/mark-read', [ContactController::class, 'markAsRead'])->name('contacts.mark-read');
     Route::delete('contacts/{contact}', [ContactController::class, 'destroy'])->name('contacts.destroy');

@@ -100,8 +100,8 @@
         <nav class="flex flex-col gap-6">
           <a href="/about" aria-label="Learn more about us" class="mobile-nav-link">About Us</a>
           <a href="/projects" aria-label="learn about projects" class="mobile-nav-link">Projects</a>
-          <a href="/event" aria-label="Learn about events" class="mobile-nav-link">Events &amp; News</a>
-          <a href="/customer-contact" aria-label="customer contact" class="mobile-nav-link">Contacts</a>
+          {{-- <a href="/event" aria-label="Learn about events" class="mobile-nav-link">News &amp; Events</a> --}}
+          <a href="/customer-contact" aria-label="customer contact" class="mobile-nav-link">Contact Us</a>
           <a href="{{ route('office.locations') }}" aria-label="office locations" class="mobile-nav-link">Office Locations</a>
           <a href="/blog" aria-label="blog pages" class="mobile-nav-link">Blog</a>
           @foreach($pages as $page)
@@ -253,8 +253,8 @@
           <a href="/" aria-label="Home page" class="text-white text-xl font-light transition-colors duration-300 no-underline hover:text-[#C0A46F]">Home</a>
           <a href="/about" aria-label="Learn more about us" class="text-white text-xl font-light transition-colors duration-300 no-underline hover:text-[#C0A46F]">About Us</a>
           <a href="/projects" aria-label="project page" class="text-white text-xl font-light transition-colors duration-300 no-underline hover:text-[#C0A46F]">Projects</a>
-          <a href="/event" aria-label="Learn more about event" class="text-white text-xl font-light transition-colors duration-300 no-underline hover:text-[#C0A46F]">Events &amp; News</a>
-          <a href="/customer-contact" aria-label="contact us" class="text-white text-xl font-light transition-colors duration-300 no-underline hover:text-[#C0A46F]">Contacts</a>
+          {{-- <a href="/event" aria-label="Learn more about event" class="text-white text-xl font-light transition-colors duration-300 no-underline hover:text-[#C0A46F]">News &amp; Events</a> --}}
+          <a href="/customer-contact" aria-label="contact us" class="text-white text-xl font-light transition-colors duration-300 no-underline hover:text-[#C0A46F]">Contact Us</a>
           <a href="{{ route('office.locations') }}" aria-label="office locations" class="text-white text-xl font-light transition-colors duration-300 no-underline hover:text-[#C0A46F]">Office Locations</a>
           <a href="/blog" aria-label="Learn more about blog" class="text-white text-xl font-light transition-colors duration-300 no-underline hover:text-[#C0A46F]">Blog</a>
           @foreach($pages as $page)
