@@ -137,9 +137,9 @@
         $extra = json_decode($blog->extra, true) ?? [];
         $isAdmin = auth()->check();
 
-        $canSeeBody = (!empty(trim(strip_tags($blog->body)))) && (($extra['status_body'] ?? '1') == '1' || $isAdmin);
-        $canSeeBody2 = (!empty(trim(strip_tags($blog->body_2)))) && (($extra['status_body_2'] ?? '1') == '1' || $isAdmin);
-        $canSeeBody3 = (!empty(trim(strip_tags($blog->body_3)))) && (($extra['status_body_3'] ?? '1') == '1' || $isAdmin);
+        $canSeeBody = (!\App\Support\Html::isBlank($blog->body)) && (($extra['status_body'] ?? '1') == '1' || $isAdmin);
+        $canSeeBody2 = (!\App\Support\Html::isBlank($blog->body_2)) && (($extra['status_body_2'] ?? '1') == '1' || $isAdmin);
+        $canSeeBody3 = (!\App\Support\Html::isBlank($blog->body_3)) && (($extra['status_body_3'] ?? '1') == '1' || $isAdmin);
     @endphp
     <!-- ১. Hero Section (Olive Background) -->
 

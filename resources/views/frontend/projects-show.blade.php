@@ -133,10 +133,10 @@
          $extra = is_array($extra) ? $extra : json_decode($project->extra, true) ?? [];
          $isAdmin = auth()->check();
 
-         $hasBody = !empty(trim(strip_tags($project->body)));
-         $hasBody2 = !empty(trim(strip_tags($project->body_2)));
-         $hasBody3 = !empty(trim(strip_tags($project->body_3)));
-         $hasBody4 = !empty(trim(strip_tags($project->body_4)));
+         $hasBody = !\App\Support\Html::isBlank($project->body);
+         $hasBody2 = !\App\Support\Html::isBlank($project->body_2);
+         $hasBody3 = !\App\Support\Html::isBlank($project->body_3);
+         $hasBody4 = !\App\Support\Html::isBlank($project->body_4);
 
          $canSeeBody = $hasBody && (($extra['status_body'] ?? '1') == '1' || $isAdmin);
          $canSeeBody2 = $hasBody2 && (($extra['status_body_2'] ?? '1') == '1' || $isAdmin);

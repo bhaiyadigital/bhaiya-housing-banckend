@@ -21,7 +21,7 @@
                         $sectionTitle = $extra[$titleKey] ?? "Read More Details";
                         $sectionStatus = $extra[$statusKey] ?? '1';
 
-                        $hasContent = !empty(trim(strip_tags($content)));
+                        $hasContent = !\App\Support\Html::isBlank($content);
 
                         $canSee = $hasContent && ($sectionStatus == '1' || $isAdmin);
                     @endphp

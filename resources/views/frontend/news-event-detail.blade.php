@@ -14,11 +14,11 @@
         $extra = is_array($item->extra) ? $item->extra : json_decode($item->extra, true) ?? [];
         $isAdmin = auth()->check();
 
-        $canSeeBody = !empty(trim(strip_tags($item->body))) && (($extra['status_body'] ?? '1') == '1' || $isAdmin);
+        $canSeeBody = !\App\Support\Html::isBlank($item->body) && (($extra['status_body'] ?? '1') == '1' || $isAdmin);
         $canSeeBody2 =
-            !empty(trim(strip_tags($item->body_2))) && (($extra['status_body_2'] ?? '1') == '1' || $isAdmin);
+            !\App\Support\Html::isBlank($item->body_2) && (($extra['status_body_2'] ?? '1') == '1' || $isAdmin);
         $canSeeBody3 =
-            !empty(trim(strip_tags($item->body_3))) && (($extra['status_body_3'] ?? '1') == '1' || $isAdmin);
+            !\App\Support\Html::isBlank($item->body_3) && (($extra['status_body_3'] ?? '1') == '1' || $isAdmin);
      @endphp
     <!-- ===== HERO ===== -->
     <section class="hero-fixed fixed top-0 left-0 w-full overflow-hidden
