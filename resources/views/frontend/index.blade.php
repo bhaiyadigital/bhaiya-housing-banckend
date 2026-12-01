@@ -795,7 +795,7 @@ font-size: clamp(150px, 14vw, 320px);                    font-weight:bolder;
         </div>
 
         {{-- Desktop: side-by-side layout --}}
-        <div class="hidden md:flex relative container mx-auto items-end mt-32" style="height: clamp(360px, 48vw, 580px);">
+        <div class="hidden md:flex relative container mx-auto items-end mt-32" style="height: clamp(360px, 48vw, 580px); margin-bottom: 140px;">
 
             {{-- Decorative stones --}}
             <div class="scroll-move absolute pointer-events-none" data-axis="Y" style="left: 0; top: 0; z-index: 3;">

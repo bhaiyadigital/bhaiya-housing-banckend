@@ -34,7 +34,7 @@
                                 class="bg-white rounded-lg overflow-hidden shadow-sm hover:shadow-md transition-shadow duration-300 group cursor-pointer">
                                 <div class="relative  overflow-hidden">
                                     <img style="padding:10px;border-radius:15px" src="{{ asset($blog->img_path) }}"
-                                        alt="Hotel"
+                                        alt="{{ $blog->title }}"
                                         class="w-full h-full object-cover group-hover:scale-95 transition-transform duration-300">
                                 </div>
                                 <div class="p-6">
@@ -42,11 +42,15 @@
                                         {{ $blog->title }}
                                     </h3>
                                     <p class="text-sm text-gray-400 mb-3">
-                                        {{ $blog->created_at ? \Carbon\Carbon::parse($blog->created_at)->format('d M Y') : '' }}
+                                        {{ ($blog->start_date ?? $blog->created_at) ? \Carbon\Carbon::parse($blog->start_date ?? $blog->created_at)->format('d F Y') : '' }}
                                     </p>
-                                    <p class="text-gray-600 text-sm mb-4">
-                                        {{ $blog->short }}
-                                    </p>
+                                    {{-- Show the excerpt only when it adds something beyond the title, and keep it to 3 lines --}}
+                                    @if (filled($blog->short) && trim(strip_tags($blog->short)) !== trim($blog->title))
+                                        <p class="text-gray-600 text-sm mb-4"
+                                            style="display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;">
+                                            {{ $blog->short }}
+                                        </p>
+                                    @endif
                                     <div class="flex items-center justify-between">
                                         <span class="text-xs text-gray-500"></span>
                                         <span

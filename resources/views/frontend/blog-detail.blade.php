@@ -216,7 +216,7 @@
 
                         <!-- Right side: Date -->
                         <div class="text-gray-500 text-sm font-bold uppercase tracking-widest flex items-center">
-                            {{ $blog->start_date ? \Carbon\Carbon::parse($blog->start_date)->format('F d, Y') : $blog->created_at->format('F d, Y') }}
+                            {{ $blog->start_date ? \Carbon\Carbon::parse($blog->start_date)->format('d F Y') : $blog->created_at->format('d F Y') }}
                         </div>
                     </div>
                     <img src="{{ asset($blog->img_path) }}" class="w-full " alt="{{ $blog->title }}" />
@@ -290,7 +290,7 @@
                                     </div>
                                     <div class="flex flex-col">
                                         <span class="text-xs font-bold text-gray-600 uppercase tracking-widest mb-1">
-                                            {{ $rb->start_date ? \Carbon\Carbon::parse($rb->start_date)->format('M d, Y') : $rb->created_at->format('M d, Y') }}
+                                            {{ $rb->start_date ? \Carbon\Carbon::parse($rb->start_date)->format('d F Y') : $rb->created_at->format('d F Y') }}
                                         </span>
                                         <h4
                                             class="text-gray-900 font-bold leading-snug text-sm transition-colors group-hover:text-[#5B5F4C]">
