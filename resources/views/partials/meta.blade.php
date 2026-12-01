@@ -9,9 +9,28 @@
 @php
     $pageMeta = $allMeta[$pageKey] ?? null;
 
-    $displayTitle = $title ?? ($pageMeta->meta_title ?? ($setting->meta_title ?? $setting->title));
+    // Per-page defaults, used only when the admin has not set a meta title/description
+    // for that page (Contents -> meta_info). Without these, every page without admin
+    // meta fell back to the Home title and description (duplicate titles in search results).
+    $pageDefaults = [
+        'about'            => ['About Us | Bhaiya Housing', 'Learn about Bhaiya Housing, part of Bhaiya Group: our mission, vision, leadership and the values behind every home we build.'],
+        'projects'         => ['Our Projects | Bhaiya Housing', 'Explore ongoing and upcoming residential and commercial projects by Bhaiya Housing in Dhaka.'],
+        'career'           => ['Careers | Bhaiya Housing', 'Join the Bhaiya Housing team. See current job openings and apply online.'],
+        'blog'             => ['Blog | Bhaiya Housing', 'Read the latest articles, news and real estate insights from Bhaiya Housing.'],
+        'blogs'            => ['Blog | Bhaiya Housing', 'Read the latest articles, news and real estate insights from Bhaiya Housing.'],
+        'event'            => ['News & Events | Bhaiya Housing', 'News, events and announcements from Bhaiya Housing.'],
+        'events'           => ['News & Events | Bhaiya Housing', 'News, events and announcements from Bhaiya Housing.'],
+        'customer'         => ['Contact Us as a Customer | Bhaiya Housing', 'Interested in a Bhaiya Housing apartment? Send us your enquiry and our team will get back to you.'],
+        'contact'          => ['Contact Us as a Customer | Bhaiya Housing', 'Interested in a Bhaiya Housing apartment? Send us your enquiry and our team will get back to you.'],
+        'landowner'        => ['Contact Us as a Landowner | Bhaiya Housing', 'Own land? Partner with Bhaiya Housing to turn your property into a landmark development.'],
+        'concern'          => ['Our Concerns | Bhaiya Group', 'Explore the companies and ventures under the Bhaiya Group umbrella.'],
+        'office-locations' => ['Office Locations | Bhaiya Housing', 'Find the Bhaiya Housing head office and corporate office in Dhaka, with address, phone and directions.'],
+    ];
+    $pageDefault = $pageDefaults[$pageKey] ?? null;
 
-    $displayDesc = strip_tags($description ?? ($pageMeta->meta_description ?? ($setting->meta_description ?? 'Building dreams since 1972.')));
+    $displayTitle = $title ?? ($pageMeta->meta_title ?? ($pageDefault[0] ?? ($setting->meta_title ?? $setting->title)));
+
+    $displayDesc = strip_tags($description ?? ($pageMeta->meta_description ?? ($pageDefault[1] ?? ($setting->meta_description ?? 'Building dreams since 1972.'))));
     $displayKeywords = $keywords ?? ($pageMeta->meta_keywords ?? ($setting->meta_keywords ?? ''));
 
     $shareImage = $image ?? (isset($setting->img_path) ? asset($setting->img_path) : asset('assets/images/logo.png'));
