@@ -797,6 +797,11 @@
          });
          (function() {
              const images = @json($sliderImages);
+             const galleryProjectName = @json($project->title ?? 'Bhaiya Housing project');
+             // Descriptive alt text for gallery photos, e.g. "Park Oasis - photo 3 of 12"
+             function galleryAlt(n) {
+                 return galleryProjectName + ' - photo ' + (idx(n) + 1) + ' of ' + images.length;
+             }
              const total = images.length;
              let autoTimer = null;
 
@@ -820,11 +825,12 @@
                  }
 
                  setTimeout(() => {
-                     document.getElementById('leftImg1').src = images[idx(a - 2)];
-                     document.getElementById('leftImg2').src = images[idx(a - 1)];
-                     centerImg.src = images[idx(a)];
-                     document.getElementById('rightImg1').src = images[idx(a + 1)];
-                     document.getElementById('rightImg2').src = images[idx(a + 2)];
+                     [['leftImg1', a - 2], ['leftImg2', a - 1], ['centerImg', a],
+                      ['rightImg1', a + 1], ['rightImg2', a + 2]].forEach(([id, n]) => {
+                         const el = document.getElementById(id);
+                         el.src = images[idx(n)];
+                         el.alt = galleryAlt(n);
+                     });
 
                      centerImg.style.opacity = '1';
                      centerImg.style.transform = 'scale(1)';
@@ -888,6 +894,7 @@
              function updateLightbox() {
                  const a = galleryState.active;
                  document.getElementById('lightboxImg').src = images[idx(a)];
+                 document.getElementById('lightboxImg').alt = galleryAlt(a);
                  document.getElementById('lightboxCounter').textContent =
                      String(a + 1).padStart(2, '0') + ' / ' + String(total).padStart(2, '0');
              }
