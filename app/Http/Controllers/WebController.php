@@ -140,7 +140,7 @@ class WebController extends Controller
 
         $leadersMessage = $this->fetchContent('leaders-message', 1);
         $leaders = Content::where('type', 'leaders-message-item')->where('status', 1)->get();
-        $visionaries     = Content::where('type', 'visionaries-item')->where('status', 1)->get();
+        $visionaries     = Content::where('type', 'visionaries-item')->where('status', 1)->orderBy('sort_order')->orderBy('id')->get();
         $aboutBhaiya     = Content::where('type', 'about-bhaiya')->where('status', 1)->first();
         $aboutBhaiyaGroup = Content::where('type', 'about-bhaiya-group')->where('status', 1)->first();
 
