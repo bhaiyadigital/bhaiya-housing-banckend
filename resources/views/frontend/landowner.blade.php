@@ -14,7 +14,7 @@
     <div class="absolute inset-0 flex items-center px-6 sm:px-10 md:px-20">
         <h1 class="text-white font-light md:pl-12 pt-20 md:pt-32 tracking-normal md:tracking-[-3px]"
             style="font-size: clamp(32px, 3.85vw, 74px); line-height: 1.2; font-weight: 500;">
-            We're here to assist you <br> with <span class="font-migra-italic">any inquiries</span>
+            Contact us <br> as a <span class="font-migra-italic">Landowner</span>
         </h1>
     </div>
 
@@ -24,47 +24,66 @@
 
  {{-- ── Top Bar ── --}}
 <style>
-    .contact-addr p, .contact-addr div { margin: 0 !important; padding: 0 !important; display: inline; }
-    .contact-addr { line-height: 1.4; }
+    .contact-bar-grid { display: grid; grid-template-columns: 1fr; gap: 20px; width: 100%; max-width: 980px; }
+    .contact-bar-item p { margin: 0; }
+    .contact-bar-label { color: #C0A46F; font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; margin-bottom: 6px !important; }
+    .contact-addr-line { color: rgba(255,255,255,0.85); font-size: 16px; font-weight: 300; line-height: 1.55; }
+    .contact-bar-row { display: flex; flex-wrap: wrap; gap: 14px 32px; align-items: center; padding-top: 16px; border-top: 1px solid rgba(255,255,255,0.15); }
+    .contact-bar-link { display: inline-flex; align-items: center; gap: 8px; color: rgba(255,255,255,0.85); font-size: 16px; font-weight: 300; text-decoration: none; transition: color .2s; }
+    .contact-bar-link:hover { color: #C0A46F; }
+    .contact-bar-map { text-decoration: underline; text-underline-offset: 4px; }
+    @media (min-width: 768px) {
+        .contact-bar-grid { grid-template-columns: 1fr 1fr; gap: 20px 48px; }
+        .contact-bar-row { grid-column: 1 / -1; }
+        .contact-addr-line, .contact-bar-link { font-size: 17px; }
+    }
 </style>
- <div class="w-full relative z-10 flex flex-col md:flex-row md:items-center gap-4 md:gap-6 py-8 md:py-0 md:h-40 px-6 sm:px-10 md:px-16 lg:px-[100px]"
-     style="background:#152018;">
+     <div class="contact-bar w-full relative z-10 flex flex-col md:flex-row md:items-center gap-6 md:gap-12 py-8 md:py-10 px-6 sm:px-10 md:px-16 lg:px-[100px]"
+         style="background:#152018;">
 
-     <p class="text-white font-medium text-xl md:text-2xl md:mr-auto">Let's talk!</p>
+         <p class="text-white font-medium text-xl md:text-2xl md:mr-auto" style="white-space:nowrap;">Let's talk!</p>
 
-     <div class="flex flex-col sm:flex-row flex-wrap sm:items-center gap-4 md:gap-6">
+         <div class="contact-bar-grid">
 
-         @if($setting?->body)
-         <div class="flex items-center gap-2 text-white text-base md:text-xl font-light opacity-80">
-             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                 <path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0118 0z" />
-                 <circle cx="12" cy="10" r="3" />
-             </svg>
-             <span class="contact-addr">{!! $setting->body !!}</span>
+             @if ($setting?->body)
+                 <div class="contact-bar-item">
+                     <p class="contact-bar-label">Head Office</p>
+                     <p class="contact-addr-line">{!! strip_tags($setting->body, '<br>') !!}</p>
+                 </div>
+             @endif
+
+             @if ($setting?->body_2)
+                 <div class="contact-bar-item">
+                     <p class="contact-bar-label">Corporate Office</p>
+                     <p class="contact-addr-line">{!! strip_tags($setting->body_2, '<br>') !!}</p>
+                 </div>
+             @endif
+
+             <div class="contact-bar-row">
+                 @if ($setting?->extra)
+                     <a href="tel:{{ preg_replace('/[^0-9+]/', '', $setting->extra) }}" class="contact-bar-link">
+                         <svg style="flex-shrink:0" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                             stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                             <path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81 19.79 19.79 0 01.19 1.22 2 2 0 012.18 0h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z" />
+                         </svg>
+                         {{ $setting->extra }}
+                     </a>
+                 @endif
+                 @if ($setting?->short)
+                     <a href="mailto:{{ $setting->short }}" class="contact-bar-link">
+                         <svg style="flex-shrink:0" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                             stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                             <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
+                             <polyline points="22,6 12,13 2,6" />
+                         </svg>
+                         {{ $setting->short }}
+                     </a>
+                 @endif
+                 <a href="{{ route('office.locations') }}" class="contact-bar-link contact-bar-map">View all offices &amp; map &rarr;</a>
+             </div>
+
          </div>
-         @endif
-
-         @if($setting?->extra)
-         <div class="flex items-center gap-2 text-white text-base md:text-xl font-light opacity-80">
-             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                 <path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81 19.79 19.79 0 01.19 1.22 2 2 0 012.18 0h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.91 7.09a16 16 0 006 6l.56-.56a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z" />
-             </svg>
-             <span>{{ $setting->extra }}</span>
-         </div>
-         @endif
-
-         @if($setting?->short)
-         <div class="flex items-center gap-2 text-white text-base md:text-xl font-light opacity-80">
-             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                 <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
-                 <polyline points="22,6 12,13 2,6" />
-             </svg>
-             <span>{{ $setting->short }}</span>
-         </div>
-         @endif
-
      </div>
- </div>
 
  {{-- ── Main Section ── --}}
 <section class="relative w-full overflow-hidden py-20" style="background:#F6F6F6;">
