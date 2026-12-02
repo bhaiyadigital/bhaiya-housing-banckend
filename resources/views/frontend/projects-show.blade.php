@@ -244,10 +244,15 @@
                              </div>
                          @endif
 
-                         @if (!empty($extra['status']))
+                         @if (!empty($extra['status']) || !empty($extra['sold_out']))
                              <div class="flex gap-8 py-4" style="border-bottom:1px solid #e0dbd4;">
                                  <p class="text-sm font-light text-gray-500 w-40 flex-shrink-0">Status</p>
-                                 <p class="text-sm font-light text-gray-700">{{ ucfirst($extra['status']) }}</p>
+                                 <p class="text-sm font-light text-gray-700">
+                                     {{ !empty($extra['status']) ? ucfirst($extra['status']) : '' }}
+                                     @if (!empty($extra['sold_out']))
+                                         <span style="display:inline-block;margin-left:{{ !empty($extra['status']) ? '8px' : '0' }};background:#b91c1c;color:#fff;font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;padding:3px 10px;border-radius:3px;vertical-align:middle;">Sold Out</span>
+                                     @endif
+                                 </p>
                              </div>
                          @endif
 

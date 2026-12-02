@@ -315,6 +315,17 @@ class WebController extends Controller
         return view('frontend.index', compact('hero', 'dreams', 'extraImages', 'featuredProjects', 'expertise', 'storiesSection', 'storiesItems', 'newsEvents', 'partners'));
     }
 
+    /** The project's `extra` JSON as an array (it may be stored as a JSON string or already decoded). */
+    private function projectExtra($project): array
+    {
+        $extra = $project->extra;
+        if (is_string($extra)) {
+            $extra = json_decode($extra, true);
+        }
+
+        return is_array($extra) ? $extra : [];
+    }
+
     public function projects(Request $request)
     {
         $query = Content::where('type', 'meta_info')
@@ -344,7 +355,8 @@ class WebController extends Controller
                     'type'     => strtolower($p->short ?? ''),
                     'location' => $p->location ?? '',
                     'img'      => $p->img_path ? asset(ltrim($p->img_path, '/')) : asset('frontend/images/building.webp'),
-                    'status'   => strtolower(json_decode($p->extra ?? '{}', true)['status'] ?? 'ongoing'),
+                    'status'   => strtolower($this->projectExtra($p)['status'] ?? 'ongoing'),
+                    'sold_out' => !empty($this->projectExtra($p)['sold_out']),
 
                     'url'      => route('projects.show', ['name' => $slug]),
                 ];

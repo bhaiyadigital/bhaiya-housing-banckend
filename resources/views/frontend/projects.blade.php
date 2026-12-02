@@ -92,6 +92,7 @@
                          <option value="upcoming">Upcoming</option>
                          <option value="ongoing">Ongoing</option>
                          <option value="complete">Complete</option>
+                         <option value="sold-out">Sold Out</option>
                      </select>
                      <div class="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-gray-500">
                          <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
@@ -196,6 +197,14 @@
              return extra.status || '';
          }
 
+         // ── Does a project match the selected status? "Sold Out" is a separate flag, so a project can be
+         //    e.g. Ongoing and Sold Out at the same time. ──
+         function statusMatches(p, selected) {
+             if (selected === 'all') return true;
+             if (selected === 'sold-out') return !!p.sold_out;
+             return getStatus(p).toLowerCase() === selected;
+         }
+
          // ── Helper to safely extract project Type ──
          function getType(p) {
              if (p.type) return p.type;
@@ -209,7 +218,8 @@
              return `
             <a href="${finalUrl}" aria-label="View ${p.title}" class="block group">
                 <div class="group cursor-pointer pl-4 md:pl-10">
-                    <div class="overflow-hidden mb-4 h-[350px] md:h-[600px] w-full">
+                    <div class="overflow-hidden mb-4 h-[350px] md:h-[600px] w-full" style="position:relative;">
+                        ${p.sold_out ? '<span style="position:absolute;top:12px;left:12px;z-index:2;background:#b91c1c;color:#fff;font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;padding:5px 12px;border-radius:3px;">Sold Out</span>' : ''}
                         <img
                             src="${p.img}"
                             alt="${p.title}"
@@ -259,7 +269,7 @@
                  const projectType = getType(project).toLowerCase();
 
                  // স্ট্যাটাস এবং টাইপ ম্যাচ করছে কিনা যাচাই
-                 const matchesStatus = (selectedStatus === 'all' || projectStatus === selectedStatus);
+                 const matchesStatus = statusMatches(project, selectedStatus);
                  const matchesType = (selectedType === 'all' || projectType.includes(selectedType));
 
                  if (matchesStatus && matchesType && project.location) {
@@ -308,7 +318,7 @@
                  const projectType = getType(p).toLowerCase();
                  const projectLoc = (p.location || '').toLowerCase();
 
-                 const matchStatus = status === 'all' || projectStatus === status;
+                 const matchStatus = statusMatches(p, status);
                  const matchType = type === 'all' || projectType.includes(type);
                  const matchLocation = location === 'all' || projectLoc.includes(location);
 
