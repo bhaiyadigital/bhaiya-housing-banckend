@@ -59,6 +59,7 @@ class ContentController extends Controller
 
         $extra = json_encode([
             'status'          => $request->input('extra_status'),
+            'sold_out'        => $request->boolean('extra_sold_out'),
             'size'            => $sizeValue,
             'building_height' => $request->input('extra_height'),
             'facing'          => $request->input('extra_facing'),
@@ -152,32 +153,77 @@ class ContentController extends Controller
             }
         }
 
-        // 2. existing_order অনুযায়ী reorder করো
-        if ($request->filled('existing_order')) {
-            $order     = explode(',', $request->input('existing_order'));
-            $reordered = [];
-            foreach ($order as $idx) {
-                $idx = (int)$idx;
-                if (isset($existingPaths[$idx])) {
-                    $reordered[] = $existingPaths[$idx];
+        // 2 + 3. Final order of the photos.
+        //  New form: "image_order" lists every photo in the order shown on screen
+        //            ("e2,n0,e0,n1": eX = saved photo X, nX = X-th newly uploaded file),
+        //            so a new photo can be the cover and nothing has to be deleted first.
+        //  Old form (no image_order): reorder with existing_order, then append new uploads.
+        if ($request->filled('image_order')) {
+            $uploaded = $request->file('img_paths') ?? [];
+            if (!is_array($uploaded)) {
+                $uploaded = [$uploaded];
+            }
+            $newPaths = [];
+            foreach (array_values($uploaded) as $k => $file) {
+                if ($file && $file->isValid()) {
+                    $newPaths[$k] = $this->uploadImage($file);
                 }
             }
-            $existingPaths = $reordered;
-        } else {
-            $existingPaths = array_values($existingPaths);
-        }
 
-        // 3. নতুন upload append করো
-        //    hasFile() চেক করার আগে নিশ্চিত করো file আছে কিনা
-        if ($request->hasFile('img_paths')) {
-            $uploadedFiles = $request->file('img_paths');
-            // single file হলেও array হিসেবে handle করো
-            if (!is_array($uploadedFiles)) {
-                $uploadedFiles = [$uploadedFiles];
+            $final = [];
+            $usedExisting = [];
+            $usedNew = [];
+            foreach (array_filter(explode(',', $request->input('image_order'))) as $token) {
+                $token = trim($token);
+                $num   = (int) substr($token, 1);
+                if ($token !== '' && $token[0] === 'e' && isset($existingPaths[$num]) && !isset($usedExisting[$num])) {
+                    $final[] = $existingPaths[$num];
+                    $usedExisting[$num] = true;
+                } elseif ($token !== '' && $token[0] === 'n' && isset($newPaths[$num]) && !isset($usedNew[$num])) {
+                    $final[] = $newPaths[$num];
+                    $usedNew[$num] = true;
+                }
             }
-            foreach ($uploadedFiles as $file) {
-                if ($file && $file->isValid()) {
-                    $existingPaths[] = $this->uploadImage($file);
+            // Safety net: never lose a photo that was not mentioned in the order.
+            foreach ($existingPaths as $idx => $path) {
+                if (!isset($usedExisting[$idx])) {
+                    $final[] = $path;
+                }
+            }
+            foreach ($newPaths as $k => $path) {
+                if (!isset($usedNew[$k])) {
+                    $final[] = $path;
+                }
+            }
+            $existingPaths = $final;
+        } else {
+            // 2. existing_order অনুযায়ী reorder করো
+            if ($request->filled('existing_order')) {
+                $order     = explode(',', $request->input('existing_order'));
+                $reordered = [];
+                foreach ($order as $idx) {
+                    $idx = (int)$idx;
+                    if (isset($existingPaths[$idx])) {
+                        $reordered[] = $existingPaths[$idx];
+                    }
+                }
+                $existingPaths = $reordered;
+            } else {
+                $existingPaths = array_values($existingPaths);
+            }
+
+            // 3. নতুন upload append করো
+            //    hasFile() চেক করার আগে নিশ্চিত করো file আছে কিনা
+            if ($request->hasFile('img_paths')) {
+                $uploadedFiles = $request->file('img_paths');
+                // single file হলেও array হিসেবে handle করো
+                if (!is_array($uploadedFiles)) {
+                    $uploadedFiles = [$uploadedFiles];
+                }
+                foreach ($uploadedFiles as $file) {
+                    if ($file && $file->isValid()) {
+                        $existingPaths[] = $this->uploadImage($file);
+                    }
                 }
             }
         }
@@ -210,6 +256,7 @@ class ContentController extends Controller
 
         $extra = json_encode([
             'status'          => $request->input('extra_status'),
+            'sold_out'        => $request->boolean('extra_sold_out'),
             'size'            => $sizeValue,
             'building_height' => $request->input('extra_height'),
             'facing'          => $request->input('extra_facing'),
@@ -295,7 +342,6 @@ class ContentController extends Controller
     public function index($type)
     {
         $datas = Content::where('type', $type)->orderBy('sort_order', 'asc')->orderBy('id', 'asc')->get();
-        Log::info('Fetched ' . count($datas) . ' items of type ' . $datas);
         return view('backend.content.index', compact('datas', 'type'));
     }
     public function show($id)
@@ -305,7 +351,12 @@ class ContentController extends Controller
     }
     public function uploadImage($image)
     {
-        $imageName = $image->getClientOriginalName();
+        // Keep the original name readable but make it unique, otherwise two uploads called
+        // "1.jpg" silently overwrite each other (even across different projects).
+        $original = pathinfo($image->getClientOriginalName(), PATHINFO_FILENAME);
+        $ext      = strtolower($image->getClientOriginalExtension() ?: 'jpg');
+        $safe     = trim(preg_replace('/[^A-Za-z0-9_-]+/', '-', $original), '-') ?: 'image';
+        $imageName = \Illuminate\Support\Str::limit($safe, 60, '') . '-' . date('ymd-His') . '-' . \Illuminate\Support\Str::lower(\Illuminate\Support\Str::random(5)) . '.' . $ext;
         $image->move(public_path('images'), $imageName);
 
         return 'images/' . $imageName;

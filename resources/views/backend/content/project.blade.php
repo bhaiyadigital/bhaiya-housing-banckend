@@ -10,6 +10,11 @@
             <div class="card card-success card-outline mb-4">
                 <div class="card-header">
                     <div class="card-title">Create New Project</div>
+                    <div class="card-tools">
+                        <a href="{{ route('content.index', $type) }}" class="btn btn-sm btn-outline-secondary">
+                            <i class="bi bi-arrow-left"></i> Back to List
+                        </a>
+                    </div>
                 </div>
                 <div class="card-body">
 
@@ -72,6 +77,12 @@
                                             <option value="upcoming">Upcoming</option>
                                             <option value="complete">Complete</option>
                                         </select>
+                                        <div class="form-check mt-2">
+                                            <input class="form-check-input" type="checkbox" name="extra_sold_out" id="extraSoldOut" value="1">
+                                            <label class="form-check-label small" for="extraSoldOut">
+                                                <b>Sold Out</b>
+                                            </label>
+                                        </div>
                                     </div>
                                     <div class="col-md-6 mb-3">
                                         <label class="form-label small">Size / Apartment Types</label>
@@ -202,39 +213,8 @@
                         </div>
                     </div>
 
-                    {{-- Multiple Images --}}
-                    <div class="mb-3">
-                        <div class="d-flex align-items-center justify-content-between mb-1">
-                            <label class="form-label fw-semibold mb-0">Multiple Images</label>
-                            <span class="badge bg-light text-primary border" style="font-size: 11px; font-weight: 600;" title="Recommended aspect ratio and dimensions">
-                                <i class="bi bi-aspect-ratio me-1"></i>1200 × 800 px (3:2 Landscape)
-                            </span>
-                        </div>
-                        <input type="file" id="multiInput" name="img_paths[]" multiple accept="image/*"
-                            style="display:none">
-
-                        {{-- Drop Zone --}}
-                        <div id="dropZone" onclick="triggerMultiFile()"
-                            style="border:1.5px dashed #ced4da; border-radius:8px; padding:1.5rem; text-align:center;
-                               cursor:pointer; background:#f8f9fa; transition:.2s;">
-                            <i class="bi bi-cloud-upload fs-3 text-muted"></i>
-                            <p class="text-muted small mb-2 mt-1">Drag &amp; drop images here, or click to browse</p>
-                            <button type="button" class="btn btn-outline-secondary btn-sm"
-                                onclick="event.stopPropagation(); triggerMultiFile()">
-                                Choose files
-                            </button>
-                        </div>
-
-                        <div class="mt-1 d-flex gap-2 flex-wrap align-items-start">
-                            <span class="badge bg-primary">1st → Cover</span>
-                            <span class="badge bg-secondary">2nd → At a Glance</span>
-                            <span class="badge bg-secondary">3rd → Gallery Left</span>
-                            <span class="badge bg-secondary">4th → Gallery Right</span>
-                            <span class="badge bg-dark">5th+ → Slider</span>
-                            <span class="text-muted small ms-auto" id="imgCount"></span>
-                        </div>
-                        <div id="multiPreview" class="mt-2 d-flex gap-2 flex-wrap align-items-start"></div>
-                    </div>
+                    {{-- Project photos: one list for new photos (set cover, reorder, remove) --}}
+                    @include('backend.content.partials.project-images', ['existingImages' => []])
 
                     {{-- SEO --}}
                     <div class="card border mt-3">
@@ -265,7 +245,9 @@
                 </div>
                 <div class="card-footer">
                     <button type="submit" class="btn btn-success px-5">Create Project</button>
-                    <a href="{{ url()->previous() }}" class="btn btn-secondary ms-2">Cancel</a>
+                    <a href="{{ route('content.index', $type) }}" class="btn btn-secondary ms-2">
+                        <i class="bi bi-arrow-left"></i> Back to List
+                    </a>
                 </div>
             </div>
         </form>
@@ -463,188 +445,6 @@
             preview.appendChild(wrap);
         }
 
-        // ════════════════════════════════════════════════════════
-        // Multiple Images — drag-drop + reorder + remove
-        // ════════════════════════════════════════════════════════
-        const SLOT_LABELS = [
-            '1st: Cover',
-            '2nd: At a Glance',
-            '3rd: Gallery Left',
-            '4th: Gallery Right',
-        ];
-
-        function getSlotLabel(i) {
-            if (i < SLOT_LABELS.length) {
-                return {
-                    text: SLOT_LABELS[i],
-                    cls: i === 0 ? 'bg-primary' : 'bg-secondary'
-                };
-            }
-            return {
-                text: `Slider ${i - 3}`,
-                cls: 'bg-dark'
-            };
-        }
-
-        let multiFiles = [];
-        let dragSrc = null;
-
-        const dropZone = document.getElementById('dropZone');
-        const multiInput = document.getElementById('multiInput');
-
-        function triggerMultiFile() {
-            multiInput.click();
-        }
-
-        multiInput.addEventListener('change', function() {
-            addFiles(this.files);
-            this.value = '';
-        });
-
-        dropZone.addEventListener('dragover', e => {
-            e.preventDefault();
-            dropZone.style.borderColor = '#0d6efd';
-            dropZone.style.background = '#e8f0fe';
-        });
-        dropZone.addEventListener('dragleave', () => {
-            dropZone.style.borderColor = '#ced4da';
-            dropZone.style.background = '#f8f9fa';
-        });
-        dropZone.addEventListener('drop', e => {
-            e.preventDefault();
-            dropZone.style.borderColor = '#ced4da';
-            dropZone.style.background = '#f8f9fa';
-            addFiles(e.dataTransfer.files);
-        });
-
-        function addFiles(incoming) {
-            Array.from(incoming).forEach(f => {
-                if (!f.type.startsWith('image/')) return;
-                multiFiles.push({
-                    file: f,
-                    url: URL.createObjectURL(f)
-                });
-            });
-            syncInput();
-            renderMulti();
-        }
-
-        function removeFile(i) {
-            URL.revokeObjectURL(multiFiles[i].url);
-            multiFiles.splice(i, 1);
-            syncInput();
-            renderMulti();
-        }
-
-        function syncInput() {
-            const dt = new DataTransfer();
-            multiFiles.forEach(m => dt.items.add(m.file));
-            multiInput.files = dt.files;
-            const countEl = document.getElementById('imgCount');
-            if (countEl) countEl.textContent = multiFiles.length ? `${multiFiles.length} image(s) selected` : '';
-        }
-
-        function renderMulti() {
-            const preview = document.getElementById('multiPreview');
-            preview.innerHTML = '';
-
-            multiFiles.forEach((item, i) => {
-                const slot = getSlotLabel(i);
-
-                const card = document.createElement('div');
-                card.draggable = true;
-                card.dataset.index = i;
-                card.style.cssText = 'position:relative;width:110px;text-align:center;cursor:grab;' +
-                    'border:1px solid #dee2e6;border-radius:6px;overflow:visible;background:#fff;';
-
-                card.addEventListener('dragstart', e => {
-                    dragSrc = i;
-                    setTimeout(() => card.style.opacity = '.35', 0);
-                    e.dataTransfer.effectAllowed = 'move';
-                });
-                card.addEventListener('dragend', () => {
-                    card.style.opacity = '1';
-                    preview.querySelectorAll('[data-index]').forEach(c => c.style.outline = '');
-                });
-                card.addEventListener('dragover', e => {
-                    e.preventDefault();
-                    preview.querySelectorAll('[data-index]').forEach(c => c.style.outline = '');
-                    card.style.outline = '2px solid #0d6efd';
-                });
-                card.addEventListener('drop', e => {
-                    e.preventDefault();
-                    const dest = parseInt(card.dataset.index);
-                    if (dragSrc === null || dragSrc === dest) return;
-                    const moved = multiFiles.splice(dragSrc, 1)[0];
-                    multiFiles.splice(dest, 0, moved);
-                    dragSrc = null;
-                    syncInput();
-                    renderMulti();
-                });
-
-                const imgContainer = document.createElement('div');
-                imgContainer.style.position = 'relative';
-
-                const img = document.createElement('img');
-                img.src = item.url;
-                img.style.cssText = 'width:110px;height:80px;object-fit:cover;' +
-                    'border-radius:5px 5px 0 0;display:block;pointer-events:none;';
-
-                const dimBadge = document.createElement('span');
-                dimBadge.className = 'badge bg-dark bg-opacity-75 text-white position-absolute bottom-0 start-0 m-1';
-                dimBadge.style.cssText = 'font-size: 8px; font-weight: 500;';
-                dimBadge.textContent = '...';
-
-                // Read natural resolution
-                const probeImg = new Image();
-                probeImg.onload = function() {
-                    dimBadge.textContent = `${this.naturalWidth} × ${this.naturalHeight}`;
-                };
-                probeImg.src = item.url;
-
-                imgContainer.appendChild(img);
-                imgContainer.appendChild(dimBadge);
-
-                const label = document.createElement('div');
-                label.className = `badge ${slot.cls} mt-1 mb-1 d-block mx-1`;
-                label.style.cssText = 'font-size:9px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;';
-                label.textContent = slot.text;
-
-                const rem = document.createElement('button');
-                rem.type = 'button';
-                rem.innerHTML = '&times;';
-                rem.title = 'Remove';
-                rem.style.cssText = 'position:absolute;top:-7px;right:-7px;width:20px;height:20px;' +
-                    'border-radius:50%;background:red;color:#fff;border:none;' +
-                    'font-size:13px;line-height:18px;cursor:pointer;padding:0;z-index:10;';
-                rem.onclick = e => {
-                    e.stopPropagation();
-                    removeFile(i);
-                };
-
-                card.appendChild(imgContainer);
-                card.appendChild(label);
-                card.appendChild(rem);
-                preview.appendChild(card);
-            });
-
-            // "+ Add more" tile
-            const addBtn = document.createElement('div');
-            addBtn.title = 'Add more images';
-            addBtn.style.cssText = 'width:110px;height:108px;border:1.5px dashed #ced4da;border-radius:6px;' +
-                'display:flex;flex-direction:column;align-items:center;justify-content:center;' +
-                'cursor:pointer;color:#6c757d;font-size:12px;gap:4px;';
-            addBtn.innerHTML = '<span style="font-size:22px">+</span><span>Add more</span>';
-            addBtn.onclick = () => {
-                const inp = document.createElement('input');
-                inp.type = 'file';
-                inp.multiple = true;
-                inp.accept = 'image/*';
-                inp.onchange = () => addFiles(inp.files);
-                inp.click();
-            };
-            preview.appendChild(addBtn);
-        }
         // ── Size rows ──────────────────────────────────────────────
         function addSizeRow() {
             const container = document.getElementById('sizeRows');

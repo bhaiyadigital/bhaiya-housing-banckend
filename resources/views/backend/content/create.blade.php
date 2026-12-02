@@ -162,6 +162,9 @@
                 </div>
                 <div class="card-footer">
                     <button type="submit" class="btn btn-success">Submit</button>
+                    <a href="{{ route('content.index', $type) }}" class="btn btn-secondary ms-2">
+                        <i class="bi bi-arrow-left"></i> Back to List
+                    </a>
                 </div>
             </div>
         </form>

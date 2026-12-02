@@ -12,6 +12,11 @@
             <div class="card card-success card-outline mb-4">
                 <div class="card-header">
                     <div class="card-title">Edit Project — {{ $content->title }}</div>
+                    <div class="card-tools">
+                        <a href="{{ route('content.index', $type) }}" class="btn btn-sm btn-outline-secondary">
+                            <i class="bi bi-arrow-left"></i> Back to List
+                        </a>
+                    </div>
                 </div>
                 <div class="card-body">
                     @if (session('error'))
@@ -90,6 +95,12 @@
                                                 {{ ($extra['status'] ?? '') === 'complete' ? 'selected' : '' }}>Complete
                                             </option>
                                         </select>
+                                        <div class="form-check mt-2">
+                                            <input class="form-check-input" type="checkbox" name="extra_sold_out" id="extraSoldOut" value="1" {{ !empty($extra['sold_out']) ? 'checked' : '' }}>
+                                            <label class="form-check-label small" for="extraSoldOut">
+                                                <b>Sold Out</b>
+                                            </label>
+                                        </div>
                                     </div>
                                     <div class="col-md-6 mb-3">
                                         <label class="form-label small">Size / Apartment Types</label>
@@ -300,102 +311,8 @@
                         </div>
                     </div>
 
-                    {{-- ═══════════════════════════════════════════════════════════
-                     Multiple Images — existing reorder/delete + new drag-drop
-                ════════════════════════════════════════════════════════════ --}}
-                    <div class="mb-3">
-                        <div class="d-flex align-items-center justify-content-between mb-1">
-                            <label class="form-label fw-semibold mb-0">Multiple Images</label>
-                            <span class="badge bg-light text-primary border" style="font-size: 11px; font-weight: 600;" title="Recommended aspect ratio and dimensions">
-                                <i class="bi bi-aspect-ratio me-1"></i>1200 × 800 px (3:2 Landscape)
-                            </span>
-                        </div>
-
-                        {{-- ── Existing images ── --}}
-                        @if (!empty($imgPaths) && count($imgPaths) > 0)
-                            <p class="text-muted small mb-1">
-                                <i class="bi bi-arrows-move"></i>
-                                Drag করে existing images reorder করুন। নতুন order submit এ save হবে।
-                            </p>
-                            {{-- Hidden: stores final order of existing image indexes --}}
-                            <input type="hidden" name="existing_order" id="existingOrderInput"
-                                value="{{ implode(',', array_keys($imgPaths)) }}">
-
-                            <div class="d-flex gap-2 flex-wrap mb-2" id="existingGrid">
-                                @foreach ($imgPaths as $i => $img)
-                                    @php
-                                        $exLabels = [
-                                            '1st: Cover',
-                                            '2nd: At a Glance',
-                                            '3rd: Gallery Left',
-                                            '4th: Gallery Right',
-                                        ];
-                                        $exLabel = $exLabels[$i] ?? 'Slider ' . ($i - 3);
-                                    @endphp
-                                    <div class="existing-card" data-idx="{{ $i }}" draggable="true"
-                                        style="position:relative; width:110px; text-align:center; cursor:grab;
-                                   border:1px solid #dee2e6; border-radius:6px; background:#fff; overflow:visible;">
-
-                                        <div style="position: relative;">
-                                            <img src="{{ asset($img) }}" id="existingImg{{ $i }}"
-                                                style="width:110px; height:80px; object-fit:cover;
-                                           border-radius:5px 5px 0 0; display:block; pointer-events:none;"
-                                                onload="displayCompactDimensions(this, 'exDim{{ $i }}')">
-                                            <span id="exDim{{ $i }}" class="badge bg-dark bg-opacity-75 text-white position-absolute bottom-0 start-0 m-1" style="font-size: 8px; font-weight: 500;">
-                                                ...
-                                            </span>
-                                        </div>
-
-                                        <div class="existing-label badge bg-{{ $i === 0 ? 'primary' : ($i < 3 ? 'secondary' : 'dark') }} mt-1 mb-1 d-block mx-1"
-                                            style="font-size:9px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">
-                                            {{ $exLabel }}
-                                        </div>
-
-                                        <div
-                                            class="form-check mb-1 d-flex justify-content-center gap-1 align-items-center">
-                                            <input class="form-check-input border-danger" type="checkbox"
-                                                name="delete_images[]" value="{{ $i }}"
-                                                id="delImg{{ $i }}"
-                                                onchange="toggleExistingDelete(this, {{ $i }})">
-                                            <label class="form-check-label text-danger" style="font-size:11px;"
-                                                for="delImg{{ $i }}">Delete</label>
-                                        </div>
-                                    </div>
-                                @endforeach
-                            </div>
-                            <small class="text-muted d-block mb-2">
-                                New uploads will be appended after existing images.
-                            </small>
-                        @endif
-
-                        {{-- ── New images drop zone ── --}}
-                        <input type="file" id="multiInput" name="img_paths[]" multiple accept="image/*"
-                            style="display:none">
-
-                        <div id="newDropZone" onclick="triggerMultiFile()"
-                            style="border:1.5px dashed #ced4da; border-radius:8px; padding:1.2rem;
-                               text-align:center; cursor:pointer; background:#f8f9fa; transition:.2s;">
-                            <i class="bi bi-cloud-upload fs-4 text-muted"></i>
-                            <p class="text-muted small mb-2 mt-1">
-                                New image add করতে drag &amp; drop করুন বা click করুন
-                            </p>
-                            <button type="button" class="btn btn-outline-secondary btn-sm"
-                                onclick="event.stopPropagation(); triggerMultiFile()">
-                                Choose files
-                            </button>
-                        </div>
-
-                        <div class="mt-1 d-flex gap-2 flex-wrap align-items-center">
-                            <span class="badge bg-primary">1st → Cover</span>
-                            <span class="badge bg-secondary">2nd → At a Glance</span>
-                            <span class="badge bg-secondary">3rd → Gallery Left</span>
-                            <span class="badge bg-secondary">4th → Gallery Right</span>
-                            <span class="badge bg-dark">5th+ → Slider</span>
-                            <span class="text-muted small ms-auto" id="newImgCount"></span>
-                        </div>
-
-                        <div id="newMultiPreview" class="mt-2 d-flex gap-2 flex-wrap align-items-start"></div>
-                    </div>
+                    {{-- Project photos: one list for saved + new photos (set cover, reorder, remove) --}}
+                    @include('backend.content.partials.project-images', ['existingImages' => $imgPaths ?? []])
 
                     {{-- SEO --}}
                     <div class="card border mt-3">
@@ -432,7 +349,9 @@
                         class="btn btn-dark  text-white">
                         <i class="fa-solid fa-eye mr-1"></i> View Content
                     </a>
-                    <a href="{{ url()->previous() }}" class="btn btn-secondary ms-2">Cancel</a>
+                    <a href="{{ route('content.index', $type) }}" class="btn btn-secondary ms-2">
+                        <i class="bi bi-arrow-left"></i> Back to List
+                    </a>
                 </div>
             </div>
         </form>
@@ -689,309 +608,6 @@
             preview.appendChild(wrap);
         }
 
-        // ════════════════════════════════════════════════════════
-        // EXISTING IMAGES — drag-to-reorder + delete shade
-        // ════════════════════════════════════════════════════════
-        (function() {
-            const grid = document.getElementById('existingGrid');
-            if (!grid) return;
-
-            const LABELS = ['1st: Cover', '2nd: At a Glance', '3rd: Gallery Left', '4th: Gallery Right'];
-            let dragSrc = null;
-
-            function updateExistingLabels() {
-                const cards = grid.querySelectorAll('.existing-card');
-                const order = [];
-                cards.forEach((card, i) => {
-                    const lbl = card.querySelector('.existing-label');
-                    const badgeClass = i === 0 ? 'bg-primary' : i < 3 ? 'bg-secondary' : 'bg-dark';
-                    lbl.className = `existing-label badge ${badgeClass} mt-1 mb-1 d-block mx-1`;
-                    lbl.style.cssText =
-                        'font-size:9px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;';
-                    lbl.textContent = LABELS[i] ?? `Slider ${i - 3}`;
-                    order.push(card.dataset.idx);
-                });
-                const inp = document.getElementById('existingOrderInput');
-                if (inp) inp.value = order.join(',');
-            }
-
-            grid.addEventListener('dragstart', e => {
-                const card = e.target.closest('.existing-card');
-                if (!card) return;
-                dragSrc = card;
-                setTimeout(() => card.style.opacity = '.35', 0);
-                e.dataTransfer.effectAllowed = 'move';
-            });
-
-            grid.addEventListener('dragend', () => {
-                grid.querySelectorAll('.existing-card').forEach(c => {
-                    c.style.opacity = '1';
-                    c.style.outline = '';
-                });
-            });
-
-            grid.addEventListener('dragover', e => {
-                e.preventDefault();
-                const card = e.target.closest('.existing-card');
-                if (!card || card === dragSrc) return;
-                grid.querySelectorAll('.existing-card').forEach(c => c.style.outline = '');
-                card.style.outline = '2px solid #0d6efd';
-                e.dataTransfer.dropEffect = 'move';
-            });
-
-            grid.addEventListener('drop', e => {
-                e.preventDefault();
-                const target = e.target.closest('.existing-card');
-                if (!target || target === dragSrc || !dragSrc) return;
-                const cards = [...grid.querySelectorAll('.existing-card')];
-                const srcIdx = cards.indexOf(dragSrc);
-                const tgtIdx = cards.indexOf(target);
-                if (srcIdx < tgtIdx) grid.insertBefore(dragSrc, target.nextSibling);
-                else grid.insertBefore(dragSrc, target);
-                grid.querySelectorAll('.existing-card').forEach(c => c.style.outline = '');
-                dragSrc = null;
-                updateExistingLabels();
-            });
-        })();
-
-        function toggleExistingDelete(checkbox, idx) {
-            const img = document.getElementById('existingImg' + idx);
-            const card = checkbox.closest('.existing-card');
-            if (img) img.style.opacity = checkbox.checked ? '0.25' : '1';
-            if (card) card.style.outline = checkbox.checked ? '2px solid red' : '';
-        }
-
-        // ════════════════════════════════════════════════════════
-        // NEW IMAGES — drag-drop zone + card reorder + remove
-        // existing image count বুঝে label assign করে
-        // ════════════════════════════════════════════════════════
-
-        // সব slot এর নাম — index 0 থেকে শুরু (combined position)
-        const ALL_SLOT_LABELS = [
-            '1st: Cover',
-            '2nd: At a Glance',
-            '3rd: Gallery Left',
-            '4th: Gallery Right',
-        ];
-
-        // ── Existing image count (delete checkbox বাদ দিয়ে live count) ──
-        function getActiveExistingCount() {
-            const grid = document.getElementById('existingGrid');
-            if (!grid) return 0;
-            const cards = grid.querySelectorAll('.existing-card');
-            let active = 0;
-            cards.forEach(card => {
-                const idx = card.dataset.idx;
-                const checkbox = document.getElementById('delImg' + idx);
-                if (!checkbox || !checkbox.checked) active++;
-            });
-            return active;
-        }
-
-        // ── New image এর global position = existing active count + new index ──
-        function getNewSlotLabel(newIndex) {
-            const existingCount = getActiveExistingCount();
-            const globalPos = existingCount + newIndex; // 0-based combined position
-            if (globalPos < ALL_SLOT_LABELS.length) {
-                return {
-                    text: ALL_SLOT_LABELS[globalPos],
-                    cls: globalPos === 0 ? 'bg-primary' : 'bg-secondary'
-                };
-            }
-            return {
-                text: `Slider ${globalPos - 3}`,
-                cls: 'bg-dark'
-            };
-        }
-
-        let newFiles = [];
-        let newDragSrc = null;
-
-        const newDropZone = document.getElementById('newDropZone');
-        const multiInput = document.getElementById('multiInput');
-
-        // function triggerMultiFile() {
-        //     multiInput.click();
-        // }
-
-        // multiInput.addEventListener('change', function() {
-        //     addNewFiles(this.files);
-        //     this.value = '';
-        // });
-        function triggerMultiFile() {
-            const tempInput = document.createElement('input');
-            tempInput.type = 'file';
-            tempInput.multiple = true;
-            tempInput.accept = 'image/*';
-            tempInput.onchange = () => addNewFiles(tempInput.files);
-            tempInput.click();
-        }
-        newDropZone.addEventListener('dragover', e => {
-            e.preventDefault();
-            newDropZone.style.borderColor = '#0d6efd';
-            newDropZone.style.background = '#e8f0fe';
-        });
-        newDropZone.addEventListener('dragleave', () => {
-            newDropZone.style.borderColor = '#ced4da';
-            newDropZone.style.background = '#f8f9fa';
-        });
-        newDropZone.addEventListener('drop', e => {
-            e.preventDefault();
-            newDropZone.style.borderColor = '#ced4da';
-            newDropZone.style.background = '#f8f9fa';
-            addNewFiles(e.dataTransfer.files);
-        });
-
-        function addNewFiles(incoming) {
-            Array.from(incoming).forEach(f => {
-                if (!f.type.startsWith('image/')) return;
-                newFiles.push({
-                    file: f,
-                    url: URL.createObjectURL(f)
-                });
-            });
-            syncNewInput();
-            renderNewMulti();
-        }
-
-        function removeNewFile(i) {
-            URL.revokeObjectURL(newFiles[i].url);
-            newFiles.splice(i, 1);
-            syncNewInput();
-            renderNewMulti();
-        }
-
-        function syncNewInput() {
-            const dt = new DataTransfer();
-            newFiles.forEach(m => dt.items.add(m.file));
-            multiInput.files = dt.files;
-            const countEl = document.getElementById('newImgCount');
-            if (countEl) countEl.textContent = newFiles.length ? `${newFiles.length} new image(s) queued` : '';
-        }
-
-        // Delete checkbox change হলে new image labels ও re-render করো
-        document.querySelectorAll('[name="delete_images[]"]').forEach(cb => {
-            cb.addEventListener('change', () => {
-                if (newFiles.length > 0) renderNewMulti();
-            });
-        });
-
-        // Existing drag-reorder হলেও new labels update করো
-        const _origUpdateExisting = typeof updateExistingLabels === 'function' ? updateExistingLabels : null;
-        // (existingGrid IIFE এর ভেতরে আছে, তাই drop event এ renderNewMulti call করি)
-        const existingGridEl = document.getElementById('existingGrid');
-        if (existingGridEl) {
-            existingGridEl.addEventListener('drop', () => {
-                setTimeout(() => {
-                    if (newFiles.length > 0) renderNewMulti();
-                }, 50);
-            });
-        }
-
-        function renderNewMulti() {
-            const preview = document.getElementById('newMultiPreview');
-            preview.innerHTML = '';
-
-            newFiles.forEach((item, i) => {
-                const slot = getNewSlotLabel(i);
-
-                const card = document.createElement('div');
-                card.draggable = true;
-                card.dataset.index = i;
-                card.style.cssText = 'position:relative;width:110px;text-align:center;cursor:grab;' +
-                    'border:1px solid #dee2e6;border-radius:6px;overflow:visible;background:#fff;';
-
-                // ── drag events ──
-                card.addEventListener('dragstart', e => {
-                    newDragSrc = i;
-                    setTimeout(() => card.style.opacity = '.35', 0);
-                    e.dataTransfer.effectAllowed = 'move';
-                });
-                card.addEventListener('dragend', () => {
-                    card.style.opacity = '1';
-                    preview.querySelectorAll('[data-index]').forEach(c => c.style.outline = '');
-                });
-                card.addEventListener('dragover', e => {
-                    e.preventDefault();
-                    preview.querySelectorAll('[data-index]').forEach(c => c.style.outline = '');
-                    card.style.outline = '2px solid #0d6efd';
-                });
-                card.addEventListener('drop', e => {
-                    e.preventDefault();
-                    const dest = parseInt(card.dataset.index);
-                    if (newDragSrc === null || newDragSrc === dest) return;
-                    const moved = newFiles.splice(newDragSrc, 1)[0];
-                    newFiles.splice(dest, 0, moved);
-                    newDragSrc = null;
-                    syncNewInput();
-                    renderNewMulti();
-                });
-
-                // ── image ──
-                const imgContainer = document.createElement('div');
-                imgContainer.style.position = 'relative';
-
-                const img = document.createElement('img');
-                img.src = item.url;
-                img.style.cssText = 'width:110px;height:80px;object-fit:cover;' +
-                    'border-radius:5px 5px 0 0;display:block;pointer-events:none;';
-
-                const dimBadge = document.createElement('span');
-                dimBadge.className = 'badge bg-dark bg-opacity-75 text-white position-absolute bottom-0 start-0 m-1';
-                dimBadge.style.cssText = 'font-size: 8px; font-weight: 500;';
-                dimBadge.textContent = '...';
-
-                const probeImg = new Image();
-                probeImg.onload = function() {
-                    dimBadge.textContent = `${this.naturalWidth} × ${this.naturalHeight}`;
-                };
-                probeImg.src = item.url;
-
-                imgContainer.appendChild(img);
-                imgContainer.appendChild(dimBadge);
-
-                // ── label badge — existing count বুঝে slot দেখায় ──
-                const label = document.createElement('div');
-                label.className = `badge ${slot.cls} mt-1 mb-1 d-block mx-1`;
-                label.style.cssText = 'font-size:9px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;';
-                label.textContent = slot.text;
-
-                // ── remove button ──
-                const rem = document.createElement('button');
-                rem.type = 'button';
-                rem.innerHTML = '&times;';
-                rem.title = 'Remove';
-                rem.style.cssText = 'position:absolute;top:-7px;right:-7px;width:20px;height:20px;' +
-                    'border-radius:50%;background:red;color:#fff;border:none;' +
-                    'font-size:13px;line-height:18px;cursor:pointer;padding:0;z-index:10;';
-                rem.onclick = e => {
-                    e.stopPropagation();
-                    removeNewFile(i);
-                };
-
-                card.appendChild(imgContainer);
-                card.appendChild(label);
-                card.appendChild(rem);
-                preview.appendChild(card);
-            });
-
-            // ── "+ Add more" tile ──
-            const addBtn = document.createElement('div');
-            addBtn.title = 'Add more images';
-            addBtn.style.cssText = 'width:110px;height:108px;border:1.5px dashed #ced4da;border-radius:6px;' +
-                'display:flex;flex-direction:column;align-items:center;justify-content:center;' +
-                'cursor:pointer;color:#6c757d;font-size:12px;gap:4px;';
-            addBtn.innerHTML = '<span style="font-size:22px">+</span><span>Add more</span>';
-            addBtn.onclick = () => {
-                const inp = document.createElement('input');
-                inp.type = 'file';
-                inp.multiple = true;
-                inp.accept = 'image/*';
-                inp.onchange = () => addNewFiles(inp.files);
-                inp.click();
-            };
-            preview.appendChild(addBtn);
-        }
         // ── Size rows ──────────────────────────────────────────────
         function addSizeRow() {
             const container = document.getElementById('sizeRows');
@@ -1062,11 +678,6 @@
             if (thumb && thumb.complete && thumb.naturalWidth) {
                 displayImageDimensions(thumb, 'thumbCurrentDim');
             }
-            document.querySelectorAll('#existingGrid img').forEach((img, idx) => {
-                if (img.complete && img.naturalWidth) {
-                    displayCompactDimensions(img, 'exDim' + idx);
-                }
-            });
         });
     </script>
 @endpush
