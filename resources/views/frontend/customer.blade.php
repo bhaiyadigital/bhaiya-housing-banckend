@@ -203,6 +203,17 @@
                              style="background:#152018; letter-spacing:0.08em;">
                              Submit
                          </button>
+
+                         @error('g-recaptcha-response')
+                             <p class="text-xs mt-3" style="color:#c0392b;">{{ $message }}</p>
+                         @enderror
+                         @if (config('services.recaptcha.site_key'))
+                             <p class="text-xs mt-4" style="color:#8a8580; font-weight:300; max-width:420px;">
+                                 This site is protected by reCAPTCHA and the Google
+                                 <a href="https://policies.google.com/privacy" target="_blank" rel="noopener" style="text-decoration:underline;">Privacy Policy</a> and
+                                 <a href="https://policies.google.com/terms" target="_blank" rel="noopener" style="text-decoration:underline;">Terms of Service</a> apply.
+                             </p>
+                         @endif
                          <div class="absolute right-32 -bottom-64 mt-64 inset-y-0  font-migra-italic opacity-80 scroll-move pointer-events-none"
                              data-axis="X" style="z-index:0;">
 
@@ -253,6 +264,7 @@
  @endsection
 
  @push('scripts')
+     @include('partials.recaptcha-form-helper')
      <script>
          document.addEventListener('DOMContentLoaded', function() {
 
@@ -287,9 +299,25 @@
                          }, {eventID: fbEventId});
                      }
 
-                     setTimeout(() => {
-                         HTMLFormElement.prototype.submit.call(this);
-                     }, 400);
+                     // ask reCAPTCHA for a token while the short Facebook-event delay passes, then send the form
+                     const form = this;
+                     if (form.dataset.sending) return;
+                     form.dataset.sending = '1';
+                     const submitBtn = form.querySelector('button[type="submit"]');
+                     if (submitBtn) { submitBtn.disabled = true; submitBtn.style.opacity = '.6'; }
+                     Promise.all([
+                         window.getFormRecaptchaToken ? window.getFormRecaptchaToken('customer_contact') : Promise.resolve(null),
+                         new Promise(resolve => setTimeout(resolve, 400))
+                     ]).then(function (res) {
+                         if (res[0]) {
+                             const t = document.createElement('input');
+                             t.type = 'hidden';
+                             t.name = 'g-recaptcha-response';
+                             t.value = res[0];
+                             form.appendChild(t);
+                         }
+                         HTMLFormElement.prototype.submit.call(form);
+                     });
                  });
              }
 
