@@ -278,7 +278,7 @@
         &copy; {{ date('Y') }} {{ $setting?->title ?? 'Bhaiya Housing Ltd.' }}
       </p>
       <p class="flex items-center gap-2 text-white text-xs font-light">
-        Designed & Developed By <a href="https://www.bhaiya.digital/" aria-label="link of bhaiya digital" target="_blank" rel="noopener noreferrer" class="text-white hover:text-[#C0A46F]">Bhaiya Digital</a>
+        Designed & Developed By <a href="https://www.bhaiyadigital.com" aria-label="link of bhaiya digital" target="_blank" rel="noopener noreferrer" class="text-white hover:text-[#C0A46F]">Bhaiya Digital</a>
       </p>
     </div>
   </div>
