@@ -183,7 +183,7 @@
                     <div>
                         <div
                             style="border-bottom:1px solid {{ $errors->has('name') ? '#ef4444' : 'rgba(255,255,255,0.25)' }};">
-                            <input type="text" name="name" placeholder="Your Full Name*" value="{{ old('name') }}"
+                            <input aria-label="Your name" type="text" name="name" placeholder="Your Full Name*" value="{{ old('name') }}"
                                 class="w-full bg-transparent text-white text-sm font-light py-3 outline-none placeholder-white/40">
                         </div>
                         @error('name')
@@ -195,7 +195,7 @@
                     <div>
                         <div
                             style="border-bottom:1px solid {{ $errors->has('phone') ? '#ef4444' : 'rgba(255,255,255,0.25)' }};">
-                            <input type="tel" name="phone" placeholder="Your Mobile Number*"
+                            <input aria-label="Phone number" type="tel" name="phone" placeholder="Your Mobile Number*"
                                 value="{{ old('phone') }}"
                                 class="w-full bg-transparent text-white text-sm font-light py-3 outline-none placeholder-white/40">
                         </div>
@@ -211,7 +211,7 @@
                     <div>
                         <div
                             style="border-bottom:1px solid {{ $errors->has('email') ? '#ef4444' : 'rgba(255,255,255,0.25)' }};">
-                            <input type="email" name="email" placeholder="Your Email Address*"
+                            <input aria-label="Email address" type="email" name="email" placeholder="Your Email Address*"
                                 value="{{ old('email') }}"
                                 class="w-full bg-transparent text-white text-sm font-light py-3 outline-none placeholder-white/40">
                         </div>
@@ -224,7 +224,7 @@
                     <div>
                         <div
                             style="border-bottom:1px solid {{ $errors->has('subject') ? '#ef4444' : 'rgba(255,255,255,0.25)' }};">
-                            <input type="text" name="subject" placeholder="Write Your Subject*"
+                            <input aria-label="Subject" type="text" name="subject" placeholder="Write Your Subject*"
                                 value="{{ old('subject') }}"
                                 class="w-full bg-transparent text-white text-sm font-light py-3 outline-none placeholder-white/40">
                         </div>

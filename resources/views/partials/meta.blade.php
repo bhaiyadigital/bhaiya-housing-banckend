@@ -42,7 +42,8 @@
     $displayDesc = $plainText($description ?? ($pageMeta->meta_description ?? ($pageDefault[1] ?? ($setting->meta_description ?? 'Building dreams since 1972.'))));
     $displayKeywords = $keywords ?? ($pageMeta->meta_keywords ?? ($setting->meta_keywords ?? ''));
 
-    $shareImage = $image ?? (isset($setting->img_path) ? asset($setting->img_path) : asset('assets/images/logo.png'));
+    // Facebook, WhatsApp and others cannot show an SVG, so those fall back to a 1200x630 picture
+    $shareImage = $image && !Str::endsWith(Str::lower($image), '.svg') ? $image : asset('assets/images/og-share.jpg');
     $socialUrls = isset($socials) ? $socials->pluck('url')->toArray() : [];
     $currentUrl = url()->current();
 

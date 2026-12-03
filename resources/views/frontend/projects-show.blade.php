@@ -550,6 +550,11 @@
                      style="font-family:'Cormorant Garamond',serif; font-size:clamp(100px,20vw,280px); font-weight:700; color:rgba(0,0,0,0.05); white-space:nowrap; line-height:1;">Gallery</span>
              </div>
 
+             @php
+                 // same positions the slideshow script uses, so no image tag starts out empty
+                 $slide = fn($n) => $sliderImages[(($n % $sliderTotal) + $sliderTotal) % $sliderTotal];
+             @endphp
+
              <!-- Slider Track -->
              <div class="relative z-10 w-full flex items-start gap-2 lg:gap-3 overflow-hidden px-0"
                  style="height: clamp(300px, 45vw, 520px);">
@@ -558,7 +563,7 @@
                  <div class="flex-shrink-0 overflow-hidden cursor-pointer relative group"
                      style="width: clamp(50px, 7vw, 110px); height: 68%; margin-left: -30px; align-self: flex-start;"
                      onclick="galleryGoTo((galleryState.active - 2 + galleryState.total) % galleryState.total)">
-                     <img id="leftImg1" src="" alt="{{ $project->title }}"
+                     <img id="leftImg1" src="{{ $slide(-2) }}" loading="lazy" alt="{{ $project->title }}"
                          class="w-full h-full object-cover block transition-all duration-700 group-hover:scale-105"
                          style="filter:brightness(0.5);" />
                  </div>
@@ -567,7 +572,7 @@
                  <div class="flex-shrink-0 overflow-hidden cursor-pointer relative group"
                      style="width: 25%; height: 68%; align-self: flex-start;"
                      onclick="galleryGoTo((galleryState.active - 1 + galleryState.total) % galleryState.total)">
-                     <img id="leftImg2" src="" alt="{{ $project->title }}"
+                     <img id="leftImg2" src="{{ $slide(-1) }}" loading="lazy" alt="{{ $project->title }}"
                          class="w-full h-full object-cover block transition-all duration-700 group-hover:scale-105"
                          style="filter:brightness(0.52);" />
                  </div>
@@ -575,7 +580,7 @@
                  <!-- Center (tallest, full height) -->
                  <div class="flex-1 overflow-hidden cursor-pointer relative group"
                      style="height: 100%; align-self: flex-start;" onclick="galleryOpenLightbox(galleryState.active)">
-                     <img id="centerImg" src="" alt="{{ $project->title }}" class="w-full h-full object-cover block"
+                     <img id="centerImg" src="{{ $slide(0) }}" loading="lazy" alt="{{ $project->title }}" class="w-full h-full object-cover block"
                          style="filter:brightness(1); transition: opacity 0.4s ease, transform 0.55s ease;" />
                      <div
                          class="absolute inset-0 bg-black/0 group-hover:bg-black/20 transition-all duration-500 flex items-center justify-center">
@@ -594,7 +599,7 @@
                  <div class="flex-shrink-0 overflow-hidden cursor-pointer relative group"
                      style="width: clamp(70px, 11vw, 170px); height: 52%; align-self: flex-start;"
                      onclick="galleryGoTo((galleryState.active + 1) % galleryState.total)">
-                     <img id="rightImg1" src="" alt="{{ $project->title }}"
+                     <img id="rightImg1" src="{{ $slide(1) }}" loading="lazy" alt="{{ $project->title }}"
                          class="w-full h-full object-cover block transition-all duration-700 group-hover:scale-105"
                          style="filter:brightness(0.52);" />
                  </div>
@@ -603,7 +608,7 @@
                  <div class="flex-shrink-0 overflow-hidden cursor-pointer relative group"
                      style="width: clamp(50px, 7vw, 110px); height: 52%; margin-right: -30px; align-self: flex-start;"
                      onclick="galleryGoTo((galleryState.active + 2) % galleryState.total)">
-                     <img id="rightImg2" src="" alt="{{ $project->title }}"
+                     <img id="rightImg2" src="{{ $slide(2) }}" loading="lazy" alt="{{ $project->title }}"
                          class="w-full h-full object-cover block transition-all duration-700 group-hover:scale-105"
                          style="filter:brightness(0.5);" />
                  </div>
@@ -700,7 +705,7 @@
              </button>
 
              <div class="w-full h-full flex items-center justify-center px-16 overflow-hidden">
-                 <img id="lightboxImg" src="" alt="{{ $project->title }}"
+                 <img id="lightboxImg" src="{{ $sliderImages[0] ?? asset('images/event.webp') }}" loading="lazy" alt="{{ $project->title }}"
                      style="max-width:88vw; max-height:84vh; object-fit:contain; transform:scale(1); transition:transform 0.3s ease; transform-origin:center center; cursor:zoom-in;" />
              </div>
 

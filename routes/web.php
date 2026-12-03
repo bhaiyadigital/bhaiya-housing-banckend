@@ -24,7 +24,7 @@ Route::get('/cc', function () {
     Artisan::call('route:clear');
     Artisan::call('view:clear');
     return "✅ All caches cleared!";
-});
+})->middleware('auth');
 
 Route::get('/home', [HomeController::class, 'index'])->name('home');
 

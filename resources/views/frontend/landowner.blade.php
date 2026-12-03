@@ -145,7 +145,7 @@
 
                      {{-- Name --}}
                      <div class="mb-6" style="border-bottom:1px solid {{ $errors->has('name') ? '#c0392b' : '#b8b0a8' }};">
-                         <input type="text" name="name" value="{{ old('name') }}" placeholder="Name *"
+                         <input aria-label="Your name" type="text" name="name" value="{{ old('name') }}" placeholder="Name *"
                              class="w-full bg-transparent text-sm font-light text-gray-700 py-3 outline-none placeholder-gray-400" />
                          @error('name')
                          <p class="text-xs mt-1" style="color:#c0392b;">{{ $message }}</p>
@@ -155,14 +155,14 @@
                      {{-- Email + Phone --}}
                      <div class="flex gap-6 mb-6">
                          <div class="flex-1" style="border-bottom:1px solid {{ $errors->has('email') ? '#c0392b' : '#b8b0a8' }};">
-                             <input type="email" name="email" value="{{ old('email') }}" placeholder="Email "
+                             <input aria-label="Email address" type="email" name="email" value="{{ old('email') }}" placeholder="Email "
                                  class="w-full bg-transparent text-sm font-light text-gray-700 py-3 outline-none placeholder-gray-400" />
                              @error('email')
                              <p class="text-xs mt-1" style="color:#c0392b;">{{ $message }}</p>
                              @enderror
                          </div>
                          <div class="flex-1" style="border-bottom:1px solid {{ $errors->has('phone') ? '#c0392b' : '#b8b0a8' }};">
-                             <input type="tel" name="phone" value="{{ old('phone') }}" placeholder="Contact Number *"
+                             <input aria-label="Phone number" type="tel" name="phone" value="{{ old('phone') }}" placeholder="Contact Number *"
                                  class="w-full bg-transparent text-sm font-light text-gray-700 py-3 outline-none placeholder-gray-400" />
                              @error('phone')
                              <p class="text-xs mt-1" style="color:#c0392b;">{{ $message }}</p>
@@ -172,7 +172,7 @@
 
                      {{-- Locality --}}
                      <div class="mb-6" style="border-bottom:1px solid {{ $errors->has('locality') ? '#c0392b' : '#b8b0a8' }};">
-                         <input type="text" name="locality" value="{{ old('locality') }}" placeholder="Locality *"
+                         <input aria-label="Locality" type="text" name="locality" value="{{ old('locality') }}" placeholder="Locality *"
                              class="w-full bg-transparent text-sm font-light text-gray-700 py-3 outline-none placeholder-gray-400" />
                          @error('locality')
                          <p class="text-xs mt-1" style="color:#c0392b;">{{ $message }}</p>
@@ -181,13 +181,13 @@
 
                      {{-- Address --}}
                      <div class="mb-6" style="border-bottom:1px solid #b8b0a8;">
-                         <input type="text" name="address" value="{{ old('address') }}" placeholder="Address"
+                         <input aria-label="Address" type="text" name="address" value="{{ old('address') }}" placeholder="Address"
                              class="w-full bg-transparent text-sm font-light text-gray-700 py-3 outline-none placeholder-gray-400" />
                      </div>
 
                      {{-- Land Category --}}
                      <div class="mb-6" style="border-bottom:1px solid {{ $errors->has('land_category') ? '#c0392b' : '#b8b0a8' }};">
-                         <input type="text" name="land_category" value="{{ old('land_category') }}" placeholder="Land Category *"
+                         <input aria-label="Land category" type="text" name="land_category" value="{{ old('land_category') }}" placeholder="Land Category *"
                              class="w-full bg-transparent text-sm font-light text-gray-700 py-3 outline-none placeholder-gray-400" />
                          @error('land_category')
                          <p class="text-xs mt-1" style="color:#c0392b;">{{ $message }}</p>
@@ -196,7 +196,7 @@
 
                      {{-- Message --}}
                      <div class="mb-8" style="border-bottom:1px solid {{ $errors->has('message') ? '#c0392b' : '#b8b0a8' }};">
-                         <textarea rows="3" name="message" placeholder="Message *"
+                         <textarea aria-label="Message" rows="3" name="message" placeholder="Message *"
                              class="w-full bg-transparent text-sm font-light text-gray-700 py-3 outline-none placeholder-gray-400 resize-none">{{ old('message') }}</textarea>
                          @error('message')
                          <p class="text-xs mt-1" style="color:#c0392b;">{{ $message }}</p>

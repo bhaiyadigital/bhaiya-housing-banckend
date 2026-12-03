@@ -794,26 +794,32 @@ class WebController extends Controller
     {
         $sitemap = Sitemap::create();
 
-        // Static Pages
+        // Static pages, each with the content types shown on it (used for "last modified")
         $staticPages = [
-            '/',
-            '/about',
-            '/career',
-            '/projects',
-            '/event',
-            '/blog',
-            '/customer-contact',
-            '/landowner-contact',
-            '/concerns',
-            '/office-locations',
+            '/' => ['hero', 'building-dreams-for-decades', 'project', 'years-of-expertise', 'stories-of-satisfaction', 'stories-item', 'partners'],
+            '/about' => ['mission_vision', 'history-timeline', 'timeline-item', 'leaders-message', 'leaders-message-item', 'visionaries-item', 'about-bhaiya', 'about-bhaiya-group'],
+            '/career' => ['career-overview', 'job-position'],
+            '/projects' => ['project'],
+            '/event' => ['news', 'events'],
+            '/blog' => ['blogs'],
+            '/customer-contact' => ['contact-image'],
+            '/landowner-contact' => ['contact-image'],
+            '/concerns' => ['other-concern', 'other-logo'],
+            '/office-locations' => ['office_location'],
         ];
 
-        foreach ($staticPages as $page) {
-            $sitemap->add(
-                Url::create(url($page))
-                    ->setPriority(1.0)
-                    ->setChangeFrequency(Url::CHANGE_FREQUENCY_WEEKLY)
-            );
+        // newest change per content type, and for the whole site as the fallback
+        $changed = Content::selectRaw('type, MAX(updated_at) as changed')->groupBy('type')->pluck('changed', 'type');
+
+        foreach ($staticPages as $page => $types) {
+            $date = $changed->only($types)->max() ?? $changed->max();
+            $url = Url::create(url($page))
+                ->setPriority($page === '/' ? 1.0 : 0.8)
+                ->setChangeFrequency(Url::CHANGE_FREQUENCY_WEEKLY);
+            if ($date) {
+                $url->setLastModificationDate(\Carbon\Carbon::parse($date));
+            }
+            $sitemap->add($url);
         }
 
         $items = Content::where('status', 1)->get();

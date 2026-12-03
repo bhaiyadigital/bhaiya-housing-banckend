@@ -149,7 +149,7 @@
                          {{-- Name --}}
                          <div class="mb-6"
                              style="border-bottom:1px solid {{ $errors->has('name') ? '#c0392b' : '#b8b0a8' }};">
-                             <input type="text" name="name" value="{{ old('name') }}" placeholder="Name *"
+                             <input aria-label="Your name" type="text" name="name" value="{{ old('name') }}" placeholder="Name *"
                                  class="w-full bg-transparent text-sm font-light text-gray-700 py-3 outline-none placeholder-gray-400" />
                              @error('name')
                                  <p class="text-xs mt-1" style="color:#c0392b;">{{ $message }}</p>
@@ -160,7 +160,7 @@
                          <div class="flex gap-6 mb-6">
                              <div class="flex-1"
                                  style="border-bottom:1px solid {{ $errors->has('email') ? '#c0392b' : '#b8b0a8' }};">
-                                 <input type="email" name="email" value="{{ old('email') }}" placeholder="Email *"
+                                 <input aria-label="Email address" type="email" name="email" value="{{ old('email') }}" placeholder="Email *"
                                      class="w-full bg-transparent text-sm font-light text-gray-700 py-3 outline-none placeholder-gray-400" />
                                  @error('email')
                                      <p class="text-xs mt-1" style="color:#c0392b;">{{ $message }}</p>
@@ -168,7 +168,7 @@
                              </div>
                              <div class="flex-1"
                                  style="border-bottom:1px solid {{ $errors->has('phone') ? '#c0392b' : '#b8b0a8' }};">
-                                 <input type="tel" name="phone" value="{{ old('phone') }}"
+                                 <input aria-label="Phone number" type="tel" name="phone" value="{{ old('phone') }}"
                                      placeholder="Contact Number *"
                                      class="w-full bg-transparent text-sm font-light text-gray-700 py-3 outline-none placeholder-gray-400" />
                                  @error('phone')
@@ -180,7 +180,7 @@
                          {{-- Subject --}}
                          <div class="mb-6"
                              style="border-bottom:1px solid {{ $errors->has('subject') ? '#c0392b' : '#b8b0a8' }};">
-                             <input type="text" name="subject" value="{{ old('subject') }}" placeholder="Subject *"
+                             <input aria-label="Subject" type="text" name="subject" value="{{ old('subject') }}" placeholder="Subject *"
                                  class="w-full bg-transparent text-sm font-light text-gray-700 py-3 outline-none placeholder-gray-400" />
                              @error('subject')
                                  <p class="text-xs mt-1" style="color:#c0392b;">{{ $message }}</p>
@@ -190,7 +190,7 @@
                          {{-- Message --}}
                          <div class="mb-8"
                              style="border-bottom:1px solid {{ $errors->has('message') ? '#c0392b' : '#b8b0a8' }};">
-                             <textarea rows="3" name="message" placeholder="Message *"
+                             <textarea aria-label="Message" rows="3" name="message" placeholder="Message *"
                                  class="w-full bg-transparent text-sm font-light text-gray-700 py-3 outline-none placeholder-gray-400 resize-none">{{ old('message') }}</textarea>
                              @error('message')
                                  <p class="text-xs mt-1" style="color:#c0392b;">{{ $message }}</p>

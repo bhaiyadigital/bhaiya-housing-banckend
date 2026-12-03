@@ -203,7 +203,7 @@
 
                     <div>
                         <label for="inquiry-phone" class="block text-sm font-medium text-gray-700 mb-1">Phone <span class="text-red-500">*</span></label>
-                        <input id="inquiry-phone" name="phone" type="number" required
+                        <input id="inquiry-phone" name="phone" type="tel" autocomplete="tel" required
                             class="w-full rounded-lg border border-gray-300 px-3 py-2 text-sm text-gray-900 placeholder-gray-400 bg-white focus:outline-none focus:ring-2 focus:ring-[#0088CD]">
                     </div>
 
@@ -551,7 +551,7 @@
                             return data;
                         })
                         .then(function() {
-                            inquiryForm.querySelectorAll('input[type="text"], input[type="number"], input[type="email"], textarea').forEach(function(el) {
+                            inquiryForm.querySelectorAll('input[type="text"], input[type="tel"], input[type="email"], textarea').forEach(function(el) {
                                 el.value = '';
                             });
                             closeInquiryCard();
