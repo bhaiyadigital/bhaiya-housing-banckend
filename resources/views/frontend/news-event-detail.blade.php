@@ -14,6 +14,10 @@
     ])
 @endsection
 
+@push('styles')
+    @include('partials.was-h1-style')
+@endpush
+
 @section('content')
     @php
         $extra = is_array($item->extra) ? $item->extra : json_decode($item->extra, true) ?? [];
@@ -36,11 +40,12 @@
 
         <!-- Text -->
         <div class="absolute inset-0 flex items-center px-6 sm:px-10 md:px-20">
-            <h1 class="text-white font-light pl-4 sm:pl-8 md:pl-20 pt-16 sm:pt-24 md:pt-32"
+            {{-- banner line, not a heading: the news/event title below is the H1 --}}
+            <div class="text-white font-light pl-4 sm:pl-8 md:pl-20 pt-16 sm:pt-24 md:pt-32"
                 style="font-size: clamp(32px, 3.85vw, 90px); line-height: 1.2;">
                 Stay informed with<br>
                 <span class="font-migra-italic">Bhaiya Housing Ltd.</span>
-            </h1>
+            </div>
         </div>
     </section>
 
@@ -179,7 +184,7 @@
                             @if ($isAdmin && ($extra['status_body'] ?? '1') == '0')
                                 <div class="text-xs text-red-500 font-semibold mb-1 uppercase"></div>
                             @endif
-                            {!! $item->body !!}
+                            {!! \App\Support\Html::demoteH1($item->body) !!}
                         </div>
                     @endif
 
@@ -190,7 +195,7 @@
                             @if ($isAdmin && ($extra['status_body_2'] ?? '1') == '0')
                                 <div class="text-xs text-red-500 font-bold mb-1 uppercase"></div>
                             @endif
-                            {!! $item->body_2 !!}
+                            {!! \App\Support\Html::demoteH1($item->body_2) !!}
                         </div>
                     @endif
 
@@ -201,7 +206,7 @@
                             @if ($isAdmin && ($extra['status_body_3'] ?? '1') == '0')
                                 <div class="text-xs text-red-500 font-bold mb-1 uppercase"></div>
                             @endif
-                            {!! $item->body_3 !!}
+                            {!! \App\Support\Html::demoteH1($item->body_3) !!}
                         </div>
                     @endif
 

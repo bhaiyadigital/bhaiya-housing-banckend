@@ -23,6 +23,7 @@
      ])
  @endsection
  @push('styles')
+     @include('partials.was-h1-style')
      <style>
          .blog-content-area hr {
              display: none !important;
@@ -517,7 +518,7 @@
                              @if ($isAdmin && ($extra['status_body'] ?? '1') == '0')
                                  <div class="text-xs] text-red-500 font-bold mb-1 uppercase"></div>
                              @endif
-                             {!! $project->body !!}
+                             {!! \App\Support\Html::demoteH1($project->body) !!}
                          </div>
                      @endif
 
@@ -529,7 +530,7 @@
                                  @if ($isAdmin && ($extra['status_body_2'] ?? '1') == '0')
                                      <div class="text-xs text-red-500 font-bold mb-1 uppercase"></div>
                                  @endif
-                                 {!! $project->body_2 !!}
+                                 {!! \App\Support\Html::demoteH1($project->body_2) !!}
                              </div>
                          @endif
 
@@ -733,7 +734,7 @@
 
                      <div class="mt-8 border-t border-gray-100 pt-8">
                          <div class="blog-content-area prose prose-sm max-w-none custom-content text-gray-700">
-                             {!! $project->body_4 !!}
+                             {!! \App\Support\Html::demoteH1($project->body_4) !!}
                          </div>
                      </div>
                  </details>

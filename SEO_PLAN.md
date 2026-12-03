@@ -153,7 +153,8 @@ It opens 900 ms after load ([floating.blade.php](resources/views/partials/floati
 - **Done** in [Seo.php](app/Support/Seo.php). Still to do after deploy: check pages in the Rich Results Test. Fix the Sales Executive job text in admin, because JobPosting repeats it.
 `CODE`: `ApartmentComplex` (project), `BlogPosting` (blog), `NewsArticle` / `Event` (news, event), `JobPosting` (career), `LocalBusiness` (office locations). Validate with Rich Results Test. Only output fields that have real data.
 
-### 3.3 [ ] Headings
+### 3.3 [~] Headings
+- **Done:** news/event pages have one H1, `<h1>` inside project, news and event bodies prints as `<h2>` with the same look, blog list titles are H2. No visible text was added. Home, projects, about and event-list headings are unchanged.
 | Page | Change | File |
 |---|---|---|
 | Home | Keyword H1 (keep slogan as styled text) | index |

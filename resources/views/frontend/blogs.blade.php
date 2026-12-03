@@ -46,9 +46,9 @@
                                         class="w-full h-full object-cover group-hover:scale-95 transition-transform duration-300">
                                 </div>
                                 <div class="p-6">
-                                    <h3 class="text-lg font-semibold text-gray-800 mb-2 leading-tight">
+                                    <h2 class="text-lg font-semibold text-gray-800 mb-2 leading-tight">
                                         {{ $blog->title }}
-                                    </h3>
+                                    </h2>
                                     <p class="text-sm text-gray-400 mb-3">
                                         {{ ($blog->start_date ?? $blog->created_at) ? \Carbon\Carbon::parse($blog->start_date ?? $blog->created_at)->format('d F Y') : '' }}
                                     </p>
