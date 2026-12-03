@@ -354,7 +354,7 @@ class WebController extends Controller
                     'title'    => $p->title,
                     'type'     => strtolower($p->short ?? ''),
                     'location' => $p->location ?? '',
-                    'img'      => $p->img_path ? asset(ltrim($p->img_path, '/')) : asset('frontend/images/building.webp'),
+                    'img'      => $p->img_path ? asset(\App\Support\ImageOptimizer::small($p->img_path)) : asset('frontend/images/building.webp'),
                     'status'   => strtolower($this->projectExtra($p)['status'] ?? 'ongoing'),
                     'sold_out' => !empty($this->projectExtra($p)['sold_out']),
 

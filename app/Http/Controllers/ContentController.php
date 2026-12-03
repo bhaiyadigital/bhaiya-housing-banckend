@@ -122,11 +122,13 @@ class ContentController extends Controller
         if ($request->boolean('delete_img_path')) {
             if ($content->img_path && file_exists(public_path($content->img_path))) {
                 unlink(public_path($content->img_path));
+                \App\Support\ImageOptimizer::deleteSmall($content->img_path);
             }
             $path = null;
         } elseif ($request->hasFile('img_path')) {
             if ($content->img_path && file_exists(public_path($content->img_path))) {
                 unlink(public_path($content->img_path));
+                \App\Support\ImageOptimizer::deleteSmall($content->img_path);
             }
             $path = $this->uploadImage($request->file('img_path'));
         } else {
@@ -148,6 +150,7 @@ class ContentController extends Controller
                 $filePath = public_path($existingPaths[$index]);
                 if (file_exists($filePath)) {
                     unlink($filePath);
+                    \App\Support\ImageOptimizer::deleteSmall($existingPaths[$index]);
                 }
                 unset($existingPaths[$index]);
             }
@@ -359,13 +362,16 @@ class ContentController extends Controller
         $imageName = \Illuminate\Support\Str::limit($safe, 60, '') . '-' . date('ymd-His') . '-' . \Illuminate\Support\Str::lower(\Illuminate\Support\Str::random(5)) . '.' . $ext;
         $image->move(public_path('images'), $imageName);
 
-        // Large JPG/PNG photos are saved as a lighter WebP; if that is not possible the original is kept.
-        $webpName = pathinfo($imageName, PATHINFO_FILENAME) . '.webp';
-        if (in_array($ext, ['jpg', 'jpeg', 'png'], true)
+        // Large photos are saved as a lighter WebP; if that is not possible the original is kept.
+        $webpName = pathinfo($imageName, PATHINFO_FILENAME) . ($ext === 'webp' ? '-opt' : '') . '.webp';
+        if (in_array($ext, ['jpg', 'jpeg', 'png', 'webp'], true)
             && \App\Support\ImageOptimizer::toWebp(public_path('images/' . $imageName), public_path('images/' . $webpName))) {
             @unlink(public_path('images/' . $imageName));
             $imageName = $webpName;
         }
+
+        // extra copy for cards and thumbnails
+        \App\Support\ImageOptimizer::makeSmall('images/' . $imageName);
 
         return 'images/' . $imageName;
     }

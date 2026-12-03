@@ -290,7 +290,7 @@
                                 <a href="{{ route('blog.details', $rb->name) }}" class="flex items-start gap-4 group"
                                     aria-label="Read related blog post">
                                     <div class="w-28 h-28 flex-shrink-0 overflow-hidden bg-gray-100 rounded-sm">
-                                        <img src="{{ asset($rb->img_path) }}"
+                                        <img src="{{ asset(\App\Support\ImageOptimizer::small($rb->img_path)) }}"
                                             class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
                                             alt="{{ $rb->title }}" />
                                     </div>

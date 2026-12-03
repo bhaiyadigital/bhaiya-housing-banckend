@@ -489,7 +489,7 @@
 
                             <div class="w-full h-full overflow-hidden bg-neutral-800">
                                 <img src="{{ !empty($project->img_path) && file_exists(public_path(ltrim($project->img_path, '/')))
-                                    ? asset(ltrim($project->img_path, '/'))
+                                    ? asset(\App\Support\ImageOptimizer::small($project->img_path))
                                     : asset('images/event.webp') }}"
                                     width="220" height="140" loading="lazy"
                                     class="object-cover w-full h-full opacity-80 hover:opacity-100 transition-opacity"
@@ -952,7 +952,7 @@ font-size: clamp(150px, 14vw, 320px);                    font-weight:bolder;
                                 : 'news';
                         $url = url($path . '/' . $slug);
 
-                        $imgPath = asset($item['img_path'] ?? '');
+                        $imgPath = asset(\App\Support\ImageOptimizer::small($item['img_path'] ?? ''));
                     @endphp
 
                     <a href="{{ $url }}" aria-label="url"

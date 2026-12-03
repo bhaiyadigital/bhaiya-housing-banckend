@@ -41,7 +41,7 @@
                             <div
                                 class="bg-white rounded-lg overflow-hidden shadow-sm hover:shadow-md transition-shadow duration-300 group cursor-pointer">
                                 <div class="relative  overflow-hidden">
-                                    <img style="padding:10px;border-radius:15px" src="{{ asset($blog->img_path) }}"
+                                    <img style="padding:10px;border-radius:15px" src="{{ asset(\App\Support\ImageOptimizer::small($blog->img_path)) }}"
                                         alt="{{ $blog->title }}"
                                         class="w-full h-full object-cover group-hover:scale-95 transition-transform duration-300">
                                 </div>

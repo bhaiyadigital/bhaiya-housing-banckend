@@ -7,8 +7,9 @@ use App\Support\ImageOptimizer;
 use Illuminate\Console\Command;
 
 /**
- * Creates smaller WebP copies of the large JPG/PNG images used by the content table and points
- * the records at them. Original files are kept, and the old values are written to a backup file.
+ * Creates smaller WebP copies of the large images used by the content table and points the records
+ * at them, then writes the small card/thumbnail copy of every main image. Original files are kept,
+ * and the old values are written to a backup file.
  */
 class OptimizeImages extends Command
 {
@@ -65,7 +66,8 @@ class OptimizeImages extends Command
 
         $count = count(array_filter($this->done));
         if ($count === 0) {
-            $this->info('Nothing to optimize.');
+            $this->info('No large images to replace.');
+            $this->smallCopies($apply, $changes);
 
             return self::SUCCESS;
         }
@@ -79,6 +81,7 @@ class OptimizeImages extends Command
         ));
 
         if (!$apply) {
+            $this->smallCopies(false, $changes);
             $this->warn('Dry run: nothing was changed. Run with --apply to save.');
 
             return self::SUCCESS;
@@ -92,8 +95,47 @@ class OptimizeImages extends Command
         }
 
         $this->info('Saved. Old paths: ' . $backupFile);
+        $this->smallCopies(true, $changes);
 
         return self::SUCCESS;
+    }
+
+    /** Writes (or, in a dry run, counts) the card/thumbnail copies that are still missing. */
+    private function smallCopies(bool $apply, array $changes): void
+    {
+        $count = $bytes = 0;
+
+        foreach (Content::query()->orderBy('id')->get() as $content) {
+            $path = ltrim((string) ($changes[$content->id]['img_path'] ?? $content->getRawOriginal('img_path')), '/');
+            // in a dry run the replacement does not exist yet, so measure the current file
+            if (!$apply) {
+                $path = ltrim((string) $content->getRawOriginal('img_path'), '/');
+            }
+
+            $small = ImageOptimizer::smallName($path);
+            if ($small === $path || !is_file(public_path($path)) || is_file(public_path($small))) {
+                continue;
+            }
+
+            if ($apply) {
+                $written = ImageOptimizer::makeSmall($path);
+                $target = public_path($small);
+            } else {
+                $target = tempnam(sys_get_temp_dir(), 'opt');
+                $written = ImageOptimizer::toWebp(public_path($path), $target, ImageOptimizer::SMALL_WIDTH,
+                    ImageOptimizer::SMALL_HEIGHT, ImageOptimizer::SMALL_QUALITY, ImageOptimizer::SMALL_MIN_BYTES);
+            }
+
+            if ($written) {
+                $count++;
+                $bytes += filesize($target);
+            }
+            if (!$apply) {
+                @unlink($target);
+            }
+        }
+
+        $this->info(sprintf('%s%d small card copies %s (%.1f MB).', $apply ? '' : 'Up to ', $count, $apply ? 'written' : 'would be written', $bytes / 1048576));
     }
 
     /** Returns the new relative path, or null when the file should stay as it is. */
@@ -104,11 +146,13 @@ class OptimizeImages extends Command
         }
 
         $relative = ltrim($path, '/');
-        if (!preg_match('/\.(jpe?g|png)$/i', $relative) || !is_file(public_path($relative))) {
+        // files made by this tool are left alone, so running it again changes nothing
+        if (!preg_match('/\.(jpe?g|png|webp)$/i', $relative) || preg_match('/-(opt|w\d+)\.webp$/i', $relative)
+            || !is_file(public_path($relative))) {
             return $this->done[$path] = null;
         }
 
-        $newRelative = preg_replace('/\.(jpe?g|png)$/i', '', $relative) . '-opt.webp';
+        $newRelative = preg_replace('/\.(jpe?g|png|webp)$/i', '', $relative) . '-opt.webp';
         $target = $apply ? public_path($newRelative) : tempnam(sys_get_temp_dir(), 'opt');
 
         if (!ImageOptimizer::toWebp(public_path($relative), $target)) {
