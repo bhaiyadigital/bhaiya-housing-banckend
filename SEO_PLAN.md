@@ -138,8 +138,9 @@ It opens 900 ms after load ([floating.blade.php](resources/views/partials/floati
 
 ## Phase 3 — On-page SEO and technical clean-up (weeks 2–3)
 
-### 3.1 [ ] [meta.blade.php](resources/views/partials/meta.blade.php) — one pass
+### 3.1 [~] [meta.blade.php](resources/views/partials/meta.blade.php) — one pass
 - **Done:** `&amp;amp;`, `&nbsp;`, line breaks and the schema street address are now cleaned.
+- **Done:** brand added to titles without an admin Meta Title, new listing-page titles, short breadcrumbs with the section level, page-level JSON-LD.
 - Cut descriptions at a word boundary.
 - Brand suffix: append "| Bhaiya Housing" when a title lacks it.
 - Update `$pageDefaults` with the new titles and descriptions (table below).
@@ -148,7 +149,8 @@ It opens 900 ms after load ([floating.blade.php](resources/views/partials/floati
 - Breadcrumbs: Home > Section > Page, with the short name.
 - Add `@stack('schema')` for page-level JSON-LD.
 
-### 3.2 [ ] Structured data — High
+### 3.2 [x] Structured data — High
+- **Done** in [Seo.php](app/Support/Seo.php). Still to do after deploy: check pages in the Rich Results Test. Fix the Sales Executive job text in admin, because JobPosting repeats it.
 `CODE`: `ApartmentComplex` (project), `BlogPosting` (blog), `NewsArticle` / `Event` (news, event), `JobPosting` (career), `LocalBusiness` (office locations). Validate with Rich Results Test. Only output fields that have real data.
 
 ### 3.3 [ ] Headings
@@ -163,7 +165,8 @@ It opens 900 ms after load ([floating.blade.php](resources/views/partials/floati
 | About, Event list | New H1; 80–150 word intro on Event | about, event |
 | Blog list | Post titles H2 | blogs |
 
-### 3.4 [ ] Images, alt text and empty `src`
+### 3.4 [~] Images, alt text and empty `src`
+- **Done:** alt texts in the templates (decorative images now `alt=""`). Still to do: empty `src` images, logo titles in admin.
 - Home: generic alts ("grid image", "right side iamge", "stone"); do not render `<img>` when `$extraImages[n]` is empty.
 - Project pages: slider and lightbox `<img src="">` (6 per page): print the first images server-side or create them in JS. Replace "Gallery 1/2" alts; `alt=""` for decorative stones.
 - Concerns: about 60 logos with alt "Brand": use the logo `title` (`CODE`), then fill titles (`ADMIN`). Add width/height and lazy loading.

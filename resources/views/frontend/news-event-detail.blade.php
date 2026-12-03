@@ -2,10 +2,15 @@
 @section('meta')
     @include('partials.meta', [
         'pageKey' => 'events',
-        'title' => $item->meta_title ?? $item->title,
-        'description' => $item->meta_description ?? $item->body,
+        'title' => \App\Support\Seo::title($item),
+        'description' => \App\Support\Seo::firstText($item->meta_description, $item->body),
+        'crumb' => $item->title,
+        'parent' => ['News & Events', url('/event')],
+        'schemas' => [$item->type === 'events'
+            ? \App\Support\Seo::event($item, [$item->img_path ? asset($item->img_path) : null])
+            : \App\Support\Seo::newsArticle($item)],
         'keywords' => $item->meta_keywords,
-        'image' => asset($item->img_path),
+        'image' => $item->img_path ? asset($item->img_path) : null,
     ])
 @endsection
 
@@ -24,7 +29,7 @@
     <section class="hero-fixed fixed top-0 left-0 w-full overflow-hidden
                     h-[500px] sm:h-[600px] md:h-[700px] lg:h-[900px]">
         <!-- Background Image -->
-        <img src="{{ asset('images/event.webp') }}" alt="event" class="absolute inset-0 w-full h-full object-cover" />
+        <img src="{{ asset('images/event.webp') }}" alt="" class="absolute inset-0 w-full h-full object-cover" />
 
         <!-- Dark Overlay -->
         <div class="absolute inset-0 bg-black/50"></div>
@@ -209,7 +214,7 @@
                                     {{-- এখানে href এবং glightbox ক্লাস যোগ করা হয়েছে --}}
                                     <a href="{{ asset($img) }}" class="glightbox block overflow-hidden rounded-lg shadow-sm"
                                         style="height: clamp(140px, 18vw, 200px);">
-                                        <img src="{{ asset($img) }}" alt="Event photo"
+                                        <img src="{{ asset($img) }}" alt="{{ $item->title }} - photo {{ $loop->iteration }}"
                                             class="w-full h-full object-cover hover:scale-110 transition-transform duration-700 cursor-zoom-in"
                                             onerror="this.parentElement.style.background='#c8c0b8'; this.style.display='none';" />
                                     </a>

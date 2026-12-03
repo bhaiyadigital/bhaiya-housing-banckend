@@ -8,7 +8,7 @@
     <section class="hero-fixed fixed top-0 left-0 w-full overflow-hidden h-[600px] md:h-[700px] lg:h-[900px]"
         style="z-index:1; transform-origin:top center; will-change:transform;">
 
-        <img src="{{ asset('images/event.webp') }}" alt="interior" class="absolute inset-0 w-full h-full object-cover" />
+        <img src="{{ asset('images/event.webp') }}" alt="Bhaiya Housing blog" class="absolute inset-0 w-full h-full object-cover" />
 
         <div class="absolute inset-0 bg-black/50"></div>
 

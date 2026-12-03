@@ -242,7 +242,7 @@
 
                 <!-- Big center image -->
                 <div class="img-shadow rounded-sm overflow-hidden w-full fade-in delay-2">
-                    <img src="{{ $dreams->img_path ?? '' }}" alt="{{ $dreams->title ?? '' }}" width="380" height="437"
+                    <img src="{{ $dreams->img_path ?? '' }}" alt="{{ \App\Support\Seo::firstText($dreams->title ?? null) ?? 'Bhaiya Housing project' }}" width="380" height="437"
                         loading="lazy" decoding="async" class="w-full h-[400px] sm:h-[520px] object-cover">
                 </div>
 
@@ -251,7 +251,7 @@
                     <!-- Image 1 -->
                     @if (!empty($extraImages[1]))
                         <img src="{{ asset($extraImages[1]) }}" width="182" height="201" loading="lazy"
-                            alt="bhaiya housing appartment" decoding="async"
+                            alt="Bhaiya Housing apartment" decoding="async"
                             class="img-shadow rounded-sm object-cover w-full h-[180px] sm:h-[220px] {{ empty($extraImages[2]) ? 'col-span-2' : '' }}">
                     @endif
 
@@ -266,7 +266,7 @@
                 <!-- Bottom image optimized -->
                 <div class="fade-in delay-3 scroll-move" data-axis="Y" data-max-move="180">
                     <img src="{{ asset($extraImages[0] ?? '') }}" width="380" height="320" loading="lazy"
-                        alt="bottom image" decoding="async"
+                        alt="Bhaiya Housing building" decoding="async"
                         class="img-shadow rounded-sm object-cover w-full h-[260px] sm:h-[320px]">
                 </div>
 
@@ -302,7 +302,7 @@
 
                     <!-- Big center image -->
                     <div class="img-shadow rounded-sm overflow-hidden fade-in delay-2 flex-1" style="height: 500px;">
-                        <img src="{{ $dreams->img_path ?? '' }}" alt="{{ $dreams->title ?? '' }}" width="500"
+                        <img src="{{ $dreams->img_path ?? '' }}" alt="{{ \App\Support\Seo::firstText($dreams->title ?? null) ?? 'Bhaiya Housing project' }}" width="500"
                             height="800" class="w-full h-full object-cover" loading="lazy"
                             onerror="this.style.background='#c5bdb5'; this.removeAttribute('src');" />
                     </div>
@@ -310,7 +310,7 @@
                     <!-- Right column -->
                     <div class="flex flex-col gap-6 w-[42%] flex-shrink-0 fade-in delay-3">
                         <div class="float-up">
-                            <img src="{{ $extraImages[2] ?? '' }}" alt="right side image" width="400" height="300"
+                            <img src="{{ $extraImages[2] ?? '' }}" alt="Bhaiya Housing interior" width="400" height="300"
                                 loading="lazy" decoding="async" class="img-shadow rounded-sm object-cover w-full"
                                 style="height: 240px; object-position: center;"
                                 onerror="this.style.background='#cdc5bb'; this.removeAttribute('src');" />
@@ -327,11 +327,11 @@
 
                 <!-- Bottom row: two images -->
                 <div class="grid grid-cols-2 gap-6 fade-in delay-2">
-                    <img src="{{ $extraImages[0] ?? asset('images/building1.avif') }}" alt="grid image" height="300"
+                    <img src="{{ $extraImages[0] ?? asset('images/building1.avif') }}" alt="Bhaiya Housing project" height="300"
                         width="400" class="img-shadow rounded-sm object-cover w-full float-down"
                         style="height: 280px; object-position: center;"
                         onerror="this.style.background='#d6cfc5'; this.removeAttribute('src');" />
-                    <img src="{{ $extraImages[1] ?? '' }}" alt="grid image"
+                    <img src="{{ $extraImages[1] ?? '' }}" alt="Bhaiya Housing project"
                         class="img-shadow rounded-sm object-cover w-full float-up"
                         style="height: 280px; object-position: center;"
                         onerror="this.style.background='#c0b8ae'; this.removeAttribute('src');" />
@@ -356,7 +356,7 @@
                     </h2>
 
                     <div class="mt-32 float-down fade-in delay-2" style="position:relative; left:-60px;">
-                        <img src="{{ $extraImages[0] ?? '' }}" alt="building image"
+                        <img src="{{ $extraImages[0] ?? '' }}" alt="Bhaiya Housing building"
                             class="img-shadow rounded-sm object-cover"
                             style="width:400px; height:300px; object-position:center;"
                             onerror="this.style.background='#d6cfc5'; this.removeAttribute('src');" />
@@ -366,7 +366,7 @@
                 <!-- Col 2: Big Center Image -->
                 <div class="w-full lg:w-5/12 relative fade-in delay-2" style="margin-left:2%;">
                     <div class="img-shadow rounded-sm overflow-hidden" style="height:800px;">
-                        <img src="{{ $dreams->img_path ?? '' }}" alt="{{ $dreams->title ?? '' }}"
+                        <img src="{{ $dreams->img_path ?? '' }}" alt="{{ \App\Support\Seo::firstText($dreams->title ?? null) ?? 'Bhaiya Housing project' }}"
                             class="w-full h-full object-cover" loading="lazy"
                             onerror="this.style.background='#c5bdb5'; this.style.height='100%'; this.removeAttribute('src');" />
                     </div>
@@ -378,11 +378,11 @@
 
                     <div class="float-up mb-8 self-end">
                         <div class="absolute pointer-events-none" style="left:-40px; top:-80px; z-index:3;">
-                            <img src="{{ asset('images/overview-stone.webp') }}" alt="overview stone" width="160"
+                            <img src="{{ asset('images/overview-stone.webp') }}" alt="" width="160"
                                 height="160" style="width:clamp(120px,7vw,160px); opacity:0.8;"
                                 onerror="this.style.display='none'" />
                         </div>
-                        <img src="{{ $extraImages[2] ?? asset('images/right-side.jpg') }}" alt="right side iamge"
+                        <img src="{{ $extraImages[2] ?? asset('images/right-side.jpg') }}" alt="Bhaiya Housing interior"
                             class="img-shadow rounded-sm object-cover" style="object-position:center;" width="400"
                             height="300" onerror="this.style.background='#cdc5bb'; this.removeAttribute('src');" />
                     </div>
@@ -405,11 +405,11 @@
 
                 <div class="absolute z-20 fade-in delay-3 float-down" style="left:22%; bottom:0px;">
                     <img src="{{ $extraImages[1] ?? '' }}" width="400" height="300" loading="lazy"
-                        decoding="async" alt="Property" class="img-shadow rounded-sm object-cover"
+                        decoding="async" alt="Bhaiya Housing property" class="img-shadow rounded-sm object-cover"
                         style="width:450px;  " onerror="this.style.background='#c0b8ae'; this.removeAttribute('src');" />
                     <div class="scroll-move absolute pointer-events-none" data-axis="Y"
                         style="right:-60px; bottom:0; z-index:-30;">
-                        <img src="{{ asset('images/middle-stone.webp') }}" alt="stone" width="179" height="154"
+                        <img src="{{ asset('images/middle-stone.webp') }}" alt="" width="179" height="154"
                             style="width: 160px; height: auto; aspect-ratio: 179 / 154; object-fit: contain;"
                             loading="lazy">
                     </div>
@@ -713,7 +713,7 @@ font-size: clamp(150px, 14vw, 320px);                    font-weight:bolder;
                         <div class="rounded-full overflow-hidden border border-gray-200 flex-shrink-0"
                             style="width: clamp(72px, 12vw, 128px); height: clamp(72px, 12vw, 128px);">
                             <img id="testimonialAvatar" src="{{ $storiesItems->first()->img_path ?? '' }}"
-                                alt="avatar" loading="lazy"
+                                alt="Customer photo" loading="lazy"
                                 class="w-full h-full object-cover transition-opacity duration-500"
                                 onerror="this.src=''; this.parentElement.style.background='#d6cfc5';" />
                         </div>
@@ -787,7 +787,7 @@ font-size: clamp(150px, 14vw, 320px);                    font-weight:bolder;
         <div class="block md:hidden px-4"
             style="margin-top: {{ isset($storiesItems) && count($storiesItems) > 0 ? '4rem' : '-2rem' }};">
             <div class="w-full overflow-hidden mb-0" style="height: clamp(220px, 60vw, 380px);">
-                <img src="{{ $storiesSection->img_path ?? '' }}" alt="Interior" class="w-full h-full object-cover"
+                <img src="{{ $storiesSection->img_path ?? '' }}" alt="Bhaiya Housing interior" class="w-full h-full object-cover"
                     onerror="this.parentElement.style.background='#c8c0b8'; this.style.display='none';" />
             </div>
             <p class="text-gray-700 font-light leading-relaxed text-sm py-6" style="font-weight: 300; line-height: 1.9;">
@@ -795,7 +795,7 @@ font-size: clamp(150px, 14vw, 320px);                    font-weight:bolder;
                     'Bhaiya Housing is devoted to designing inspiring residential and commercial spaces that transcend expectations. With a focus on modern aesthetics, impeccable craftsmanship, and an unwavering commitment to integrity, we create environments that harmoniously balance sophistication and purpose, delivering timeless value.' !!}
             </p>
             <div class="w-full overflow-hidden" style="height: clamp(240px, 65vw, 400px); margin-top: 24px;">
-                <img src="{{ $sectionImages[0] ?? '' }}" alt="Interior" class="w-full h-full object-cover"
+                <img src="{{ $sectionImages[0] ?? '' }}" alt="Bhaiya Housing interior" class="w-full h-full object-cover"
                     onerror="this.parentElement.style.background='#bab4ac'; this.style.display='none';" />
             </div>
         </div>
@@ -805,18 +805,18 @@ font-size: clamp(150px, 14vw, 320px);                    font-weight:bolder;
 
             {{-- Decorative stones --}}
             <div class="scroll-move absolute pointer-events-none" data-axis="Y" style="left: 0; top: 0; z-index: 3;">
-                <img src="{{ asset('images/overview-stone.webp') }}" alt="stone"
+                <img src="{{ asset('images/overview-stone.webp') }}" alt=""
                     style="width: 160px; height: auto; aspect-ratio: 179 / 154; object-fit: contain;" loading="lazy">
             </div>
             <div class="absolute pointer-events-none" style="left: 0; top: -60px; z-index: -3;">
-                <img src="{{ asset('assets/images/reviewstonebg.webp') }}" alt="reviewstonebg"
+                <img src="{{ asset('assets/images/reviewstonebg.webp') }}" alt=""
                     style="width: clamp(100px, 7vw, 160px); opacity: 0.8;" onerror="this.style.display='none'" />
             </div>
 
             {{-- Left image + text --}}
             <div class="w-1/2 h-full flex flex-col pl-6 lg:pl-14 scroll-move" data-axis="-Y">
                 <div class="flex-1 overflow-hidden" style="z-index: -10;">
-                    <img src="{{ $storiesSection->img_path ?? '' }}" alt="Interior" class="w-full h-full object-cover"
+                    <img src="{{ $storiesSection->img_path ?? '' }}" alt="Bhaiya Housing interior" class="w-full h-full object-cover"
                         onerror="this.parentElement.style.background='#c8c0b8'; this.style.display='none';" />
                 </div>
                 <p class="text-gray-700 font-light leading-relaxed text-sm py-6 pr-8"
@@ -829,7 +829,7 @@ font-size: clamp(150px, 14vw, 320px);                    font-weight:bolder;
             {{-- Right image --}}
             <div class="w-1/2 overflow-hidden pl-6 lg:pl-12 flex-shrink-0 scroll-move" data-axis="Y"
                 style="height: 110%; margin-left: 2px;">
-                <img src="{{ $sectionImages[0] ?? '' }}" alt="Interior" class="w-full h-full object-cover"
+                <img src="{{ $sectionImages[0] ?? '' }}" alt="Bhaiya Housing interior" class="w-full h-full object-cover"
                     onerror="this.parentElement.style.background='#bab4ac'; this.style.display='none';" />
             </div>
 
@@ -851,7 +851,7 @@ font-size: clamp(150px, 14vw, 320px);                    font-weight:bolder;
                transform: rotate(10deg) translate(-50%, -50%);
                opacity: 0; transition: opacity 0.3s ease;
                overflow: hidden; top: 0; left: 0;">
-            <img id="newsHoverImgEl" src="" alt="hover image"
+            <img id="newsHoverImgEl" src="" alt=""
                 style="width: 100%; height: 100%; object-fit: cover;" />
         </div>
 
@@ -1138,7 +1138,7 @@ font-size: clamp(150px, 14vw, 320px);                    font-weight:bolder;
                 </a>
 
                 {{-- Decorative stone — moved outside flex children, anchored to wrapper --}}
-                <img src="{{ asset('images/mission-stone.webp') }}" alt="mission stone" width="120" height="120"
+                <img src="{{ asset('images/mission-stone.webp') }}" alt="" width="120" height="120"
                     class="absolute pointer-events-none scroll-move hidden md:block" data-axis="Y"
                     style="width: clamp(80px, 8vw, 120px); bottom: -10px; right: -50px; z-index: 20;"
                     onerror="this.style.display='none';">

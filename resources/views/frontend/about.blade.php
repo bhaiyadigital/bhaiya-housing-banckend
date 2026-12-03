@@ -23,7 +23,7 @@
 
     <section class="about-hero relative w-full"
         style="min-height: 500px; height: clamp(400px, 45vw, 560px); margin: 0; padding: 0; left: 0; position: relative;">
-        <img src="{{ asset($about->img_path ?? '') }}" alt="{{ $about->title ?? 'About' }}" width="1920" height="560"
+        <img src="{{ asset($about->img_path ?? '') }}" alt="{{ \App\Support\Seo::firstText($about->title ?? null) ?? 'About Bhaiya Housing' }}" width="1920" height="560"
             fetchpriority="high" loading="eager" decoding="async"
             class="absolute inset-0 w-full h-full object-cover object-center" />
         <div class="absolute inset-0 bg-black/55"></div>
@@ -267,7 +267,7 @@
                             class="w-[220px] h-[280px] sm:w-[280px] sm:h-[350px] md:w-[380px] md:h-[430px]  overflow-hidden shadow-2xl border-4 border-zinc-800 bg-zinc-900">
                             <img id="timeline-img"
                                 src="{{ $timelineItems->first()?->img_path ? asset($timelineItems->first()->img_path) : '' }}"
-                                alt="Timeline" width="380" height="430" loading="lazy" decoding="async"
+                                alt="Bhaiya Housing history timeline" width="380" height="430" loading="lazy" decoding="async"
                                 class="w-full h-full opacity-50 object-cover">
                         </div>
                     </div>

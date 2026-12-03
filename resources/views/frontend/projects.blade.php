@@ -8,7 +8,7 @@
      <section class="hero-fixed fixed top-0 left-0 w-full overflow-hidden h-[600px] md:h-[700px] lg:h-[900px]"
          style="z-index:1; transform-origin:top center; will-change:transform;">
 
-         <img src="{{ $projectHero->img_path ?? '' }}" alt="hero image" class="absolute inset-0 w-full h-full object-cover" />
+         <img src="{{ $projectHero->img_path ?? '' }}" alt="Bhaiya Housing projects" class="absolute inset-0 w-full h-full object-cover" />
 
          <div class="absolute inset-0 bg-black/50"></div>
 

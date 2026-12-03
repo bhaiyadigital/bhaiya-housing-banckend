@@ -8,7 +8,7 @@
  {{-- ===== HERO ===== --}}
 <section class="hero-fixed fixed top-0 left-0 w-full overflow-hidden h-[85vh]">
     <img src="{{ $contactHero?->img_path ?? '' }}"
-        alt="Contact" class="absolute inset-0 w-full h-full object-cover" />
+        alt="Contact Bhaiya Housing as a landowner" class="absolute inset-0 w-full h-full object-cover" />
     <div class="absolute inset-0 bg-black/50"></div>
 
     <div class="absolute inset-0 flex items-center px-6 sm:px-10 md:px-20">
@@ -89,7 +89,7 @@
 <section class="relative w-full overflow-hidden py-20" style="background:#F6F6F6;">
 
      <div class="absolute inset-0 pointer-events-none" style="z-index:0;">
-         <img src="{{ asset('assets/images/bg-news.webp') }}" alt="bg news"
+         <img src="{{ asset('assets/images/bg-news.webp') }}" alt=""
              class="w-1/3 h-full object-cover opacity-50"
              onerror="this.style.display='none';" />
      </div>
@@ -108,7 +108,7 @@
 
                  <div class="absolute overflow-hidden shadow-xl scroll-move z-20 w-12 h-12 sm:w-16 sm:h-16 md:w-20 md:h-20 left-[35%] sm:left-[40%] md:left-[180px] top-[50px] md:top-[80px]" data-axis="Y">
                      <img src="{{  asset('images/contact-stone-bg.webp') }}"
-                         alt="leaf"
+                         alt=""
                          class="w-full h-full object-cover"
                          onerror="this.parentElement.style.background='#b8b0a8'; this.style.display='none';" />
                  </div>

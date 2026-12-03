@@ -2,8 +2,11 @@
 @section('meta')
     @include('partials.meta', [
         'pageKey'     => 'career',
-        'title'       => $job->meta_title ?? $job->title,
-        'description' => $job->meta_description ?? $job->short,
+        'title'       => \App\Support\Seo::title($job, 'Bhaiya Housing Career'),
+        'description' => \App\Support\Seo::firstText($job->meta_description, $job->short),
+        'crumb'       => $job->title,
+        'parent'      => ['Career', url('/career')],
+        'schemas'     => [\App\Support\Seo::jobPosting($job)],
         'keywords'    => $job->meta_keywords,
     ])
 @endsection
@@ -213,7 +216,7 @@
         style="left: clamp(30%, 50%, 44%);
                bottom: -10px;
                z-index: 20;">
-        <img src="{{ asset('images/overview-stone.webp') }}" alt="overview stone"
+        <img src="{{ asset('images/overview-stone.webp') }}" alt=""
             style="width: clamp(120px, 12vw, 220px); height: clamp(120px, 12vw, 220px);"
             onerror="this.style.display='none'" />
     </div>

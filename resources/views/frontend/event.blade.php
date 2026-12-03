@@ -120,7 +120,7 @@
     <!-- ===== HERO ===== -->
     <section class="hero-fixed fixed top-0 left-0 w-full overflow-hidden h-[600px] md:h-[700px] lg:h-[900px]">
         <!-- Background Image -->
-        <img src="{{ $eventHero->img_path ?? '' }}" alt="interior" class="absolute inset-0 w-full h-full object-cover" />
+        <img src="{{ $eventHero->img_path ?? '' }}" alt="Bhaiya Housing news and events" class="absolute inset-0 w-full h-full object-cover" />
 
         <!-- Dark Overlay -->
         <div class="absolute inset-0 bg-black/50"></div>
@@ -143,7 +143,7 @@
 
         <!-- BG texture -->
         <div class="absolute inset-0 pointer-events-none" style="z-index:0;">
-            <img src="{{ asset('assets/images/bg-news.webp') }}" alt="bg news" class="w-1/3 h-full object-cover opacity-50"
+            <img src="{{ asset('assets/images/bg-news.webp') }}" alt="" class="w-1/3 h-full object-cover opacity-50"
                 onerror="this.style.display='none';" />
         </div>
 

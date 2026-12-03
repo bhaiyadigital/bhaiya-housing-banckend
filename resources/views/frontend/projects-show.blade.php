@@ -12,8 +12,12 @@
 
      @include('partials.meta', [
          'pageKey' => 'projects',
-         'title' => $project->meta_title ?? $project->title,
-         'description' => $project->meta_description ?? $project->short,
+         'title' => \App\Support\Seo::title($project),
+         // "short" only holds the project type, so the written description is used first
+         'description' => \App\Support\Seo::projectDescription($project),
+         'crumb' => $project->title,
+         'parent' => ['Projects', route('projects')],
+         'schemas' => [\App\Support\Seo::project($project, array_merge([$pImg], $imgPaths))],
          'keywords' => $project->meta_keywords,
          'image' => $pImg,
      ])
@@ -279,12 +283,12 @@
 
                      <!-- Left Image -->
                      <div class="relative w-full md:w-1/2">
-                         <img src="{{ $imgPaths[2] ?? '' }}" alt="Gallery 1" class="w-full object-cover shadow-lg"
+                         <img src="{{ $imgPaths[2] ?? '' }}" alt="{{ $project->title }} - gallery photo 1" class="w-full object-cover shadow-lg"
                              style="height: clamp(220px, 40vw, 500px);"
                              onerror="this.parentElement.style.background='#c0b8b0'; this.style.display='none';" />
 
                          <!-- Left stone -->
-                         <img src="{{ asset('images/middle-stone.webp') }}" alt="left stone"
+                         <img src="{{ asset('images/middle-stone.webp') }}" alt=""
                              class="absolute pointer-events-none float-down scroll-move" md:block data-axis="Y"
                              style="width: clamp(60px, 8vw, 150px);
                            height: clamp(60px, 8vw, 150px);
@@ -296,12 +300,12 @@
 
                      <!-- Right Image -->
                      <div class="relative w-full md:w-1/2">
-                         <img src="{{ $imgPaths[3] ?? '' }}" alt="Gallery 2" class="w-full object-cover shadow-lg"
+                         <img src="{{ $imgPaths[3] ?? '' }}" alt="{{ $project->title }} - gallery photo 2" class="w-full object-cover shadow-lg"
                              style="height: clamp(220px, 40vw, 500px);"
                              onerror="this.parentElement.style.background='#b0b8b8'; this.style.display='none';" />
 
                          <!-- Right stone -->
-                         <img src="{{ asset('images/mission-stone.webp') }}" alt="mission stone"
+                         <img src="{{ asset('images/mission-stone.webp') }}" alt=""
                              class="absolute pointer-events-none float-up scroll-move" md:block data-axis="Y"
                              style="width: clamp(60px, 8vw, 150px);
                            height: clamp(60px, 8vw, 150px);
@@ -322,7 +326,7 @@
 
          <!-- BG Image -->
          <div class="absolute inset-0" style="z-index:0;">
-             <img src="{{ asset('images/bg1.webp') }}" alt="bg1" class="w-full h-full object-cover"
+             <img src="{{ asset('images/bg1.webp') }}" alt="" class="w-full h-full object-cover"
                  onerror="this.style.display='none';" />
              <div class="absolute inset-0" style="background:rgba(13,26,17,0.88);"></div>
          </div>
@@ -500,7 +504,7 @@
 
              <!-- Background Decoration Image -->
              <div class="absolute inset-0 pointer-events-none z-0">
-                 <img loading="lazy" decoding="async" src="{{ asset('images/career-bg-sm.webp') }}" alt="carrer bg" class="w-full h-full object-cover">
+                 <img loading="lazy" decoding="async" src="{{ asset('images/career-bg-sm.webp') }}" alt="" class="w-full h-full object-cover">
              </div>
 
              <div class="relative z-10 max-w-7xl mx-auto px-6">

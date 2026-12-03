@@ -2,10 +2,13 @@
 @section('meta')
     @include('partials.meta', [
         'pageKey' => 'blogs',
-        'title' => $blog->meta_title ?? $blog->title,
-        'description' => $blog->meta_description ?? $blog->short,
+        'title' => \App\Support\Seo::title($blog),
+        'description' => \App\Support\Seo::firstText($blog->meta_description, $blog->short, $blog->body),
+        'crumb' => $blog->title,
+        'parent' => ['Blog', url('/blog')],
+        'schemas' => [\App\Support\Seo::blogPosting($blog)],
         'keywords' => $blog->meta_keywords,
-        'image' => asset($blog->img_path),
+        'image' => $blog->img_path ? asset($blog->img_path) : null,
     ])
 @endsection
 @push('styles')

@@ -2,7 +2,7 @@
 @section('title', 'Office Locations - ' . ($setting->title ?? 'Bhaiya Housing'))
 
 @section('meta')
-    @include('partials.meta', ['pageKey' => 'office-locations'])
+    @include('partials.meta', ['pageKey' => 'office-locations', 'schemas' => \App\Support\Seo::offices($offices)])
 @endsection
 
 @section('content')

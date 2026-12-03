@@ -2,10 +2,11 @@
 @section('meta')
     @include('partials.meta', [
         'pageKey' => 'pages',
-        'title' => $page->meta_title ?? $page->title,
-        'description' => $page->meta_description,
+        'title' => \App\Support\Seo::title($page),
+        'description' => \App\Support\Seo::firstText($page->meta_description, $page->body),
+        'crumb' => $page->title,
         'keywords' => $page->meta_keywords,
-        'image' => asset($page->img_path),
+        'image' => $page->img_path ? asset($page->img_path) : null,
     ])
 @endsection
 

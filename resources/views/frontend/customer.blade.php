@@ -8,7 +8,7 @@
 
      {{-- ===== HERO ===== --}}
      <section class="hero-fixed fixed top-0 left-0 w-full overflow-hidden h-[85vh]">
-         <img src="{{ $contactHero?->img_path ?? asset('assets/images/contact-customer.jpg') }}" alt="Contact"
+         <img src="{{ $contactHero?->img_path ?? asset('assets/images/contact-customer.jpg') }}" alt="Contact Bhaiya Housing"
              class="absolute inset-0 w-full h-full object-cover" />
          <div class="absolute inset-0 bg-black/50"></div>
 
@@ -108,7 +108,7 @@
 
                      <div class="absolute overflow-hidden shadow-xl scroll-move z-20 w-12 h-12 sm:w-16 sm:h-16 md:w-20 md:h-20 left-[35%] sm:left-[40%] md:left-[180px] top-[50px] md:top-[80px]"
                          data-axis="Y">
-                         <img src="{{ asset('images/contact-stone-bg.webp') }}" alt="leaf"
+                         <img src="{{ asset('images/contact-stone-bg.webp') }}" alt=""
                              class="w-full h-full object-cover"
                              onerror="this.parentElement.style.background='#b8b0a8'; this.style.display='none';" />
                      </div>

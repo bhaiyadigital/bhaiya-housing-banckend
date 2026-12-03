@@ -34,7 +34,7 @@
         @media (max-width: 767px) {
             #site-header { padding-left: 24px; padding-right: 24px; }
             #site-header .container { padding-left: 0; padding-right: 4px; }
-            #site-header img[alt="Bhaiya Logo"] { width: 144px; height: 60px; aspect-ratio: 144 / 60; }
+            #site-header img[alt="Bhaiya Housing logo"] { width: 144px; height: 60px; aspect-ratio: 144 / 60; }
             /* centre the three menu lines vertically so they sit on the same line as the logo */
             #site-header #menuToggle { justify-content: center; }
         }
@@ -47,7 +47,7 @@
             <!-- Logo -->
             <a href="/" class="z-50 flex-shrink-0" aria-label="home page logo">
 
-                <img src="{{ asset($setting->img_path) }}" alt="Bhaiya Logo" width="180" height="60"
+                <img src="{{ asset($setting->img_path) }}" alt="Bhaiya Housing logo" width="180" height="60"
                     style="aspect-ratio: 180 / 60; display: block;" fetchpriority="high" loading="eager" decoding="sync">
 
                 <span class="hidden text-white font-semibold tracking-widest text-base md:text-xl"
@@ -89,7 +89,7 @@
 
         <!-- BG texture -->
         <div class="absolute inset-0 pointer-events-none overflow-hidden">
-            <img src="{{ asset('assets/images/menu-bg.webp') }}" alt="bg menu" width="1920" height="1080"
+            <img src="{{ asset('assets/images/menu-bg.webp') }}" alt="" width="1920" height="1080"
                 class="w-full h-full object-cover opacity-15" loading="lazy" />
         </div>
 
@@ -127,7 +127,7 @@
             <!-- Left: Hover Image — hidden on mobile -->
             <div class="hidden md:block w-5/12 flex-shrink-0 pr-8 lg:pr-16">
                 <div class="overflow-hidden" style="height:clamp(220px,38vw,500px);" id="menuImageWrap">
-                    <img id="menuImage" src="{{ asset('assets/images/m3.jpg') }}" alt="navigation preview" width="600"
+                    <img id="menuImage" src="{{ asset('assets/images/m3.jpg') }}" alt="" width="600"
                         height="800" class="w-full h-full object-cover transition-all duration-500"
                         style="transform:scale(1.05);" loading="lazy" decoding="async" />
                 </div>
