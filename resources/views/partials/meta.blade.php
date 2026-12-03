@@ -4,13 +4,16 @@
     'keywords' => null,
     'image' => null,
     'pageKey' => 'home',
+    'record' => null,  // the page's own section record; its meta fields are used when Meta Info has none
     'crumb' => null,   // short name for the breadcrumb (detail pages pass the record title)
     'parent' => null,  // [name, url] of the section above a detail page
     'schemas' => [],   // extra JSON-LD blocks of this page
 ])
 
 @php
-    $pageMeta = $allMeta[$pageKey] ?? null;
+    // other spellings of a slug that an admin is likely to use
+    $slugAliases = ['concern' => 'concerns', 'office-locations' => 'office-location'];
+    $pageMeta = $allMeta[$pageKey] ?? $allMeta[$slugAliases[$pageKey] ?? $pageKey] ?? null;
 
     // Per-page defaults, used only when the admin has not set a meta title/description
     // for that page (Contents -> meta_info). Without these, every page without admin
@@ -35,12 +38,16 @@
     // otherwise Blade escapes it a second time and "&amp;" shows up literally in search results.
     $plainText = fn($value) => \App\Support\Seo::text($value);
 
-    $displayTitle = $title ?? ($pageMeta->meta_title ?? ($pageDefault[0] ?? ($setting->meta_title ?? $setting->title)));
+    // order: value passed by the page, Meta Info, the section record, the default above
+    $recordTitle = \App\Support\Seo::firstText($record->meta_title ?? null);
+    $recordDesc = \App\Support\Seo::firstText($record->meta_description ?? null);
+
+    $displayTitle = $title ?? ($pageMeta->meta_title ?? ($recordTitle ?? ($pageDefault[0] ?? ($setting->meta_title ?? $setting->title))));
 
     $displayTitle = $plainText($displayTitle);
 
-    $displayDesc = $plainText($description ?? ($pageMeta->meta_description ?? ($pageDefault[1] ?? ($setting->meta_description ?? 'Building dreams since 1972.'))));
-    $displayKeywords = $keywords ?? ($pageMeta->meta_keywords ?? ($setting->meta_keywords ?? ''));
+    $displayDesc = $plainText($description ?? ($pageMeta->meta_description ?? ($recordDesc ?? ($pageDefault[1] ?? ($setting->meta_description ?? 'Building dreams since 1972.')))));
+    $displayKeywords = $keywords ?? ($pageMeta->meta_keywords ?? (\App\Support\Seo::firstText($record->meta_keywords ?? null) ?? ($setting->meta_keywords ?? '')));
 
     // Facebook, WhatsApp and others cannot show an SVG, so those fall back to a 1200x630 picture
     $shareImage = $image && !Str::endsWith(Str::lower($image), '.svg') ? $image : asset('assets/images/og-share.jpg');

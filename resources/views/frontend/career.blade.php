@@ -1,7 +1,7 @@
 @extends('layouts.front')
 
 @section('meta')
-    @include('partials.meta', ['pageKey' => 'career'])
+    @include('partials.meta', ['pageKey' => 'career', 'record' => $careerOverview])
 @endsection
 
 @section('content')
