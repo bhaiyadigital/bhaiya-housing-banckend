@@ -127,7 +127,7 @@
             <!-- Left: Hover Image — hidden on mobile -->
             <div class="hidden md:block w-5/12 flex-shrink-0 pr-8 lg:pr-16">
                 <div class="overflow-hidden" style="height:clamp(220px,38vw,500px);" id="menuImageWrap">
-                    <img id="menuImage" src="{{ asset('assets/images/m3.jpg') }}" alt="" width="600"
+                    <img id="menuImage" src="{{ asset('assets/images/m3.webp') }}" alt="" width="600"
                         height="800" class="w-full h-full object-cover transition-all duration-500"
                         style="transform:scale(1.05);" loading="lazy" decoding="async" />
                 </div>

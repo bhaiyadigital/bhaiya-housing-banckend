@@ -147,12 +147,12 @@ class OptimizeImages extends Command
 
         $relative = ltrim($path, '/');
         // files made by this tool are left alone, so running it again changes nothing
-        if (!preg_match('/\.(jpe?g|png|webp)$/i', $relative) || preg_match('/-(opt|w\d+)\.webp$/i', $relative)
+        if (!preg_match('/\.(jpe?g|jfif|png|webp)$/i', $relative) || preg_match('/-(opt|w\d+)\.webp$/i', $relative)
             || !is_file(public_path($relative))) {
             return $this->done[$path] = null;
         }
 
-        $newRelative = preg_replace('/\.(jpe?g|png|webp)$/i', '', $relative) . '-opt.webp';
+        $newRelative = preg_replace('/\.(jpe?g|jfif|png|webp)$/i', '', $relative) . '-opt.webp';
         $target = $apply ? public_path($newRelative) : tempnam(sys_get_temp_dir(), 'opt');
 
         if (!ImageOptimizer::toWebp(public_path($relative), $target)) {

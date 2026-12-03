@@ -364,7 +364,7 @@ class ContentController extends Controller
 
         // Large photos are saved as a lighter WebP; if that is not possible the original is kept.
         $webpName = pathinfo($imageName, PATHINFO_FILENAME) . ($ext === 'webp' ? '-opt' : '') . '.webp';
-        if (in_array($ext, ['jpg', 'jpeg', 'png', 'webp'], true)
+        if (in_array($ext, ['jpg', 'jpeg', 'jfif', 'png', 'webp'], true)
             && \App\Support\ImageOptimizer::toWebp(public_path('images/' . $imageName), public_path('images/' . $webpName))) {
             @unlink(public_path('images/' . $imageName));
             $imageName = $webpName;

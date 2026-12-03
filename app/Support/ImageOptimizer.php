@@ -23,7 +23,7 @@ class ImageOptimizer
     /** Where the card/thumbnail copy of an image lives (relative path in, relative path out). */
     public static function smallName(string $path): string
     {
-        return preg_replace('/\.(jpe?g|png|webp)$/i', '-$1-w' . self::SMALL_WIDTH . '.webp', $path);
+        return preg_replace('/\.(jpe?g|jfif|png|webp)$/i', '-$1-w' . self::SMALL_WIDTH . '.webp', $path);
     }
 
     /** The card/thumbnail copy when it exists, otherwise the image itself. */
