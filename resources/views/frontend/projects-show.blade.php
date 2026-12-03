@@ -23,6 +23,13 @@
      ])
  @endsection
  @push('styles')
+     {{-- the top photo is the largest thing on the first screen, so it is requested first --}}
+     @if (!empty($heroMobile))
+         <link rel="preload" as="image" href="{{ $heroMobile }}" media="(max-width: 480px)" fetchpriority="high">
+         <link rel="preload" as="image" href="{{ $imgPaths[0] }}" media="not all and (max-width: 480px)" fetchpriority="high">
+     @elseif (!empty($imgPaths[0]))
+         <link rel="preload" as="image" href="{{ $imgPaths[0] }}" fetchpriority="high">
+     @endif
      @include('partials.was-h1-style')
      <style>
          .blog-content-area hr {
@@ -151,7 +158,12 @@
      <section
          class="hero-fixed fixed top-0 left-0 w-full overflow-hidden
                 h-[600px] md:h-[700px] lg:h-[900px]">
-         <img src="{{ $imgPaths[0] ?? '' }}" alt="{{ $project->title }}" class="absolute inset-0 w-full h-full object-cover" />
+         <picture>
+             @if (!empty($heroMobile))
+                 <source media="(max-width: 480px)" srcset="{{ str_replace(' ', '%20', $heroMobile) }}">
+             @endif
+             <img src="{{ $imgPaths[0] ?? '' }}" alt="{{ $project->title }}" class="absolute inset-0 w-full h-full object-cover" fetchpriority="high" />
+         </picture>
          <div class="absolute inset-0 bg-black/50"></div>
          <div class="absolute inset-0 flex items-center px-6 sm:px-10 md:px-20">
              <h1 class="text-white font-light pl-4 sm:pl-8 md:pl-12 pt-16 sm:pt-24 md:pt-32"
@@ -267,7 +279,7 @@
                  <!-- Right: Image -->
                  <div class="hidden md:block md:w-1/3 h-[350px] md:h-[600px] relative scroll-move" data-axis="Y"
                      style="margin-top: -20%;z-index:100">
-                     <img src="{{ $imgPaths[1] ?? '' }}" alt="{{ $project->title }}"
+                     <img src="{{ $imgPaths[1] ?? '' }}" alt="{{ $project->title }}" loading="lazy" fetchpriority="low"
                          class="w-full object-cover shadow-2xl" style="height: clamp(500px, 70vh, 800px);"
                          onerror="this.parentElement.style.background='#c0b8b0'; this.style.display='none';" />
                  </div>
@@ -284,7 +296,7 @@
 
                      <!-- Left Image -->
                      <div class="relative w-full md:w-1/2">
-                         <img src="{{ $imgPaths[2] ?? '' }}" alt="{{ $project->title }} - gallery photo 1" class="w-full object-cover shadow-lg"
+                         <img src="{{ $imgPaths[2] ?? '' }}" alt="{{ $project->title }} - gallery photo 1" loading="lazy" fetchpriority="low" class="w-full object-cover shadow-lg"
                              style="height: clamp(220px, 40vw, 500px);"
                              onerror="this.parentElement.style.background='#c0b8b0'; this.style.display='none';" />
 
@@ -301,7 +313,7 @@
 
                      <!-- Right Image -->
                      <div class="relative w-full md:w-1/2">
-                         <img src="{{ $imgPaths[3] ?? '' }}" alt="{{ $project->title }} - gallery photo 2" class="w-full object-cover shadow-lg"
+                         <img src="{{ $imgPaths[3] ?? '' }}" alt="{{ $project->title }} - gallery photo 2" loading="lazy" fetchpriority="low" class="w-full object-cover shadow-lg"
                              style="height: clamp(220px, 40vw, 500px);"
                              onerror="this.parentElement.style.background='#b0b8b8'; this.style.display='none';" />
 

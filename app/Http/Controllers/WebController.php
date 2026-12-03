@@ -387,6 +387,11 @@ class WebController extends Controller
 
         $sliderImages = array_slice($imgPaths, 3);
         $sliderTotal  = count($sliderImages);
+
+        // lighter copy of the top photo for phones, when one has been made
+        $firstPath  = array_values(json_decode($project->img_paths ?? '[]', true) ?: [])[0] ?? null;
+        $heroMobile = ($copy = \App\Support\ImageOptimizer::mobile($firstPath)) ? asset($copy) : null;
+
         $this->trackFacebook(
             'ViewContent',
             [
@@ -400,7 +405,7 @@ class WebController extends Controller
             ]
         );
 
-        return view('frontend.projects-show', compact('project', 'extra', 'imgPaths', 'sliderImages', 'sliderTotal'));
+        return view('frontend.projects-show', compact('project', 'extra', 'imgPaths', 'sliderImages', 'sliderTotal', 'heroMobile'));
     }
 
     public function events(Request $request)

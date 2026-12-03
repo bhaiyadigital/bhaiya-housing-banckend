@@ -76,6 +76,8 @@ class ContentController extends Controller
             'title_body_4'  => $request->input('extra_title_body_4'),
         ]);
 
+        $this->makeHeroCopy($request->input('type'), $paths ?? []);
+
         // ── Save ───────────────────────────────────────────────────
         Content::create([
             'type'             => $request->input('type'),
@@ -122,13 +124,13 @@ class ContentController extends Controller
         if ($request->boolean('delete_img_path')) {
             if ($content->img_path && file_exists(public_path($content->img_path))) {
                 unlink(public_path($content->img_path));
-                \App\Support\ImageOptimizer::deleteSmall($content->img_path);
+                \App\Support\ImageOptimizer::deleteCopies($content->img_path);
             }
             $path = null;
         } elseif ($request->hasFile('img_path')) {
             if ($content->img_path && file_exists(public_path($content->img_path))) {
                 unlink(public_path($content->img_path));
-                \App\Support\ImageOptimizer::deleteSmall($content->img_path);
+                \App\Support\ImageOptimizer::deleteCopies($content->img_path);
             }
             $path = $this->uploadImage($request->file('img_path'));
         } else {
@@ -150,7 +152,7 @@ class ContentController extends Controller
                 $filePath = public_path($existingPaths[$index]);
                 if (file_exists($filePath)) {
                     unlink($filePath);
-                    \App\Support\ImageOptimizer::deleteSmall($existingPaths[$index]);
+                    \App\Support\ImageOptimizer::deleteCopies($existingPaths[$index]);
                 }
                 unset($existingPaths[$index]);
             }
@@ -234,6 +236,7 @@ class ContentController extends Controller
         // existingPaths empty হলেও null না করে empty array রাখো
         // তাহলে পরে আবার image add করা যাবে
         $paths = json_encode($existingPaths);
+        $this->makeHeroCopy($request->input('type'), $existingPaths);
 
         // ── Video ──────────────────────────────────────────────────
         if ($request->boolean('delete_video')) {
@@ -352,6 +355,15 @@ class ContentController extends Controller
         $content = Content::find($id);
         return view('backend.content.show', compact('content'));
     }
+    /** A project's first photo is the picture at the top of its page, so phones get a lighter copy. */
+    private function makeHeroCopy(?string $type, array $paths): void
+    {
+        $first = array_values($paths)[0] ?? null;
+        if ($type === 'project' && is_string($first) && !\App\Support\ImageOptimizer::mobile($first)) {
+            \App\Support\ImageOptimizer::makeMobile($first);
+        }
+    }
+
     public function uploadImage($image)
     {
         // Keep the original name readable but make it unique, otherwise two uploads called
