@@ -518,7 +518,7 @@
 
         {{-- Background image --}}
         <div class="absolute inset-0 w-full h-full" style="z-index:0;">
-            <img id="qualityBg" class="absolute w-full" src="{{ asset('images/quality-bg.webp') }}"
+            <img id="qualityBg" class="absolute w-full" src="{{ asset('images/quality-bg-sm.webp') }}"
                 alt="Bhaiya Housing Quality Background"
                 style="top:-20%; left:0; height:140%; object-fit:cover; will-change:transform;" loading="lazy"
                 decoding="async" width="1920" height="1080">
@@ -688,7 +688,7 @@ font-size: clamp(150px, 14vw, 320px);                    font-weight:bolder;
     @endphp
 
     <section class="w-full relative z-10 overflow-hidden pt-16 pb-0" aria-label="testimonial image"
-        style="background: url('{{ asset('images/testimonial-bg.webp') }}') center center / cover no-repeat, #F6F6F6;">
+        style="background: url('{{ asset('images/testimonial-bg-sm.webp') }}') center center / cover no-repeat, #F6F6F6;">
 
         @if (isset($storiesItems) && count($storiesItems) > 0)
         <div class="container mx-auto px-6 lg:px-14 pt-16 pb-0">
@@ -842,7 +842,7 @@ font-size: clamp(150px, 14vw, 320px);                    font-weight:bolder;
     @if (false)
     <!-- ===== NEWS & EVENTS ===== -->
     <section class="py-16 md:py-20 px-4 sm:px-6 md:px-12 lg:px-24 overflow-hidden relative z-10"
-        style="background: url('{{ asset('images/testimonial-bg.webp') }}') center center / cover no-repeat, #F6F6F6;">
+        style="background: url('{{ asset('images/testimonial-bg-sm.webp') }}') center center / cover no-repeat, #F6F6F6;">
 
         {{-- Hover image (follows cursor) — desktop only --}}
         <div id="newsHoverImg" class="hidden md:block"
@@ -1008,7 +1008,7 @@ font-size: clamp(150px, 14vw, 320px);                    font-weight:bolder;
         {{-- Background pattern --}}
         <div class="absolute inset-0 pointer-events-none overflow-hidden" style="z-index: 0;">
             <div class="absolute left-0 top-0 w-full sm:w-1/2 md:w-1/3 h-full opacity-50"
-                style="background-image: url('{{ asset('/images/partners-bg.webp') }}');
+                style="background-image: url('{{ asset('/images/partners-bg-sm.webp') }}');
                background-repeat: repeat-y;
                background-size: 100% auto;">
             </div>

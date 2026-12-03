@@ -29,7 +29,7 @@
      {{-- Project section --}}
      <section class="relative w-full overflow-hidden py-10 md:py-16 mt-16 md:mt-32"
          style="z-index:2;
-           background:url('{{ asset('assets/images/testimonial-bg.png') }}') center center / cover no-repeat, #F6F6F6;
+           background:url('{{ asset('assets/images/testimonial-bg-sm.webp') }}') center center / cover no-repeat, #F6F6F6;
            box-shadow:0 -12px 40px rgba(0,0,0,0.15);">
 
          {{-- Ghost BG text: Signature — desktop only --}}

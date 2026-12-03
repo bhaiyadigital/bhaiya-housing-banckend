@@ -32,7 +32,7 @@
 
         <!-- Background Decoration Image (Full width) -->
         <div class="absolute inset-0 pointer-events-none z-0">
-            <img src="{{ asset('images/career-bg.webp') }}" alt="career bg" class="w-full h-full object-cover opacity-70">
+            <img loading="lazy" decoding="async" src="{{ asset('images/career-bg-sm.webp') }}" alt="career bg" class="w-full h-full object-cover opacity-70">
         </div>
 
         <div class="overview mb-10">
@@ -103,7 +103,7 @@
         <!-- Available Job Positions -->
         <div class="job-position">
             <div class="absolute inset-0 pointer-events-none z-0">
-                <img src="{{ asset('images/career-bg.webp') }}" alt="career bg"
+                <img loading="lazy" decoding="async" src="{{ asset('images/career-bg-sm.webp') }}" alt="career bg"
                     class="w-full h-full object-cover opacity-10" onerror="this.style.display='none';">
             </div>
 

@@ -500,7 +500,7 @@
 
              <!-- Background Decoration Image -->
              <div class="absolute inset-0 pointer-events-none z-0">
-                 <img src="{{ asset('images/career-bg.webp') }}" alt="carrer bg" class="w-full h-full object-cover">
+                 <img loading="lazy" decoding="async" src="{{ asset('images/career-bg-sm.webp') }}" alt="carrer bg" class="w-full h-full object-cover">
              </div>
 
              <div class="relative z-10 max-w-7xl mx-auto px-6">

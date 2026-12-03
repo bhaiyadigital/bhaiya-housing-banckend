@@ -1,8 +1,9 @@
 <script>
     let testiSwiper;
 
-    window.addEventListener('load', function() {
-        if (!window.Swiper) return;
+    window.addEventListener('load', async function() {
+        // app.js downloads Swiper only on pages that contain a slider
+        await window.swiperReady;
 
         // --- Count Up Logic ---
         const yrEl = document.getElementById('yr2026');
@@ -27,7 +28,7 @@
         }
 
         // --- Hero Swiper ---
-        new Swiper(".heroSwiper", {
+        if (window.Swiper) new Swiper(".heroSwiper", {
             loop: true,
             speed: 1000,
             autoplay: {
@@ -44,6 +45,7 @@
             },
         });
         setTimeout(() => {
+            if (window.Swiper) {
             // --- Department Swiper ---
             const deptSwiper = new Swiper('.departmentSwiper', {
                 loop: true,
@@ -109,6 +111,7 @@
                     resetAllVideos();
                     testiSwiper.autoplay.start();
                 });
+            }
             }
             document.querySelectorAll('video source[data-src]').forEach(source => {
                 const srcValue = source.dataset.src;

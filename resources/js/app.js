@@ -1,42 +1,68 @@
-import "./bootstrap";
 import AOS from "aos";
 import "aos/dist/aos.css";
-import { gsap } from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
-import Swiper from "swiper/bundle";
-import "swiper/css/bundle";
 import Lenis from "lenis";
-import GLightbox from 'glightbox';
-import 'glightbox/dist/css/glightbox.min.css';
-window.Swiper = Swiper;
+// Library styles stay in the main CSS so the cascade order does not change.
+// Their scripts are downloaded only on pages that actually use them.
+import "swiper/css/bundle";
+import "glightbox/dist/css/glightbox.min.css";
 
 // ১. গ্লোবাল এক্সেস (সবার আগে)
 window.AOS = AOS;
-window.gsap = gsap;
-window.ScrollTrigger = ScrollTrigger;
-gsap.registerPlugin(ScrollTrigger);
 window.isMobile = window.innerWidth < 1024;
+
 const lenis = new Lenis();
-lenis.on("scroll", ScrollTrigger.update);
-gsap.ticker.add((time) => lenis.raf(time * 1000));
-gsap.ticker.lagSmoothing(0);
+const raf = (time) => {
+    lenis.raf(time);
+    requestAnimationFrame(raf);
+};
+requestAnimationFrame(raf);
 window.lenis = lenis;
 
-const lightbox = GLightbox({
-    selector: '.glightbox', 
-    touchNavigation: true,
-    loop: true,
-    zoomable: true
-});
-const initApp = () => {
+// Sliders. The inline script in partials/scripts.blade.php waits for this promise.
+window.swiperReady = document.querySelector(".heroSwiper, .departmentSwiper, .testiSwiper")
+    ? import("swiper/bundle").then((module) => {
+          window.Swiper = module.default;
+      })
+    : Promise.resolve();
+
+// Photo lightbox
+if (document.querySelector(".glightbox")) {
+    import("glightbox").then(({ default: GLightbox }) => {
+        GLightbox({
+            selector: ".glightbox",
+            touchNavigation: true,
+            loop: true,
+            zoomable: true,
+        });
+    });
+}
+
+// Scroll animations: parallax on desktop, and the quality border line on the home page
+const needsGsap =
+    (!window.isMobile && document.querySelector(".scroll-move")) ||
+    document.querySelector(".quality-border-line");
+
+const gsapReady = needsGsap
+    ? Promise.all([import("gsap"), import("gsap/ScrollTrigger")]).then(([core, plugin]) => {
+          window.gsap = core.gsap;
+          window.ScrollTrigger = plugin.ScrollTrigger;
+          core.gsap.registerPlugin(plugin.ScrollTrigger);
+          lenis.on("scroll", plugin.ScrollTrigger.update);
+      })
+    : Promise.resolve();
+
+const initApp = async () => {
     AOS.init({
         duration: 800,
         once: true,
         disable: window.isMobile,
     });
 
+    await gsapReady;
+    const gsap = window.gsap;
+
     if (!window.isMobile) {
-        gsap.utils.toArray(".scroll-move").forEach((el) => {
+        gsap?.utils.toArray(".scroll-move").forEach((el) => {
             const speed = parseFloat(el.dataset.speed || 0.2);
             let rawAxis = el.dataset.axis || "Y";
             let isNegative = rawAxis.startsWith("-");

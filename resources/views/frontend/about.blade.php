@@ -401,7 +401,7 @@
     <section class="relative w-full pt-16 md:pt-20 bg-[#f9f9f9] overflow-hidden mb-0 pb-0">
 
         <div class="absolute inset-0 z-0 opacity-40">
-            <img src="{{ asset('images/visionaries-bg.webp') }}" alt="" aria-hidden="true" class="w-full h-full object-cover">
+            <img loading="lazy" decoding="async" src="{{ asset('images/visionaries-bg-sm.webp') }}" alt="" aria-hidden="true" class="w-full h-full object-cover">
         </div>
 
         <div class="container mx-auto px-4 sm:px-6 md:px-12 relative z-10 mb-10">

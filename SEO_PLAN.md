@@ -105,10 +105,10 @@ server_tokens off;
 Lines 2–4 of [index.blade.php](resources/views/frontend/index.blade.php) print `<link rel="preload">` before `<!DOCTYPE html>` (confirmed live). Wrap it in `@push('styles')`.
 
 ### 2.4 [ ] Fix the 3 missing fonts — High
-[app.css](resources/css/app.css) points to `../../public/fonts/*.woff2`. `public/fonts` is missing locally, and the live CSS still has the unresolved path (404). Copies exist in `public/build/assets/` locally (hashed names).
+[app.css](resources/css/app.css) points to `../../public/fonts/*.woff2`. `public/fonts` is missing locally, and the live CSS still has the unresolved path (404). Local copies are saved in `storage/app/font-backup/` (hashed names).
 - `CODE`: restore the 3 files into `public/fonts/` (copy and rename), use `url('/fonts/...')`, **commit them**, rebuild.
 
-### 2.5 [ ] Compression and HTTP/2 — High / Medium
+### 2.5 [ ] Compression and HTTP/2 — High / Medium (gzip done on server; HTTP/2 open)
 Live CSS has no `Content-Encoding` and is served over HTTP/1.1.
 - `SERVER`:
 ```nginx
@@ -125,7 +125,7 @@ location /build/ { expires 1y; add_header Cache-Control "public, immutable"; }
 - Priority: Reflection 12 and 14 PNGs (670 KB–1.1 MB), About page SVG (593 KB), event gallery JPGs, Park Oasis.
 - `uploadVideo()` keeps the original file name, so same names overwrite each other: make names unique.
 
-### 2.7 [ ] JavaScript and CSS — High / Medium (lazy reCAPTCHA done; code splitting open)
+### 2.7 [ ] JavaScript and CSS — High / Medium (lazy reCAPTCHA and code splitting done; large background images recompressed; deploy needs `npm run build`)
 - `CODE`: load reCAPTCHA only on first form focus or popup open ([floating.blade.php](resources/views/partials/floating.blade.php), [recaptcha-form-helper.blade.php](resources/views/partials/recaptcha-form-helper.blade.php)). Test all forms afterwards: `contact.inquiry` requires the token.
 - `CODE`: code-split [app.js](resources/js/app.js): load GSAP, Swiper, GLightbox only where used.
 - `CODE`: add `defer` to `main.js`; check whether it is still needed (it repeats menu functions in `app.js`).
