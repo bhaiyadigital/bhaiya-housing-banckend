@@ -232,84 +232,97 @@
 
     </section>
 
-    <!-- ===== TIMELINE SECTION ===== -->
-    <section id="timeline-section" style="background: #20281D;"
-        class="relative w-full min-h-screen flex flex-col justify-between overflow-hidden text-white py-12 md:py-16 px-4 sm:px-6 md:px-20 lg:px-32">
 
-        <div class="relative z-10 w-full -mt-8 md:-mt-16 md:-mt-20" data-aos="fade-down">
-            <h2
-                class="font-semibold tracking-tight leading-none text-[#f6f6f6] opacity-90
-                   text-5xl sm:text-7xl md:text-[120px] lg:text-[153px]">
-                <span class="block md:hidden  mt-1"> <br>
-                    History
-                </span>
-                Timeline
-            </h2>
+<style>
+    @media (max-width: 767px) {
+        #timeline-section { min-height: auto !important; }
+        #timeline-section .timeline-heading {
+            white-space: nowrap !important;
+            font-size: 32px !important;
+            line-height: 1 !important;
+            letter-spacing: -1px !important;
+        }
+        #timeline-year {
+            font-size: 2.6rem !important;
+            left: 108px !important;
+            top: -6px !important;
+        }
+        #timeline-desc {
+            font-size: 13px !important;
+            line-height: 1.45 !important;
+        }
+    }
+</style>
 
+<section id="timeline-section" style="background: #20281D;"
+    class="relative w-full md:min-h-screen flex flex-col justify-between overflow-hidden text-white py-6 md:py-16 px-4 sm:px-6 md:px-20 lg:px-32">
 
-        </div>
-        <!-- Background Image -->
-        <div class="absolute inset-0 z-0">
-            <img src="{{ asset('images/timeline-bg.avif') }}" alt="" aria-hidden="true" width="1920" height="1080"
-                loading="lazy" decoding="async" class="w-full h-full object-cover ">
-        </div>
+    <div class="relative z-10 w-full mt-0 md:-mt-16" data-aos="fade-down">
+        <h2 class="timeline-heading font-semibold tracking-tight leading-none text-[#f6f6f6] opacity-90 text-5xl sm:text-7xl md:text-[120px] lg:text-[153px]">
+            History Timeline
+        </h2>
+    </div>
 
+    <!-- Background Image -->
+    <div class="absolute inset-0 z-0">
+        <img src="{{ asset('images/timeline-bg.avif') }}" alt="" aria-hidden="true" width="1920" height="1080"
+            loading="lazy" decoding="async" class="w-full h-full object-cover">
+    </div>
 
+    <!-- 2. Middle Content -->
+    <div class="relative z-10 flex flex-col md:flex-row items-center justify-center mt-4 md:mt-10 gap-4 md:gap-0">
 
-        <!-- 2. Middle Content -->
-        <div class="relative z-10 flex flex-col md:flex-row items-center justify-center mt-8 md:mt-10 gap-8 md:gap-0">
-
-            <!-- Image & Year -->
-            <div class="relative flex items-center justify-center w-full md:w-auto">
-                <div class="relative z-10" data-aos="zoom-in" data-aos-duration="1200">
-                    <div class="transform -rotate-6">
-                        <div
-                            class="w-[220px] h-[280px] sm:w-[280px] sm:h-[350px] md:w-[380px] md:h-[430px]  overflow-hidden shadow-2xl border-4 border-zinc-800 bg-zinc-900">
-                            <img id="timeline-img"
-                                src="{{ $timelineItems->first()?->img_path ? asset($timelineItems->first()->img_path) : '' }}"
-                                alt="Bhaiya Housing history timeline" width="380" height="430" loading="lazy" decoding="async"
-                                class="w-full h-full opacity-50 object-cover">
-                        </div>
+        <!-- Image & Year -->
+        <div class="relative flex items-center justify-center w-full md:w-auto">
+            <div class="relative z-10" data-aos="zoom-in" data-aos-duration="1200">
+                <div class="transform -rotate-6">
+                    <div class="w-[150px] h-[190px] sm:w-[280px] sm:h-[350px] md:w-[380px] md:h-[430px] overflow-hidden shadow-2xl border-4 border-zinc-800 bg-zinc-900">
+                        <img id="timeline-img"
+                            src="{{ $timelineItems->first()?->img_path ? asset($timelineItems->first()->img_path) : '' }}"
+                            alt="Bhaiya Housing history timeline" width="380" height="430" loading="lazy" decoding="async"
+                            class="w-full h-full opacity-50 object-cover">
                     </div>
                 </div>
-
-                <div id="timeline-year"
-                    class="absolute z-20 top-0 left-24 sm:left-32 md:left-48 lg:left-64 text-[4rem] sm:text-[6rem] md:text-[9rem] lg:text-[11rem] font-bold leading-none text-gray-300 opacity-90 select-none tracking-tighter transition-all duration-700 pointer-events-none">
-                    {{ $timelineItems->first()?->title }}
-                </div>
             </div>
 
-            <!-- Description -->
-            <div id="content-wrap"
-                class="relative z-30 w-full md:max-w-[40%] md:mt-40  px-2 md:px-0 transition-all duration-500 ml-12">
-                <h2 id="timeline-title"
-                    class="text-2xl sm:text-3xl md:text-4xl   mb-1 md:mb-2 mt-16 text-white leading-tight">
-                    {!! nl2br(e($timelineItems->first()?->name ?? '')) !!}
-                </h2>
-                <p id="timeline-desc" class="text-white text-sm sm:text-base md:text-lg leading-relaxed">
-                    {!! $timelineItems->first()?->short !!}
-                </p>
+            <div id="timeline-year"
+                class="absolute z-20 top-0 left-24 sm:left-32 md:left-48 lg:left-64 text-[4rem] sm:text-[6rem] md:text-[9rem] lg:text-[11rem] font-bold leading-none text-gray-300 opacity-90 select-none tracking-tighter transition-all duration-700 pointer-events-none">
+                {{ $timelineItems->first()?->title }}
             </div>
         </div>
 
-        <!-- 3. Bottom Timeline Bar -->
-        <div class="relative z-40 w-full mt-12 md:mt-20 pb-6 md:pb-10">
-            <div class="relative w-full h-[2px] bg-gray-700 flex justify-between items-center">
-                <div id="progress-line"
-                    class="absolute left-0 top-0 h-full w-0 bg-white transition-all duration-700 shadow-[0_0_15px_white]">
-                </div>
+        <!-- Description -->
+        <div id="content-wrap"
+            class="relative z-30 w-full md:max-w-[40%] md:mt-40 px-2 md:px-0 transition-all duration-500 ml-0 md:ml-12">
+            <h2 id="timeline-title"
+                class="text-xl sm:text-3xl md:text-4xl mb-1 md:mb-2 mt-2 md:mt-16 text-white leading-tight">
+                {!! nl2br(e($timelineItems->first()?->name ?? '')) !!}
+            </h2>
+            <p id="timeline-desc" class="text-white text-sm sm:text-base md:text-lg leading-relaxed">
+                {!! $timelineItems->first()?->short !!}
+            </p>
+        </div>
+    </div>
 
-                @foreach ($timelineItems as $index => $item)
-                    <button onclick="changeTimeline({{ $index }})"
-                        aria-label="Go to timeline {{ $item->title }}"
-                        class="nav-dot relative z-10 w-4 h-4 md:w-6 md:h-6 rounded-full outline-none transition-all
+    <!-- 3. Bottom Timeline Bar -->
+    <div class="relative z-40 w-full mt-6 md:mt-20 pb-2 md:pb-10">
+        <div class="relative w-full h-[2px] bg-gray-700 flex justify-between items-center">
+            <div id="progress-line"
+                class="absolute left-0 top-0 h-full w-0 bg-white transition-all duration-700 shadow-[0_0_15px_white]">
+            </div>
+
+            @foreach ($timelineItems as $index => $item)
+                <button onclick="changeTimeline({{ $index }})"
+                    aria-label="Go to timeline {{ $item->title }}"
+                    class="nav-dot relative z-10 w-4 h-4 md:w-6 md:h-6 rounded-full outline-none transition-all
                     {{ $index === 0 ? 'bg-white ring-4 md:ring-8 ring-white/10 shadow-[0_0_15px_white]' : 'bg-gray-600 hover:bg-gray-400' }}">
-                    </button>
-                @endforeach
-            </div>
+                </button>
+            @endforeach
         </div>
+    </div>
 
-    </section>
+</section>
+
 
     <!-- ===== MESSAGE FROM LEADERS SECTION ===== -->
     <section class="relative w-full py-16 md:py-20 lg:py-32 bg-[#05100a] text-white overflow-hidden">

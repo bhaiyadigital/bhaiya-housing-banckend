@@ -230,7 +230,7 @@
 
                     {{-- Locality --}}
                     <div class="mb-6" style="border-bottom:1px solid {{ $errors->has('locality') ? '#c0392b' : '#b8b0a8' }};">
-                        <input aria-label="Locality" type="text" name="locality" value="{{ old('locality') }}" placeholder="Locality *"
+                        <input aria-label="Locality" type="text" name="locality" value="{{ old('locality') }}" placeholder="Locality "
                             class="w-full bg-transparent text-sm font-light text-gray-700 py-3 outline-none placeholder-gray-400" />
                         @error('locality')
                         <p class="text-xs mt-1" style="color:#c0392b;">{{ $message }}</p>
@@ -245,7 +245,7 @@
 
                     {{-- Land Category --}}
                     <div class="mb-6" style="border-bottom:1px solid {{ $errors->has('land_category') ? '#c0392b' : '#b8b0a8' }};">
-                        <input aria-label="Land category" type="text" name="land_category" value="{{ old('land_category') }}" placeholder="Land Category *"
+                        <input aria-label="Land category" type="text" name="land_category" value="{{ old('land_category') }}" placeholder="Land Category "
                             class="w-full bg-transparent text-sm font-light text-gray-700 py-3 outline-none placeholder-gray-400" />
                         @error('land_category')
                         <p class="text-xs mt-1" style="color:#c0392b;">{{ $message }}</p>
@@ -254,7 +254,7 @@
 
                     {{-- Message --}}
                     <div class="mb-8" style="border-bottom:1px solid {{ $errors->has('message') ? '#c0392b' : '#b8b0a8' }};">
-                        <textarea aria-label="Message" rows="3" name="message" placeholder="Message *"
+                        <textarea aria-label="Message" rows="3" name="message" placeholder="Message "
                             class="w-full bg-transparent text-sm font-light text-gray-700 py-3 outline-none placeholder-gray-400 resize-none">{{ old('message') }}</textarea>
                         @error('message')
                         <p class="text-xs mt-1" style="color:#c0392b;">{{ $message }}</p>

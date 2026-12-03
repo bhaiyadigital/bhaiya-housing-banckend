@@ -180,7 +180,7 @@
                         {{-- Subject --}}
                         <div class="mb-6"
                             style="border-bottom:1px solid {{ $errors->has('subject') ? '#c0392b' : '#b8b0a8' }};">
-                            <input aria-label="Subject" type="text" name="subject" value="{{ old('subject') }}" placeholder="Subject *"
+                            <input aria-label="Subject" type="text" name="subject" value="{{ old('subject') }}" placeholder="Subject "
                                 class="w-full bg-transparent text-sm font-light text-gray-700 py-3 outline-none placeholder-gray-400" />
                             @error('subject')
                                 <p class="text-xs mt-1" style="color:#c0392b;">{{ $message }}</p>
@@ -190,7 +190,7 @@
                         {{-- Message --}}
                         <div class="mb-8"
                             style="border-bottom:1px solid {{ $errors->has('message') ? '#c0392b' : '#b8b0a8' }};">
-                            <textarea aria-label="Message" rows="3" name="message" placeholder="Message *"
+                            <textarea aria-label="Message" rows="3" name="message" placeholder="Message "
                                 class="w-full bg-transparent text-sm font-light text-gray-700 py-3 outline-none placeholder-gray-400 resize-none">{{ old('message') }}</textarea>
                             @error('message')
                                 <p class="text-xs mt-1" style="color:#c0392b;">{{ $message }}</p>
