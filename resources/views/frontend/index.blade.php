@@ -232,10 +232,10 @@
             <!-- ══════════════════════════════════
                                                                                                                          MOBILE LAYOUT (flex-col, < md)
                                                                                                                     ══════════════════════════════════ -->
-            <div class="flex flex-col gap-8 md:hidden">
+            <div class="flex flex-col gap-4 md:hidden">
 
                 <!-- Heading -->
-                <h2 class="font-display text-4xl sm:text-5xl font-light  text-gray-900 px-4 py-10">
+                <h2 class="font-display text-4xl sm:text-5xl font-light text-gray-900 px-4 py-2">
                     <strong>Building dreams for</strong> <br>
                     <span style="font-family: Migra;">decades</span>
                 </h2>
@@ -275,7 +275,7 @@
                     <p class="text-sm leading-relaxed fade-in delay-3" style="color:#555; line-height:1.9;">
                         {{ $dreams->short ?? 'Since 2012, Bhaiya Housing, a distinguished part of Bhaiya Group, has redefined modern infrastructure. Merging architectural brilliance with purposeful design, we craft exquisite homes and commercial spaces that embody aspirations, inspire ambition, and effortlessly adapt to the evolving rhythms of modern life.' }}
                     </p>
-                    <div class="fade-in delay-4">
+                    <div class="hidden fade-in delay-4">
                         <a href="{{ route('front.about') }}"
                             aria-label="Learn more about Bhaiya Housing history and decades of excellence"
                             class="circle-btn">
@@ -392,7 +392,7 @@
                         {{ $dreams->short ?? 'Since 2012, Bhaiya Housing, a distinguished part of Bhaiya Group, has redefined modern infrastructure. Merging architectural brilliance with purposeful design, we craft exquisite homes and commercial spaces that embody aspirations, inspire ambition, and effortlessly adapt to the evolving rhythms of modern life.' }}
                     </p>
 
-                    <div class="fade-in delay-4">
+                    <div class="hidden fade-in delay-4">
                         <a href="{{ route('front.about') }}" aria-label="Detailed history of our decade-long excellence"
                             class="circle-btn hover-lg z-20">Learn More<span class="sr-only">about our decade-long history</span></a>
                     </div>

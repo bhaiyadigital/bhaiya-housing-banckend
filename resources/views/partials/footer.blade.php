@@ -97,7 +97,7 @@
       <!-- Top Row: Navigation Left + Socials Right -->
       <div class="flex justify-between items-start gap-6 mb-10">
         <!-- Navigation Menu -->
-        <nav class="flex flex-col gap-6">
+        <nav class="flex flex-col gap-3">
           <a href="/about" aria-label="Learn more about us" class="mobile-nav-link">About Us</a>
           <a href="/projects" aria-label="learn about projects" class="mobile-nav-link">Projects</a>
           {{-- <a href="/event" aria-label="Learn about events" class="mobile-nav-link">News &amp; Events</a> --}}
