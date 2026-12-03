@@ -7,7 +7,7 @@
 
  {{-- ===== HERO ===== --}}
 <section class="hero-fixed fixed top-0 left-0 w-full overflow-hidden h-[85vh]">
-    <img src="{{ $contactHero?->img_path ?? '' }}"
+    <img src="{{ $contactHero?->img_path ?? asset('assets/images/contact-customer.jpg') }}"
         alt="Contact Bhaiya Housing as a landowner" class="absolute inset-0 w-full h-full object-cover" />
     <div class="absolute inset-0 bg-black/50"></div>
 
