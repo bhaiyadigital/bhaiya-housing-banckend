@@ -122,7 +122,9 @@
 
     </main>
 
-    @include('partials.floating')
+    @sectionMissing('withoutInquiry')
+        @include('partials.floating')
+    @endif
     @include('partials.footer')
     <!-- Facebook Pixel -->
     <script>
