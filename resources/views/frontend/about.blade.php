@@ -534,73 +534,65 @@
     const total = timelineData.length;
     let currentIndex = 0;
 
-    function safeInitAbout() {
-        // window.isMobile এবং window.gsap চেক করা
-        if (typeof window.gsap !== 'undefined' && typeof window.isMobile !== 'undefined') {
+    // plain DOM code: it must not wait for GSAP, which is not downloaded on phones
+    window.changeTimeline = function(index) {
+        if (index === currentIndex) return;
+        const direction = index > currentIndex ? 'up' : 'down';
+        currentIndex = index;
+        const data = timelineData[index];
 
-            window.changeTimeline = function(index) {
-                if (index === currentIndex) return;
-                const direction = index > currentIndex ? 'up' : 'down';
-                currentIndex = index;
-                const data = timelineData[index];
+        const year = document.getElementById('timeline-year');
+        const title = document.getElementById('timeline-title');
+        const desc = document.getElementById('timeline-desc');
+        const img = document.getElementById('timeline-img');
 
-                const year = document.getElementById('timeline-year');
-                const title = document.getElementById('timeline-title');
-                const desc = document.getElementById('timeline-desc');
-                const img = document.getElementById('timeline-img');
+        fadeOut([year, title, desc], direction, () => {
+            year.textContent = data.year;
+            title.innerHTML = data.title.replace(/\n/g, '<br>');
+            desc.innerHTML = data.desc;
+            fadeIn([year, title, desc], direction);
+        });
 
-                fadeOut([year, title, desc], direction, () => {
-                    year.textContent = data.year;
-                    title.innerHTML = data.title.replace(/\n/g, '<br>');
-                    desc.innerHTML = data.desc;
-                    fadeIn([year, title, desc], direction);
-                });
+        const newImg = new Image();
+        newImg.onload = () => {
+            fadeOut([img.parentElement], direction, () => {
+                img.src = newImg.src;
+                fadeIn([img.parentElement], direction);
+            });
+        };
+        newImg.src = data.img;
 
-                const newImg = new Image();
-                newImg.onload = () => {
-                    fadeOut([img.parentElement], direction, () => {
-                        img.src = newImg.src;
-                        fadeIn([img.parentElement], direction);
-                    });
-                };
-                newImg.src = data.img;
+        const percent = total > 1 ? (index / (total - 1)) * 100 : 0;
+        const progressLine = document.getElementById('progress-line');
+        if(progressLine) progressLine.style.width = percent + '%';
 
-                const percent = total > 1 ? (index / (total - 1)) * 100 : 0;
-                const progressLine = document.getElementById('progress-line');
-                if(progressLine) progressLine.style.width = percent + '%';
+        document.querySelectorAll('.nav-dot').forEach((dot, i) => {
+            dot.classList.toggle('bg-white', i === index);
+            dot.classList.toggle('bg-gray-600', i !== index);
+        });
+    };
 
-                document.querySelectorAll('.nav-dot').forEach((dot, i) => {
-                    dot.classList.toggle('bg-white', i === index);
-                    dot.classList.toggle('bg-gray-600', i !== index);
-                });
-            };
-
-            function fadeOut(elements, direction, callback) {
-                elements.forEach(el => {
-                    if(!el) return;
-                    el.style.transition = 'opacity 0.3s, transform 0.3s';
-                    el.style.opacity = '0';
-                    el.style.transform = `translateY(${direction === 'up' ? '-10px' : '10px'})`;
-                });
-                setTimeout(callback, 300);
-            }
-
-            function fadeIn(elements, direction) {
-                elements.forEach(el => {
-                    if(!el) return;
-                    el.style.transition = 'none';
-                    el.style.transform = `translateY(${direction === 'up' ? '10px' : '-10px'})`;
-                    requestAnimationFrame(() => {
-                        el.style.transition = 'opacity 0.4s, transform 0.4s';
-                        el.style.opacity = '1';
-                        el.style.transform = 'translateY(0)';
-                    });
-                });
-            }
-        } else {
-            setTimeout(safeInitAbout, 50);
-        }
+    function fadeOut(elements, direction, callback) {
+        elements.forEach(el => {
+            if(!el) return;
+            el.style.transition = 'opacity 0.3s, transform 0.3s';
+            el.style.opacity = '0';
+            el.style.transform = `translateY(${direction === 'up' ? '-10px' : '10px'})`;
+        });
+        setTimeout(callback, 300);
     }
-    window.addEventListener('load', safeInitAbout);
+
+    function fadeIn(elements, direction) {
+        elements.forEach(el => {
+            if(!el) return;
+            el.style.transition = 'none';
+            el.style.transform = `translateY(${direction === 'up' ? '10px' : '-10px'})`;
+            requestAnimationFrame(() => {
+                el.style.transition = 'opacity 0.4s, transform 0.4s';
+                el.style.opacity = '1';
+                el.style.transform = 'translateY(0)';
+            });
+        });
+    }
 </script>
 @endpush

@@ -91,7 +91,8 @@
 
         {{-- Chat Toggle + Socials — (বাম পাশে, ফোনের ঠিক উপরে) --}}
         @if($socials->isNotEmpty())
-        <div class="fixed lg:bottom-26 bottom-24 lg:left-20 left-4 z-40">
+        {{-- the box is as tall as the hidden icons, so it must not catch taps meant for the page behind it --}}
+        <div class="fixed lg:bottom-26 bottom-24 lg:left-20 left-4 z-40 pointer-events-none">
             <div class="relative flex flex-col items-center gap-2">
 
                 {{-- Dynamic Social Icons --}}
@@ -121,7 +122,7 @@
                     aria-expanded="false"
                     aria-controls="chat-icons"
                     aria-label="Open chat options"
-                    class="relative w-12 h-12 flex items-center justify-center bg-[linear-gradient(180deg,#0088CD_0%,#A855F7_100%)] rounded-full shadow-lg cursor-pointer overflow-hidden border-0 p-0 focus:outline-none focus:ring-2 focus:ring-white focus:ring-offset-2">
+                    class="pointer-events-auto relative w-12 h-12 flex items-center justify-center bg-[linear-gradient(180deg,#0088CD_0%,#A855F7_100%)] rounded-full shadow-lg cursor-pointer overflow-hidden border-0 p-0 focus:outline-none focus:ring-2 focus:ring-white focus:ring-offset-2">
                     <svg class="text-white relative z-10" xmlns="http://www.w3.org/2000/svg" width="24" height="24"
                         viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false">
                         <path d="M4.13 5.55C2.8 7.12 2 9.11 2 11.26c0 2.9 1.44 5.48 3.68 7.18V22l3.36-1.89c.94.27 1.93.41 2.96.41 5.52 0 10-4.15 10-9.26C22 6.15 17.52 2 12 2c-1.38 0-2.7.26-3.89.73"
