@@ -222,207 +222,201 @@
     </div>
 
 
-    <section class="relative z-10 py-16 md:py-24 overflow-hidden bg-[#FFFDFA] box" style="padding-top: 80px;">
-        <div class="mx-auto px-4 sm:px-6 lg:px-10">
+<section class="relative z-10 overflow-hidden bg-[#FFFDFA] box pt-6 pb-10 md:pt-[80px] md:pb-24">
+    <div class="mx-auto px-4 sm:px-6 lg:px-10">
 
-            @php
-                $extraImages = json_decode($dreams->img_paths ?? '[]', true);
-            @endphp
+        @php
+            $extraImages = json_decode($dreams->img_paths ?? '[]', true);
+        @endphp
 
-            <!-- ══════════════════════════════════
-                                                                                                                         MOBILE LAYOUT (flex-col, < md)
-                                                                                                                    ══════════════════════════════════ -->
-            <div class="flex flex-col gap-4 md:hidden">
+        <!-- ══════════ MOBILE LAYOUT (flex-col, < md) ══════════ -->
+        <div class="flex flex-col gap-3 md:hidden">
 
-                <!-- Heading -->
-                <h2 class="font-display text-4xl sm:text-5xl font-light text-gray-900 px-4 py-2">
-                    <strong>Building dreams for</strong> <br>
-                    <span style="font-family: Migra;">decades</span>
-                </h2>
+            <!-- Heading -->
+            <h2 class="font-display text-4xl sm:text-5xl font-light text-gray-900 px-4 py-0 leading-tight">
+                <strong>Building dreams for</strong> <br>
+                <span style="font-family: Migra;">decades</span>
+            </h2>
 
-                <!-- Big center image -->
-                <div class="img-shadow rounded-sm overflow-hidden w-full fade-in delay-2">
-                    <img src="{{ $dreams->img_path ?? '' }}" alt="{{ \App\Support\Seo::firstText($dreams->title ?? null) ?? 'Bhaiya Housing project' }}" width="380" height="437"
-                        loading="lazy" decoding="async" class="w-full h-[400px] sm:h-[520px] object-cover">
-                </div>
-
-                <!-- Side images row -->
-                <div class="grid grid-cols-2 gap-4 fade-in delay-2">
-                    <!-- Image 1 -->
-                    @if (!empty($extraImages[1]))
-                        <img src="{{ asset($extraImages[1]) }}" width="182" height="201" loading="lazy"
-                            alt="Bhaiya Housing apartment" decoding="async"
-                            class="img-shadow rounded-sm object-cover w-full h-[180px] sm:h-[220px] {{ empty($extraImages[2]) ? 'col-span-2' : '' }}">
-                    @endif
-
-                    <!-- Image 2 (only when a third image has been uploaded) -->
-                    @if (!empty($extraImages[2]))
-                        <img src="{{ asset($extraImages[2]) }}" width="300" height="180" loading="lazy"
-                            decoding="async" alt="Bhaiya Housing interior or exterior detail"
-                            class="img-shadow rounded-sm object-cover w-full h-[180px] sm:h-[220px]" />
-                    @endif
-                </div>
-
-                <!-- Bottom image optimized -->
-                <div class="fade-in delay-3 scroll-move" data-axis="Y" data-max-move="180">
-                    <img src="{{ asset($extraImages[0] ?? '') }}" width="380" height="320" loading="lazy"
-                        alt="Bhaiya Housing building" decoding="async"
-                        class="img-shadow rounded-sm object-cover w-full h-[260px] sm:h-[320px]">
-                </div>
-
-                <!-- Description + CTA -->
-                <div class="flex flex-col items-start gap-6">
-                    <p class="text-sm leading-relaxed fade-in delay-3" style="color:#555; line-height:1.9;">
-                        {{ $dreams->short ?? 'Since 2012, Bhaiya Housing, a distinguished part of Bhaiya Group, has redefined modern infrastructure. Merging architectural brilliance with purposeful design, we craft exquisite homes and commercial spaces that embody aspirations, inspire ambition, and effortlessly adapt to the evolving rhythms of modern life.' }}
-                    </p>
-                    <div class="hidden fade-in delay-4">
-                        <a href="{{ route('front.about') }}"
-                            aria-label="Learn more about Bhaiya Housing history and decades of excellence"
-                            class="circle-btn">
-                            Learn More <span class="sr-only">about Bhaiya Housing history and excellence</span>
-                        </a>
-                    </div>
-                </div>
-
+            <!-- Big center image -->
+            <div class="img-shadow rounded-sm overflow-hidden w-full fade-in delay-2">
+                <img src="{{ $dreams->img_path ?? '' }}" alt="{{ \App\Support\Seo::firstText($dreams->title ?? null) ?? 'Bhaiya Housing project' }}" width="380" height="437"
+                    loading="lazy" decoding="async" class="w-full h-[400px] sm:h-[520px] object-cover">
             </div>
 
-            <!-- ══════════════════════════════════
-                                                                                                                         TABLET LAYOUT (≥ md, < lg)
-                                                                                                                    ══════════════════════════════════ -->
-            <div class="hidden md:flex lg:hidden flex-col gap-10">
+            <!-- Side images row -->
+            <div class="grid grid-cols-2 gap-4 fade-in delay-2">
+                <!-- Image 1 -->
+                @if (!empty($extraImages[1]))
+                    <img src="{{ asset($extraImages[1]) }}" width="182" height="201" loading="lazy"
+                        alt="Bhaiya Housing apartment" decoding="async"
+                        class="img-shadow rounded-sm object-cover w-full h-[180px] sm:h-[220px] {{ empty($extraImages[2]) ? 'col-span-2' : '' }}">
+                @endif
 
-                <!-- Heading -->
-                <h2 class="font-display  text-5xl  leading-tight text-gray-900 ">
-                    <span> Building <br>
-                        dreams for </span> <span style="font-family: Migra;">decades</span>
-                </h2>
-
-                <!-- Top row: big image + right col -->
-                <div class="flex gap-6 items-start">
-
-                    <!-- Big center image -->
-                    <div class="img-shadow rounded-sm overflow-hidden fade-in delay-2 flex-1" style="height: 500px;">
-                        <img src="{{ $dreams->img_path ?? '' }}" alt="{{ \App\Support\Seo::firstText($dreams->title ?? null) ?? 'Bhaiya Housing project' }}" width="500"
-                            height="800" class="w-full h-full object-cover" loading="lazy"
-                            onerror="this.style.background='#c5bdb5'; this.removeAttribute('src');" />
-                    </div>
-
-                    <!-- Right column -->
-                    <div class="flex flex-col gap-6 w-[42%] flex-shrink-0 fade-in delay-3">
-                        <div class="float-up">
-                            <img src="{{ $extraImages[2] ?? '' }}" alt="Bhaiya Housing interior" width="400" height="300"
-                                loading="lazy" decoding="async" class="img-shadow rounded-sm object-cover w-full"
-                                style="height: 240px; object-position: center;"
-                                onerror="this.style.background='#cdc5bb'; this.removeAttribute('src');" />
-                        </div>
-                        <p class="text-sm leading-relaxed fade-in delay-3 " style="color:#555; line-height:1.9;">
-                            {{ $dreams->short ?? 'Since 2012, Bhaiya Housing, a distinguished part of Bhaiya Group, has redefined modern infrastructure. Merging architectural brilliance with purposeful design, we craft exquisite homes and commercial spaces that embody aspirations, inspire ambition, and effortlessly adapt to the evolving rhythms of modern life.' }}
-                        </p>
-                        <div class="fade-in delay-4">
-                            <a href="{{ route('front.about') }}" aria-label="Read more about our mission and vision"
-                                class="circle-btn hover-lg z-20">Learn More<span class="sr-only">about our mission and vision</span></a>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Bottom row: two images -->
-                <div class="grid grid-cols-2 gap-6 fade-in delay-2">
-                    <img src="{{ $extraImages[0] ?? asset('images/building1.avif') }}" alt="Bhaiya Housing project" height="300"
-                        width="400" class="img-shadow rounded-sm object-cover w-full float-down"
-                        style="height: 280px; object-position: center;"
-                        onerror="this.style.background='#d6cfc5'; this.removeAttribute('src');" />
-                    <img src="{{ $extraImages[1] ?? '' }}" alt="Bhaiya Housing project"
-                        class="img-shadow rounded-sm object-cover w-full float-up"
-                        style="height: 280px; object-position: center;"
-                        onerror="this.style.background='#c0b8ae'; this.removeAttribute('src');" />
-                </div>
-
+                <!-- Image 2 (only when a third image has been uploaded) -->
+                @if (!empty($extraImages[2]))
+                    <img src="{{ asset($extraImages[2]) }}" width="300" height="180" loading="lazy"
+                        decoding="async" alt="Bhaiya Housing interior or exterior detail"
+                        class="img-shadow rounded-sm object-cover w-full h-[180px] sm:h-[220px]" />
+                @endif
             </div>
 
-            <!-- ══════════════════════════════════
-                                                                                                                         DESKTOP LAYOUT (≥ lg), original
-                                                                                                                    ══════════════════════════════════ -->
+            <!-- Bottom image optimized -->
+            <div class="fade-in delay-3 scroll-move" data-axis="Y" data-max-move="180">
+                <img src="{{ asset($extraImages[0] ?? '') }}" width="380" height="320" loading="lazy"
+                    alt="Bhaiya Housing building" decoding="async"
+                    class="img-shadow rounded-sm object-cover w-full h-[260px] sm:h-[320px]">
+            </div>
 
-            <!-- Row 1 -->
-            <div class="hidden lg:flex relative flex-wrap items-start mt-8">
-
-                <!-- Col 1: Heading -->
-                <div class="w-full h-full lg:w-1/4 pt-6 z-10 fade-in delay-1">
-
-                    <h2 class="font-display  text-[3.8vw]   text-gray-900   "
-                        style="line-height:70px;letter-spacing: -3px;">
-                        <span class="" style="font-weight: 500;color:#484848"> Building <br>
-                            dreams for </span> <br><span style="font-family: Migra;color:#484848">decades</span>
-                    </h2>
-
-                    <div class="mt-32 float-down fade-in delay-2" style="position:relative; left:-60px;">
-                        <img src="{{ $extraImages[0] ?? '' }}" alt="Bhaiya Housing building"
-                            class="img-shadow rounded-sm object-cover"
-                            style="width:400px; height:300px; object-position:center;"
-                            onerror="this.style.background='#d6cfc5'; this.removeAttribute('src');" />
-                    </div>
+            <!-- Description + CTA -->
+            <div class="flex flex-col items-start gap-4">
+                <p class="text-sm leading-relaxed fade-in delay-3" style="color:#555; line-height:1.9;">
+                    {{ $dreams->short ?? 'Since 2012, Bhaiya Housing, a distinguished part of Bhaiya Group, has redefined modern infrastructure. Merging architectural brilliance with purposeful design, we craft exquisite homes and commercial spaces that embody aspirations, inspire ambition, and effortlessly adapt to the evolving rhythms of modern life.' }}
+                </p>
+                <div class="hidden fade-in delay-4">
+                    <a href="{{ route('front.about') }}"
+                        aria-label="Learn more about Bhaiya Housing history and decades of excellence"
+                        class="circle-btn">
+                        Learn More <span class="sr-only">about Bhaiya Housing history and excellence</span>
+                    </a>
                 </div>
-
-                <!-- Col 2: Big Center Image -->
-                <div class="w-full lg:w-5/12 relative fade-in delay-2" style="margin-left:2%;">
-                    <div class="img-shadow rounded-sm overflow-hidden" style="height:800px;">
-                        <img src="{{ $dreams->img_path ?? '' }}" alt="{{ \App\Support\Seo::firstText($dreams->title ?? null) ?? 'Bhaiya Housing project' }}"
-                            class="w-full h-full object-cover" loading="lazy"
-                            onerror="this.style.background='#c5bdb5'; this.style.height='100%'; this.removeAttribute('src');" />
-                    </div>
-                </div>
-
-                <!-- Col 3: Right side -->
-                <div class="w-full lg:w-1/4 flex flex-col items-start pl-6 pt-2 fade-in delay-3 scroll-move"
-                    data-axis="Y" data-max-move="50" style="margin-left:4%;">
-
-                    <div class="float-up mb-8 self-end">
-                        <div class="absolute pointer-events-none" style="left:-40px; top:-80px; z-index:3;">
-                            <img src="{{ asset('images/overview-stone.webp') }}" alt="" width="160"
-                                height="160" style="width:clamp(120px,7vw,160px); opacity:0.8;"
-                                onerror="this.style.display='none'" />
-                        </div>
-                        <img src="{{ $extraImages[2] ?? asset('images/right-side.jpg') }}" alt="Bhaiya Housing interior"
-                            class="img-shadow rounded-sm object-cover" style="object-position:center;" width="400"
-                            height="300" onerror="this.style.background='#cdc5bb'; this.removeAttribute('src');" />
-                    </div>
-
-                    <p class="text-sm leading-relaxed fade-in delay-3 mb-8  pt-[70px]"
-                        style="color:rgb(83, 83, 83);   line-height:25px;font-size:17px;font-weight: 500;">
-                        {{ $dreams->short ?? 'Since 2012, Bhaiya Housing, a distinguished part of Bhaiya Group, has redefined modern infrastructure. Merging architectural brilliance with purposeful design, we craft exquisite homes and commercial spaces that embody aspirations, inspire ambition, and effortlessly adapt to the evolving rhythms of modern life.' }}
-                    </p>
-
-                    <div class="hidden fade-in delay-4">
-                        <a href="{{ route('front.about') }}" aria-label="Detailed history of our decade-long excellence"
-                            class="circle-btn hover-lg z-20">Learn More<span class="sr-only">about our decade-long history</span></a>
-                    </div>
-                </div>
-
-            </div><!-- /Row 1 desktop -->
-
-            <!-- Row 2: bottom images (desktop only) -->
-            <div class="hidden lg:flex relative flex-wrap items-center scroll-move" data-axis="Y" data-max-move="50">
-
-                <div class="absolute z-20 fade-in delay-3 float-down" style="left:22%; bottom:0px;">
-                    <img src="{{ $extraImages[1] ?? '' }}" width="400" height="300" loading="lazy"
-                        decoding="async" alt="Bhaiya Housing property" class="img-shadow rounded-sm object-cover"
-                        style="width:450px;  " onerror="this.style.background='#c0b8ae'; this.removeAttribute('src');" />
-                    <div class="scroll-move absolute pointer-events-none" data-axis="Y"
-                        style="right:-60px; bottom:0; z-index:-30;">
-                        <img src="{{ asset('images/middle-stone.webp') }}" alt="" width="179" height="154"
-                            style="width: 160px; height: auto; aspect-ratio: 179 / 154; object-fit: contain;"
-                            loading="lazy">
-                    </div>
-                </div>
-
-                <div class="w-8 h-8 rounded-full float-up opacity-60 mt-10"
-                    style="background:radial-gradient(circle at 35% 35%,#c9b99a,#8a7560); width:44px; height:44px; margin-top:20px; margin-left:10px;">
-                </div>
-
-            </div><!-- /Row 2 desktop -->
+            </div>
 
         </div>
-    </section>
+
+        <!-- ══════════ TABLET LAYOUT (≥ md, < lg) ══════════ -->
+        <div class="hidden md:flex lg:hidden flex-col gap-10">
+
+            <!-- Heading -->
+            <h2 class="font-display  text-5xl  leading-tight text-gray-900 ">
+                <span> Building <br>
+                    dreams for </span> <span style="font-family: Migra;">decades</span>
+            </h2>
+
+            <!-- Top row: big image + right col -->
+            <div class="flex gap-6 items-start">
+
+                <!-- Big center image -->
+                <div class="img-shadow rounded-sm overflow-hidden fade-in delay-2 flex-1" style="height: 500px;">
+                    <img src="{{ $dreams->img_path ?? '' }}" alt="{{ \App\Support\Seo::firstText($dreams->title ?? null) ?? 'Bhaiya Housing project' }}" width="500"
+                        height="800" class="w-full h-full object-cover" loading="lazy"
+                        onerror="this.style.background='#c5bdb5'; this.removeAttribute('src');" />
+                </div>
+
+                <!-- Right column -->
+                <div class="flex flex-col gap-6 w-[42%] flex-shrink-0 fade-in delay-3">
+                    <div class="float-up">
+                        <img src="{{ $extraImages[2] ?? '' }}" alt="Bhaiya Housing interior" width="400" height="300"
+                            loading="lazy" decoding="async" class="img-shadow rounded-sm object-cover w-full"
+                            style="height: 240px; object-position: center;"
+                            onerror="this.style.background='#cdc5bb'; this.removeAttribute('src');" />
+                    </div>
+                    <p class="text-sm leading-relaxed fade-in delay-3 " style="color:#555; line-height:1.9;">
+                        {{ $dreams->short ?? 'Since 2012, Bhaiya Housing, a distinguished part of Bhaiya Group, has redefined modern infrastructure. Merging architectural brilliance with purposeful design, we craft exquisite homes and commercial spaces that embody aspirations, inspire ambition, and effortlessly adapt to the evolving rhythms of modern life.' }}
+                    </p>
+                    <div class="fade-in delay-4">
+                        <a href="{{ route('front.about') }}" aria-label="Read more about our mission and vision"
+                            class="circle-btn hover-lg z-20">Learn More<span class="sr-only">about our mission and vision</span></a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bottom row: two images -->
+            <div class="grid grid-cols-2 gap-6 fade-in delay-2">
+                <img src="{{ $extraImages[0] ?? asset('images/building1.avif') }}" alt="Bhaiya Housing project" height="300"
+                    width="400" class="img-shadow rounded-sm object-cover w-full float-down"
+                    style="height: 280px; object-position: center;"
+                    onerror="this.style.background='#d6cfc5'; this.removeAttribute('src');" />
+                <img src="{{ $extraImages[1] ?? '' }}" alt="Bhaiya Housing project"
+                    class="img-shadow rounded-sm object-cover w-full float-up"
+                    style="height: 280px; object-position: center;"
+                    onerror="this.style.background='#c0b8ae'; this.removeAttribute('src');" />
+            </div>
+
+        </div>
+
+        <!-- ══════════ DESKTOP LAYOUT (≥ lg), original ══════════ -->
+
+        <!-- Row 1 -->
+        <div class="hidden lg:flex relative flex-wrap items-start mt-8">
+
+            <!-- Col 1: Heading -->
+            <div class="w-full h-full lg:w-1/4 pt-6 z-10 fade-in delay-1">
+
+                <h2 class="font-display  text-[3.8vw]   text-gray-900   "
+                    style="line-height:70px;letter-spacing: -3px;">
+                    <span class="" style="font-weight: 500;color:#484848"> Building <br>
+                        dreams for </span> <br><span style="font-family: Migra;color:#484848">decades</span>
+                </h2>
+
+                <div class="mt-32 float-down fade-in delay-2" style="position:relative; left:-60px;">
+                    <img src="{{ $extraImages[0] ?? '' }}" alt="Bhaiya Housing building"
+                        class="img-shadow rounded-sm object-cover"
+                        style="width:400px; height:300px; object-position:center;"
+                        onerror="this.style.background='#d6cfc5'; this.removeAttribute('src');" />
+                </div>
+            </div>
+
+            <!-- Col 2: Big Center Image -->
+            <div class="w-full lg:w-5/12 relative fade-in delay-2" style="margin-left:2%;">
+                <div class="img-shadow rounded-sm overflow-hidden" style="height:800px;">
+                    <img src="{{ $dreams->img_path ?? '' }}" alt="{{ \App\Support\Seo::firstText($dreams->title ?? null) ?? 'Bhaiya Housing project' }}"
+                        class="w-full h-full object-cover" loading="lazy"
+                        onerror="this.style.background='#c5bdb5'; this.style.height='100%'; this.removeAttribute('src');" />
+                </div>
+            </div>
+
+            <!-- Col 3: Right side -->
+            <div class="w-full lg:w-1/4 flex flex-col items-start pl-6 pt-2 fade-in delay-3 scroll-move"
+                data-axis="Y" data-max-move="50" style="margin-left:4%;">
+
+                <div class="float-up mb-8 self-end">
+                    <div class="absolute pointer-events-none" style="left:-40px; top:-80px; z-index:3;">
+                        <img src="{{ asset('images/overview-stone.webp') }}" alt="" width="160"
+                            height="160" style="width:clamp(120px,7vw,160px); opacity:0.8;"
+                            onerror="this.style.display='none'" />
+                    </div>
+                    <img src="{{ $extraImages[2] ?? asset('images/right-side.jpg') }}" alt="Bhaiya Housing interior"
+                        class="img-shadow rounded-sm object-cover" style="object-position:center;" width="400"
+                        height="300" onerror="this.style.background='#cdc5bb'; this.removeAttribute('src');" />
+                </div>
+
+                <p class="text-sm leading-relaxed fade-in delay-3 mb-8  pt-[70px]"
+                    style="color:rgb(83, 83, 83);   line-height:25px;font-size:17px;font-weight: 500;">
+                    {{ $dreams->short ?? 'Since 2012, Bhaiya Housing, a distinguished part of Bhaiya Group, has redefined modern infrastructure. Merging architectural brilliance with purposeful design, we craft exquisite homes and commercial spaces that embody aspirations, inspire ambition, and effortlessly adapt to the evolving rhythms of modern life.' }}
+                </p>
+
+                <div class="hidden fade-in delay-4">
+                    <a href="{{ route('front.about') }}" aria-label="Detailed history of our decade-long excellence"
+                        class="circle-btn hover-lg z-20">Learn More<span class="sr-only">about our decade-long history</span></a>
+                </div>
+            </div>
+
+        </div><!-- /Row 1 desktop -->
+
+        <!-- Row 2: bottom images (desktop only) -->
+        <div class="hidden lg:flex relative flex-wrap items-center scroll-move" data-axis="Y" data-max-move="50">
+
+            <div class="absolute z-20 fade-in delay-3 float-down" style="left:22%; bottom:0px;">
+                <img src="{{ $extraImages[1] ?? '' }}" width="400" height="300" loading="lazy"
+                    decoding="async" alt="Bhaiya Housing property" class="img-shadow rounded-sm object-cover"
+                    style="width:450px;  " onerror="this.style.background='#c0b8ae'; this.removeAttribute('src');" />
+                <div class="scroll-move absolute pointer-events-none" data-axis="Y"
+                    style="right:-60px; bottom:0; z-index:-30;">
+                    <img src="{{ asset('images/middle-stone.webp') }}" alt="" width="179" height="154"
+                        style="width: 160px; height: auto; aspect-ratio: 179 / 154; object-fit: contain;"
+                        loading="lazy">
+                </div>
+            </div>
+
+            <div class="w-8 h-8 rounded-full float-up opacity-60 mt-10"
+                style="background:radial-gradient(circle at 35% 35%,#c9b99a,#8a7560); width:44px; height:44px; margin-top:20px; margin-left:10px;">
+            </div>
+
+        </div><!-- /Row 2 desktop -->
+
+    </div>
+</section>
 
     @if ($featuredProjects->isNotEmpty())
         @php $first = $featuredProjects->first(); @endphp
