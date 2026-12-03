@@ -109,7 +109,8 @@ class WebController extends Controller
             'phone_code'    => '+880',
             'phone'         => $request->phone,
             'interested_in' => $request->interested_in,
-            'message' => $request->message, 'ip_address' => $request->ip(),
+            'message' => $request->message,
+            'ip_address' => $request->ip(),
             'is_read'       => false,
         ]);
 
@@ -127,7 +128,7 @@ class WebController extends Controller
         }
 
         $content = $query->first();
-        
+
         $about = Content::where('type', 'hero')
             ->where('name', 'about-hero')
             ->where('status', 1)
@@ -178,7 +179,7 @@ class WebController extends Controller
         }
 
         $content = $query->first();
-        
+
         $career = Content::where('type', 'hero')
             ->where('name', 'career-hero')
             ->where('status', 1)
@@ -199,7 +200,7 @@ class WebController extends Controller
     }
     public function jobDetail(Request $request, $slug)
     {
-        
+
         $job = Content::where('type', 'job-position')
             ->where('name', $slug)
             ->where('status', 1)
@@ -207,7 +208,10 @@ class WebController extends Controller
 
         return view('frontend.careerDetails', compact('job'));
     }
-    public function trackFacebook($event, $userData = [], $customData = [], $eventId = null) { return FacebookConversionApi::sendEvent($event, $eventId, $customData, $userData); }
+    public function trackFacebook($event, $userData = [], $customData = [], $eventId = null)
+    {
+        return FacebookConversionApi::sendEvent($event, $eventId, $customData, $userData);
+    }
 
 
     public function applyJob(Request $request)
@@ -269,7 +273,7 @@ class WebController extends Controller
 
     public function pageShow(Request $request, $slug)
     {
-        
+
 
         $page = Content::where('type', 'pages')->where('name', $slug)->firstOrFail();
         return view('frontend.page', compact('page'));
@@ -304,13 +308,13 @@ class WebController extends Controller
             ->get()
             ->sortBy(function ($item) use ($today) {
                 $d = $item->start_date ? \Carbon\Carbon::parse($item->start_date) : null;
-                return $d && $d->gte($today) ? [0, $d->timestamp] : [1, -($d?->timestamp ?? 0)];
+                return $d && $d->gte($today) ? [0, $d->timestamp] : [1, - ($d?->timestamp ?? 0)];
             })
             ->take(6)
             ->values();
         $partners = $this->fetchContent('partners', 1);
 
-        
+
 
         return view('frontend.index', compact('hero', 'dreams', 'extraImages', 'featuredProjects', 'expertise', 'storiesSection', 'storiesItems', 'newsEvents', 'partners'));
     }
@@ -368,7 +372,7 @@ class WebController extends Controller
             ->pluck('location')
             ->unique()
             ->values();
-        
+
         return view('frontend.projects', compact('projectHero', 'allProjects', 'projectLocations', 'content'));
     }
 
@@ -438,7 +442,7 @@ class WebController extends Controller
                     : null,
                 'url' => '/' . ($item->type === 'events' ? 'event/' : 'news/') . ($item->name ?? $item->id),
             ])->values();
-        
+
         return view('frontend.event', compact('eventHero', 'newsEvents', 'content'));
     }
     public function page(Request $request, $slug)
@@ -448,7 +452,7 @@ class WebController extends Controller
             ->where('status', 1)
             ->firstOrFail();
 
-        
+
 
         return view('frontend.page', compact('page'));
     }
@@ -467,7 +471,7 @@ class WebController extends Controller
             ->where('status', 1)
             ->get();
 
-        
+
 
         return view('frontend.blogs', compact('blogs', 'content'));
     }
@@ -482,7 +486,7 @@ class WebController extends Controller
             ->where('status', 1)
             ->firstOrFail();
 
-        
+
 
         return view('frontend.blog-detail', compact('blog', 'blogs'));
     }
@@ -514,7 +518,7 @@ class WebController extends Controller
             ->latest()
             ->take(2)
             ->get();
-        
+
         return view('frontend.customer', compact('contactHero', 'contactImages'));
     }
 
@@ -565,9 +569,11 @@ class WebController extends Controller
             return null;
         }
 
-        if (!($result['success'] ?? false)
+        if (
+            !($result['success'] ?? false)
             || ($result['score'] ?? 0) < 0.5
-            || (isset($result['action']) && $result['action'] !== $action)) {
+            || (isset($result['action']) && $result['action'] !== $action)
+        ) {
             return $failed;
         }
 
@@ -584,8 +590,8 @@ class WebController extends Controller
                 'string',
                 'regex:/^\+?[0-9\s\-()]{7,18}$/',
             ],
-            'subject' => 'required|string|max:255',
-            'message' => 'required|string|max:2000',
+            'subject' => 'nullable|string|max:255',
+            'message' => 'nullable|string|max:2000',
         ], [
             'name.required'    => 'Please enter your name.',
             'email.email'      => 'Please enter a valid email address.',
@@ -640,7 +646,7 @@ class WebController extends Controller
             'name'    => 'required|string|max:255',
             'email'   => 'nullable|email|max:255',
             'phone'   => ['required', 'string', 'regex:/^\+?[0-9\s\-()]{7,18}$/'],
-            'subject' => 'required|string|max:255',
+            'subject' => 'nullable|string|max:255',
             'message' => 'nullable|string|max:2000',
             'designation' => 'nullable|string|max:255',
             'estimate_budget' => 'nullable|string|max:255',
@@ -691,7 +697,7 @@ class WebController extends Controller
             ->latest()
             ->take(2)
             ->get();
-        
+
         return view('frontend.landowner', compact('hero', 'contactImages'));
     }
 
@@ -705,10 +711,10 @@ class WebController extends Controller
                 'string',
                 'regex:/^\+?[0-9\s\-()]{7,18}$/',
             ],
-            'locality'      => 'required|string|max:255',
+            'locality'      => 'nullable|string|max:255',
             'address'       => 'nullable|string|max:500',
-            'land_category' => 'required|string|max:255',
-            'message'       => 'required|string|max:2000',
+            'land_category' => 'nullable|string|max:255',
+            'message'       => 'nullable|string|max:2000',
         ], [
             'name.required'          => 'Please enter your name.',
             'email.email'            => 'Please enter a valid email address.',
@@ -791,7 +797,7 @@ class WebController extends Controller
             $i        += $chunkSize;
             $rowNum++;
         }
-        
+
         return view('frontend.concerns', compact('concern', 'rows', 'concernHero', 'content'));
     }
 
@@ -831,7 +837,7 @@ class WebController extends Controller
 
         foreach ($items as $item) {
             $slug = $item->name;
-            if (empty($slug)) continue; 
+            if (empty($slug)) continue;
 
             switch ($item->type) {
                 case 'job-position':
@@ -863,7 +869,3 @@ class WebController extends Controller
         return response($sitemap->render(), 200, ['Content-Type' => 'application/xml']);
     }
 }
-
-
-
-
