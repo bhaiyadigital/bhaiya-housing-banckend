@@ -130,7 +130,7 @@ location /build/ { expires 1y; add_header Cache-Control "public, immutable"; }
 - `CODE`: code-split [app.js](resources/js/app.js): load GSAP, Swiper, GLightbox only where used.
 - `CODE`: add `defer` to `main.js`; check whether it is still needed (it repeats menu functions in `app.js`).
 
-### 2.8 [ ] Inquiry popup on mobile — High
+### 2.8 [x] Inquiry popup on mobile — High (auto-open removed below 1024 px; deploy pending)
 It opens 900 ms after load ([floating.blade.php](resources/views/partials/floating.blade.php), `setTimeout(openInquiryCard, 900)`).
 - `CODE`: no auto-open under 1024 px; or show a small bottom bar after 30 s / 50% scroll. This may reduce leads, so get the team's agreement.
 

@@ -439,8 +439,11 @@
                 }
             });
 
-            // Auto-open the form once per browser session, on both mobile
-            // and desktop. Once the user closes it (× button, Escape,
+            // Auto-open the form once per browser session, on desktop only. On
+            // phones and tablets it covered most of the screen on arrival (bad
+            // for visitors and for Google's mobile speed and popup rules), so
+            // there it opens only from the floating button.
+            // Once the user closes it (× button, Escape,
             // clicking the toggle to close, or a successful submit), it
             // will NOT auto-open again on subsequent page loads this
             // session — it just sits as a normal floating button that
@@ -448,7 +451,8 @@
             // Exception: the customer / landowner contact pages already have
             // their own form, so the popup must not cover it on arrival.
             const skipInquiryAutoOpen = @json(request()->routeIs('contact', 'landowner'));
-            if (!skipInquiryAutoOpen && !wasInquiryDismissed()) {
+            const isDesktop = window.matchMedia('(min-width: 1024px)').matches; // same breakpoint as the card layout
+            if (isDesktop && !skipInquiryAutoOpen && !wasInquiryDismissed()) {
                 setTimeout(openInquiryCard, 900);
             }
 
