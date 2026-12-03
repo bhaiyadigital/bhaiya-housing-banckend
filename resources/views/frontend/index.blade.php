@@ -1,6 +1,9 @@
 @extends('layouts.front')
+{{-- Pushed into <head>: anything printed before <!DOCTYPE html> puts the page in quirks mode --}}
 @if (isset($hero->img_path) && !empty($hero->img_path))
-    <link rel="preload" as="image" href="{{ asset($hero->img_path) }}" fetchpriority="high">
+    @push('styles')
+        <link rel="preload" as="image" href="{{ asset($hero->img_path) }}" fetchpriority="high">
+    @endpush
 @endif
 @section('meta')
     @include('partials.meta', ['pageKey' => 'home'])
@@ -172,10 +175,10 @@
             onclick="openVideoModal()">
 
             <div class="w-[140px] sm:w-[180px] md:w-[250px] flex-shrink-0 relative overflow-hidden bg-neutral-900">
-                <video id="lazyHeroVideo" loading="lazy" preload="none"
+                <video id="lazyHeroVideo" preload="none" data-lazy-video
                     class="w-full h-full object-cover scale-105 group-hover:scale-100 transition-transform duration-700"
-                    autoplay muted loop playsinline>
-                    <source src="{{ asset('videos/177373892096622.mp4') }}" type="video/mp4">
+                    muted loop playsinline>
+                    <source data-lazy-src="{{ asset('videos/177373892096622.mp4') }}" type="video/mp4">
                 </video>
                 <div class="absolute inset-0 bg-black/30 group-hover:bg-black/10 transition-colors duration-500"></div>
             </div>
@@ -428,9 +431,9 @@
         <section class=" relative z-10 w-full overflow-hidden backdrop-blur-md p-16"
             style="height: 100vh; min-height: 600px; padding-bottom: 100px; padding-top: 100px">
             {{-- Background Video --}}
-            <video id="heroVideo" preload="none" class="absolute inset-0 w-full h-full object-cover" autoplay muted loop
+            <video id="heroVideo" preload="none" data-lazy-video class="absolute inset-0 w-full h-full object-cover" muted loop
                 playsinline>
-                <source id="heroVideoSource" src="{{ $first->video_path ?? asset('images/video-play.1bb9b620.webp') }}"
+                <source id="heroVideoSource" data-lazy-src="{{ $first->video_path ?? '' }}"
                     type="video/mp4" />
             </video>
 
@@ -1319,6 +1322,7 @@ font-size: clamp(150px, 14vw, 320px);                    font-weight:bolder;
             // loop বন্ধ করো — শেষ হলে next যাবে
             video.loop = false;
 
+            video.dataset.started = '1'; // the visitor picked a video: the lazy loader must not replace it
             source.src = el.dataset.video;
             video.load();
             video.play();
@@ -1421,6 +1425,37 @@ font-size: clamp(150px, 14vw, 320px);                    font-weight:bolder;
                 wrap.style.height = '550px';
                 img.style.transform = 'scale(1)'; // ← default
             });
+        });
+    </script>
+    <script>
+        // Videos are downloaded only after the page has loaded and only when they come near the screen,
+        // so they no longer compete with the first paint.
+        window.addEventListener('load', function() {
+            function start(video) {
+                if (video.dataset.started) return;
+                const source = video.querySelector('source[data-lazy-src]');
+                if (!source || !source.dataset.lazySrc) return;
+                video.dataset.started = '1';
+                source.src = source.dataset.lazySrc;
+                video.load();
+                video.play().catch(() => {});
+            }
+
+            const videos = document.querySelectorAll('video[data-lazy-video]');
+            if (!('IntersectionObserver' in window)) {
+                videos.forEach(start);
+                return;
+            }
+
+            const observer = new IntersectionObserver(entries => {
+                entries.forEach(entry => {
+                    if (!entry.isIntersecting) return;
+                    observer.unobserve(entry.target);
+                    start(entry.target);
+                });
+            }, { rootMargin: '300px 0px' });
+
+            videos.forEach(video => observer.observe(video));
         });
     </script>
     <script>

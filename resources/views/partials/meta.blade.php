@@ -28,9 +28,16 @@
     ];
     $pageDefault = $pageDefaults[$pageKey] ?? null;
 
+    // Admin text may already contain HTML entities (&amp;, &nbsp;) and tags. Decode it once here,
+    // otherwise Blade escapes it a second time and "&amp;" shows up literally in search results.
+    $plainText = fn($value) => trim(preg_replace('/[\s\x{00A0}]+/u', ' ',
+        html_entity_decode(strip_tags((string) $value), ENT_QUOTES | ENT_HTML5, 'UTF-8')));
+
     $displayTitle = $title ?? ($pageMeta->meta_title ?? ($pageDefault[0] ?? ($setting->meta_title ?? $setting->title)));
 
-    $displayDesc = strip_tags($description ?? ($pageMeta->meta_description ?? ($pageDefault[1] ?? ($setting->meta_description ?? 'Building dreams since 1972.'))));
+    $displayTitle = $plainText($displayTitle);
+
+    $displayDesc = $plainText($description ?? ($pageMeta->meta_description ?? ($pageDefault[1] ?? ($setting->meta_description ?? 'Building dreams since 1972.'))));
     $displayKeywords = $keywords ?? ($pageMeta->meta_keywords ?? ($setting->meta_keywords ?? ''));
 
     $shareImage = $image ?? (isset($setting->img_path) ? asset($setting->img_path) : asset('assets/images/logo.png'));
@@ -89,7 +96,7 @@
                     'foundingDate' => '1972',
                     'address' => [
                         '@type' => 'PostalAddress',
-                        'streetAddress' => strip_tags($setting->body ?? 'Century Trade Center, Banani'),
+                        'streetAddress' => $plainText($setting->body ?? 'Century Trade Center, Banani'),
                         'addressLocality' => 'Dhaka',
                         'addressCountry' => 'BD',
                     ],
@@ -125,5 +132,5 @@
 <meta name="twitter:image" content="{{ $schema['twitter']['image'] }}">
 
 {{-- JSON-LD Scripts --}}
-<script type="application/ld+json">{!! json_encode($schema['breadcrumb'], JSON_UNESCAPED_SLASHES | JSON_PRETTY_PRINT) !!}</script>
-<script type="application/ld+json">{!! json_encode($schema['organization'], JSON_UNESCAPED_SLASHES | JSON_PRETTY_PRINT) !!}</script>
+<script type="application/ld+json">{!! json_encode($schema['breadcrumb'], JSON_UNESCAPED_SLASHES | JSON_PRETTY_PRINT | JSON_HEX_TAG) !!}</script>
+<script type="application/ld+json">{!! json_encode($schema['organization'], JSON_UNESCAPED_SLASHES | JSON_PRETTY_PRINT | JSON_HEX_TAG) !!}</script>

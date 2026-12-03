@@ -150,16 +150,38 @@
                  </span>
              </div>
 
+             {{-- Every project is rendered here so search engines can follow the links.
+                  The script below only shows or hides these cards (filters, Load More). --}}
              <div id="projectsGrid" class="grid grid-cols-2 gap-x-4 lg:gap-x-8 gap-y-8 md:gap-y-12 mt-10 md:mt-12">
+                 @foreach ($allProjects as $p)
+                     @php($cardTitle = html_entity_decode($p['title'] ?? '', ENT_QUOTES | ENT_HTML5, 'UTF-8'))
+                     <a href="{{ $p['url'] }}" aria-label="View {{ $cardTitle }}" class="block group" data-id="{{ $p['id'] }}"
+                         @if ($loop->index >= 4) style="display:none" @endif>
+                         <div class="group cursor-pointer pl-4 md:pl-10">
+                             <div class="overflow-hidden mb-4 h-[350px] md:h-[600px] w-full" style="position:relative;">
+                                 @if ($p['sold_out'])
+                                     <span style="position:absolute;top:12px;left:12px;z-index:2;background:#b91c1c;color:#fff;font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;padding:5px 12px;border-radius:3px;">Sold Out</span>
+                                 @endif
+                                 <img src="{{ $p['img'] }}" alt="{{ $cardTitle }}" loading="lazy"
+                                     class="w-full h-full object-cover transition-transform duration-700 ease-in-out group-hover:scale-105"
+                                     onerror="this.parentElement.style.background='#c8bfb0'; this.style.display='none';" />
+                             </div>
+                             <div class="px-2 md:px-0">
+                                 <h3 class="text-lg md:text-xl font-medium text-gray-900">{{ $cardTitle }}</h3>
+                                 <p class="text-sm text-gray-500 mt-1">{{ html_entity_decode($p['location'] ?? '', ENT_QUOTES | ENT_HTML5, 'UTF-8') }}</p>
+                             </div>
+                         </div>
+                     </a>
+                 @endforeach
              </div>
 
              {{-- No results --}}
-             <p id="noResults" class="text-center text-gray-500 py-16 hidden" style="font-weight:300;">
+             <p id="noResults" class="text-center text-gray-500 py-16 {{ $allProjects->isEmpty() ? '' : 'hidden' }}" style="font-weight:300;">
                  No Projects Found
              </p>
 
              {{-- Load More --}}
-             <div class="flex justify-center mb-4 mt-10 md:mt-16" id="loadMoreWrap">
+             <div class="flex justify-center mb-4 mt-10 md:mt-16 {{ $allProjects->count() > 4 ? '' : 'hidden' }}" id="loadMoreWrap">
                  <button onclick="loadMore()"
                      class="px-8 md:px-12 py-3 border border-gray-800 text-gray-800 text-sm font-light tracking-widest transition-all duration-300 hover:bg-gray-900 hover:text-white"
                      style="letter-spacing:0.1em;">
@@ -211,47 +233,19 @@
              return p.short || ''; // 'short' কলামে Residential/Commercial টাইপ থাকলে
          }
 
-         // ── Project card HTML ──
-         function projectCard(p) {
-             const finalUrl = p.name ? `/project/${p.name}` : p.url;
-
-             return `
-            <a href="${finalUrl}" aria-label="View ${p.title}" class="block group">
-                <div class="group cursor-pointer pl-4 md:pl-10">
-                    <div class="overflow-hidden mb-4 h-[350px] md:h-[600px] w-full" style="position:relative;">
-                        ${p.sold_out ? '<span style="position:absolute;top:12px;left:12px;z-index:2;background:#b91c1c;color:#fff;font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;padding:5px 12px;border-radius:3px;">Sold Out</span>' : ''}
-                        <img
-                            src="${p.img}"
-                            alt="${p.title}"
-                            class="w-full h-full object-cover transition-transform duration-700 ease-in-out group-hover:scale-105"
-                            onerror="this.parentElement.style.background='#c8bfb0'; this.style.display='none';"
-                        />
-                    </div>
-                    <div class="px-2 md:px-0">
-                        <h3 class="text-lg md:text-xl font-medium text-gray-900">${p.title}</h3>
-                        <p class="text-sm text-gray-500 mt-1">${p.location ?? ''}</p>
-                    </div>
-                </div>
-            </a>`;
-         }
-
-         // ── Grid render ──
+         // ── Grid render: show the matching cards already on the page, hide the rest ──
          function renderGrid() {
              const grid = document.getElementById('projectsGrid');
              const noRes = document.getElementById('noResults');
              const loadWrap = document.getElementById('loadMoreWrap');
 
-             const slice = filtered.slice(0, visibleCount);
+             const visibleIds = new Set(filtered.slice(0, visibleCount).map(p => String(p.id)));
 
-             if (filtered.length === 0) {
-                 grid.innerHTML = '';
-                 noRes.classList.remove('hidden');
-                 loadWrap.classList.add('hidden');
-                 return;
-             }
+             grid.querySelectorAll(':scope > a').forEach(card => {
+                 card.style.display = visibleIds.has(card.dataset.id) ? '' : 'none';
+             });
 
-             noRes.classList.add('hidden');
-             grid.innerHTML = slice.map(projectCard).join('');
+             noRes.classList.toggle('hidden', filtered.length > 0);
              loadWrap.classList.toggle('hidden', visibleCount >= filtered.length);
          }
 

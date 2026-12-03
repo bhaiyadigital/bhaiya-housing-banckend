@@ -359,6 +359,14 @@ class ContentController extends Controller
         $imageName = \Illuminate\Support\Str::limit($safe, 60, '') . '-' . date('ymd-His') . '-' . \Illuminate\Support\Str::lower(\Illuminate\Support\Str::random(5)) . '.' . $ext;
         $image->move(public_path('images'), $imageName);
 
+        // Large JPG/PNG photos are saved as a lighter WebP; if that is not possible the original is kept.
+        $webpName = pathinfo($imageName, PATHINFO_FILENAME) . '.webp';
+        if (in_array($ext, ['jpg', 'jpeg', 'png'], true)
+            && \App\Support\ImageOptimizer::toWebp(public_path('images/' . $imageName), public_path('images/' . $webpName))) {
+            @unlink(public_path('images/' . $imageName));
+            $imageName = $webpName;
+        }
+
         return 'images/' . $imageName;
     }
 

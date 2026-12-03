@@ -7,13 +7,11 @@
 --}}
 <script>
     window.getFormRecaptchaToken = function (action) {
-        return new Promise(function (resolve) {
-            if (!window.grecaptcha || !window.__recaptchaSiteKey) { resolve(null); return; }
-            grecaptcha.ready(function () {
-                grecaptcha.execute(window.__recaptchaSiteKey, { action: action })
-                    .then(resolve)
-                    .catch(function () { resolve(null); });
-            });
+        if (!window.loadRecaptcha) { return Promise.resolve(null); }
+        return window.loadRecaptcha().then(function (loaded) {
+            if (!loaded) { return null; }
+            return window.grecaptcha.execute(window.__recaptchaSiteKey, { action: action })
+                .then(function (token) { return token; }, function () { return null; });
         });
     };
 </script>

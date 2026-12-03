@@ -13,7 +13,9 @@ use App\Http\Controllers\WebController;
 use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\Auth;
 
-Auth::routes();
+// Public sign-up is disabled: any logged-in user can reach the admin pages,
+// so new accounts are created only from Admin -> Users.
+Auth::routes(['register' => false]);
 
 Route::get('/cc', function () {
     Artisan::call('optimize:clear');

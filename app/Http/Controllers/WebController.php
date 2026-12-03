@@ -805,6 +805,7 @@ class WebController extends Controller
             '/customer-contact',
             '/landowner-contact',
             '/concerns',
+            '/office-locations',
         ];
 
         foreach ($staticPages as $page) {

@@ -787,6 +787,7 @@
              const iframe = document.getElementById('project-map');
              const loading = document.getElementById('map-loading');
              const error = document.getElementById('map-error');
+             if (!iframe) return; // this project page has no map
 
              let loaded = false;
 

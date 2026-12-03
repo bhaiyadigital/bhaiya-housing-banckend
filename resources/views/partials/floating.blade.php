@@ -23,9 +23,41 @@
         @if($recaptchaSiteKey)
         <script>
             window.__recaptchaSiteKey = @json($recaptchaSiteKey);
+
+            // The reCAPTCHA script is large, so it is fetched only when someone starts using a form.
+            // Resolves true when grecaptcha is ready to use, false if it could not be loaded.
+            window.loadRecaptcha = function () {
+                if (window.__recaptchaLoading) return window.__recaptchaLoading;
+
+                window.__recaptchaLoading = new Promise(function (resolve) {
+                    function ready() { window.grecaptcha.ready(function () { resolve(true); }); }
+                    function failed() { window.__recaptchaLoading = null; resolve(false); }
+
+                    if (window.grecaptcha && window.grecaptcha.ready) { ready(); return; }
+
+                    var script = document.createElement('script');
+                    script.src = 'https://www.google.com/recaptcha/api.js?render=' + encodeURIComponent(window.__recaptchaSiteKey);
+                    script.async = true;
+                    script.onload = ready;
+                    script.onerror = function () { script.remove(); failed(); };
+                    setTimeout(failed, 10000);
+                    document.head.appendChild(script);
+                });
+
+                return window.__recaptchaLoading;
+            };
+
+            (function () {
+                function warmUp(e) {
+                    if (e.target.matches && e.target.matches('input, textarea, select')) {
+                        window.loadRecaptcha();
+                        document.removeEventListener('focusin', warmUp);
+                    }
+                }
+                document.addEventListener('focusin', warmUp);
+            })();
         </script>
         @once
-        <script src="https://www.google.com/recaptcha/api.js?render={{ $recaptchaSiteKey }}"></script>
         <style>
             /*
                 Google's default reCAPTCHA v3 badge is a small fixed
@@ -260,16 +292,15 @@
         // isn't configured / the script hasn't loaded — submission still
         // works in that case, it's just unprotected (e.g. local dev without keys).
         function getRecaptchaToken(action) {
-            return new Promise(function(resolve) {
-                if (!window.grecaptcha || !window.__recaptchaSiteKey) {
-                    resolve(null);
-                    return;
+            if (!window.loadRecaptcha) {
+                return Promise.resolve(null);
+            }
+            return window.loadRecaptcha().then(function(loaded) {
+                if (!loaded) {
+                    return null;
                 }
-                grecaptcha.ready(function() {
-                    grecaptcha.execute(window.__recaptchaSiteKey, { action: action })
-                        .then(resolve)
-                        .catch(function() { resolve(null); });
-                });
+                return window.grecaptcha.execute(window.__recaptchaSiteKey, { action: action })
+                    .then(function(token) { return token; }, function() { return null; });
             });
         }
 

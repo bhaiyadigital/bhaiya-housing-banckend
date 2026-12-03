@@ -190,10 +190,24 @@
                 <!-- ── Right: News List ── -->
                 <div class="flex-1 pt-0 md:ml-10 lg:ml-28">
                     <div style="border-top:1px solid #c8c0b4;"></div>
-                    <div id="newsList"></div>
+                    {{-- Rendered on the server so search engines can follow the links;
+                         the filter buttons only show or hide these items. --}}
+                    <div id="newsList">
+                        @foreach ($newsEvents as $item)
+                            <a href="{{ $item['url'] }}" class="news-item" data-type="{{ $item['type'] }}">
+                                <div class="news-item-meta">
+                                    <p class="news-item-type">{{ $item['type'] }}</p>
+                                    <p class="news-item-date">{{ $item['date'] }}</p>
+                                </div>
+                                <div class="flex-1">
+                                    <h3 class="news-item-title">{{ html_entity_decode($item['title'] ?? '', ENT_QUOTES | ENT_HTML5, 'UTF-8') }}</h3>
+                                </div>
+                            </a>
+                        @endforeach
+                    </div>
 
                     <!-- No results -->
-                    <p id="noResults" class="text-center text-gray-400 py-16 hidden">
+                    <p id="noResults" class="text-center text-gray-400 py-16 {{ $newsEvents->isEmpty() ? '' : 'hidden' }}">
                         No Data Found
                     </p>
                 </div>
@@ -210,53 +224,20 @@
 @push('scripts')
     <script>
         (function () {
-            const ALL_ITEMS = @json($newsEvents);
-            let active = 'all';
-
-            function capitalize(str) {
-                return str.charAt(0).toUpperCase() + str.slice(1);
-            }
-
             function render(filter) {
-                const list = document.getElementById('newsList');
                 const noRes = document.getElementById('noResults');
-                const items = filter === 'all' ?
-                    ALL_ITEMS :
-                    ALL_ITEMS.filter(i => i.type === filter);
+                let shown = 0;
 
-                if (!items.length) {
-                    list.innerHTML = '';
-                    noRes.classList.remove('hidden');
-                    return;
-                }
+                document.querySelectorAll('#newsList > a').forEach(item => {
+                    const match = filter === 'all' || item.dataset.type === filter;
+                    item.style.display = match ? '' : 'none';
+                    if (match) shown++;
+                });
 
-                noRes.classList.add('hidden');
-                list.innerHTML = items.map(item => {
-
-                    const mySlug = item.name;
-
-                    const finalSlug = mySlug ? mySlug : item.id;
-
-                    const typePath = (item.type === 'events' || item.type === 'event') ? 'event' : 'news';
-                    const finalUrl = `/${typePath}/${finalSlug}`;
-
-                    return `
-                            <a href="${finalUrl}" class="news-item">
-                                <div class="news-item-meta">
-                                    <p class="news-item-type">${item.type}</p>
-                                    <p class="news-item-date">${item.date || ''}</p>
-                                </div>
-                                <div class="flex-1">
-                                    <h3 class="news-item-title">${item.title}</h3>
-                                </div>
-                            </a>
-                        `;
-                }).join('');
+                noRes.classList.toggle('hidden', shown > 0);
             }
 
             window.setFilter = function (filter, btn) {
-                active = filter;
-
                 // Active button style
                 document.querySelectorAll('.filter-btn').forEach(b => {
                     b.classList.remove('active-filter');
@@ -265,9 +246,6 @@
 
                 render(filter);
             };
-
-            // Initial render
-            render('all');
         })();
     </script>
 @endpush
