@@ -12,6 +12,8 @@ class Seo
 {
     private const BRAND = 'Bhaiya Housing';
 
+    private const LOGO = 'bhaiya_housing_logo.svg';
+
     /** Admin text may contain tags and HTML entities. */
     public static function text($value): string
     {
@@ -156,7 +158,7 @@ class Seo
             'telephone' => self::text($office->short),
             'address' => self::address($office->location),
             'hasMap' => self::text($office->url),
-            'image' => asset('assets/images/logo.png'),
+            'image' => asset(self::LOGO),
             'parentOrganization' => self::organization(),
         ]))->values()->all();
     }
@@ -177,16 +179,35 @@ class Seo
         ]);
     }
 
+    /** The full company block printed on every public page; the facts are in config/organization.php. */
+    public static function organizationSchema(): array
+    {
+        return array_merge(
+            ['@context' => 'https://schema.org'],
+            self::organization(),
+            ['image' => asset(self::LOGO)],
+            config('organization')
+        );
+    }
+
+    /** Short form used inside other blocks. The shared @id ties it to the full company block. */
     private static function organization(): array
     {
-        $setting = view()->shared('setting');
+        $home = url('/') . '/';
+        $name = config('organization.name');
 
-        return self::clean([
+        return [
             '@type' => 'Organization',
-            'name' => self::firstText($setting->title ?? null) ?? self::BRAND,
-            'url' => url('/'),
-            'logo' => asset($setting->img_path ?? 'assets/images/logo.png'),
-        ]);
+            '@id' => $home . '#organization',
+            'name' => $name,
+            'url' => $home,
+            'logo' => [
+                '@type' => 'ImageObject',
+                '@id' => $home . '#logo',
+                'url' => asset(self::LOGO),
+                'caption' => $name,
+            ],
+        ];
     }
 
     private static function address($location): ?array

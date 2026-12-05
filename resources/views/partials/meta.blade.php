@@ -51,7 +51,6 @@
 
     // Facebook, WhatsApp and others cannot show an SVG, so those fall back to a 1200x630 picture
     $shareImage = $image && !Str::endsWith(Str::lower($image), '.svg') ? $image : asset('assets/images/og-share.jpg');
-    $socialUrls = isset($socials) ? $socials->pluck('url')->toArray() : [];
     $currentUrl = url()->current();
 
     $breadcrumbItems = [
@@ -97,36 +96,7 @@
             '@type' => 'BreadcrumbList',
             'itemListElement' => $breadcrumbItems,
         ],
-        'organization' => [
-            '@context' => 'https://schema.org',
-            '@graph' => [
-                [
-                    '@type' => ['Organization', 'RealEstateBuilder'],
-                    'name' => $setting->title ?? 'Bhaiya Housing Ltd.',
-                    'url' => url('/'),
-                    'logo' => asset($setting->img_path ?? 'assets/images/logo.png'),
-                    'sameAs' => $socialUrls,
-                    'founder' => [
-                        '@type' => 'Person',
-                        'name' => 'Maroof Sattar Ali',
-                        'jobTitle' => 'Chairman',
-                    ],
-                    'parentOrganization' => ['@type' => 'Organization', 'name' => 'Bhaiya Group'],
-                    'foundingDate' => '1972',
-                    'address' => [
-                        '@type' => 'PostalAddress',
-                        'streetAddress' => $plainText($setting->body ?? 'Century Trade Center, Banani'),
-                        'addressLocality' => 'Dhaka',
-                        'addressCountry' => 'BD',
-                    ],
-                    'contactPoint' => [
-                        '@type' => 'ContactPoint',
-                        'telephone' => $setting->extra ?? '',
-                        'contactType' => 'customer service',
-                    ],
-                ],
-            ],
-        ],
+        'organization' => \App\Support\Seo::organizationSchema(),
     ];
 @endphp
 
@@ -152,7 +122,7 @@
 
 {{-- JSON-LD Scripts --}}
 <script type="application/ld+json">{!! json_encode($schema['breadcrumb'], JSON_UNESCAPED_SLASHES | JSON_PRETTY_PRINT | JSON_HEX_TAG) !!}</script>
-<script type="application/ld+json">{!! json_encode($schema['organization'], JSON_UNESCAPED_SLASHES | JSON_PRETTY_PRINT | JSON_HEX_TAG) !!}</script>
+<script type="application/ld+json">{!! json_encode($schema['organization'], JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_PRETTY_PRINT | JSON_HEX_TAG) !!}</script>
 @foreach (array_filter($schemas) as $block)
     <script type="application/ld+json">{!! json_encode($block, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_INVALID_UTF8_SUBSTITUTE) !!}</script>
 @endforeach
