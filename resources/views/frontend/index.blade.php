@@ -6,7 +6,7 @@
     @endpush
 @endif
 @section('meta')
-    @include('partials.meta', ['pageKey' => 'home'])
+    @include('partials.meta', ['pageKey' => 'home', 'schemas' => [\App\Support\Seo::website()]])
 @endsection
 @push('styles')
     <style>

@@ -1,6 +1,6 @@
  @extends('layouts.front')
  @section('meta')
-     @include('partials.meta', ['pageKey' => 'projects'])
+     @include('partials.meta', ['pageKey' => 'projects', 'schemas' => [\App\Support\Seo::collectionPage('Projects', $allProjects->map(fn($p) => ['name' => $p['title'], 'url' => $p['url']]))]])
  @endsection
 
  @section('content')

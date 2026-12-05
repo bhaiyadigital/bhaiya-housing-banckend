@@ -1,7 +1,7 @@
 @extends('layouts.front')
 
 @section('meta')
-    @include('partials.meta', ['pageKey' => 'career', 'record' => $careerOverview])
+    @include('partials.meta', ['pageKey' => 'career', 'record' => $careerOverview, 'schemas' => [\App\Support\Seo::itemList($jobPositions->map(fn($j) => ['name' => $j->title, 'url' => route('job.details', $j->name)]))]])
 @endsection
 
 @section('content')

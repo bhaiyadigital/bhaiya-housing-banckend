@@ -1,6 +1,6 @@
 @extends('layouts.front')
 @section('meta')
-    @include('partials.meta', ['pageKey' => 'event'])
+    @include('partials.meta', ['pageKey' => 'event', 'schemas' => [\App\Support\Seo::itemList($newsEvents->where('type', 'events')->map(fn($e) => ['name' => $e['title'], 'url' => $e['url']]))]])
 @endsection
 @push('styles')
     <style>

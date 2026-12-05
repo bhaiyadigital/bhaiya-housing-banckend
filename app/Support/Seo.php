@@ -75,12 +75,188 @@ class Seo
         return self::clean([
             '@context' => 'https://schema.org',
             '@type' => $type === 'residential' ? 'ApartmentComplex' : 'Place',
+            '@id' => url()->current() . '#project',
             'name' => self::text($project->title),
             'description' => self::limit(self::projectDescription($project)),
             'url' => url()->current(),
             'image' => array_values(array_unique(array_filter($images))),
-            'address' => self::address($project->location),
+            'brand' => ['@id' => url('/') . '/#organization'],
+            'address' => self::projectAddress($project->location),
+            'containsPlace' => self::withoutConflicts(self::units(self::extra($project)['size'] ?? null), $project),
+            'amenityFeature' => self::amenities($project),
         ]);
+    }
+
+    /** The text of the nearest element before this one that has text; $skip passes over that many. */
+    private static function textBefore(\DOMNode $node, int $skip = 0): string
+    {
+        while ($node = $node->previousSibling) {
+            if (($text = self::text($node->textContent)) !== '' && $skip-- === 0) {
+                return $text;
+            }
+        }
+
+        return '';
+    }
+
+    private static function extra($record): array
+    {
+        $extra = $record->extra;
+        if (is_string($extra)) {
+            $extra = json_decode($extra, true);
+        }
+
+        return is_array($extra) ? $extra : [];
+    }
+
+    /**
+     * Splits a written address such as "..., Banani C/A, Dhaka-1213." into street, city and
+     * post code. Only what is written in the address is used.
+     */
+    private static function addressParts(string $location): array
+    {
+        $rest = rtrim($location, ' .,');
+        $postCode = null;
+        if (preg_match('/^(.*[A-Za-z])[\s\-–]+(\d{4})$/u', $rest, $m)) {
+            [, $rest, $postCode] = $m;
+        }
+
+        $parts = array_map('trim', explode(',', $rest));
+        $city = end($parts);
+        if ($city === '' || preg_match('/\d/', $city)) {
+            $city = null;
+        }
+        $street = $city !== null && count($parts) > 1 ? implode(', ', array_slice($parts, 0, -1)) : null;
+
+        return [$street, $city, $postCode];
+    }
+
+    private static function projectAddress($location): ?array
+    {
+        if (!$address = self::address($location)) {
+            return null;
+        }
+        [, $city, $postCode] = self::addressParts($address['streetAddress']);
+
+        return self::clean($address + ['addressLocality' => $city, 'postalCode' => $postCode]);
+    }
+
+    /**
+     * One Accommodation for each line of the project's Size field ("Type A - 1506 sq. ft.").
+     * A line without exactly one size (or one from-to range) is left out.
+     * The admin has no bedroom field, so no bedroom count is given.
+     */
+    private static function units($sizes): array
+    {
+        $units = [];
+        foreach ((array) $sizes as $line) {
+            $line = self::text($line);
+            if (preg_match('/katha|sq\.?\s*m\b|sqm/i', $line)) {
+                continue;
+            }
+            preg_match_all('/(?<![\d.])(\d{1,2},\d{3}|\d{3,5})(?![\d.]\d)/', $line, $m, PREG_OFFSET_CAPTURE);
+            $found = $m[1];
+            $numbers = array_map(fn($n) => (int) str_replace(',', '', $n[0]), $found);
+
+            if (count($numbers) === 1) {
+                $size = ['value' => $numbers[0]];
+            } elseif (count($numbers) === 2 && preg_match('/\d\s*(-|–|to)\s*\d/u', $line)) {
+                $size = ['minValue' => min($numbers), 'maxValue' => max($numbers)];
+            } else {
+                continue;
+            }
+
+            // the words before the number name the unit type, e.g. "Type A" or "Duplex"
+            $label = trim(substr($line, 0, $found[0][1]), " \t-:–");
+            $units[] = self::clean([
+                '@type' => 'Accommodation',
+                'name' => $label,
+                'floorSize' => ['@type' => 'QuantitativeValue'] + $size + ['unitCode' => 'FTK'],
+            ]);
+        }
+
+        return $units;
+    }
+
+    /**
+     * Drops a size when the project text gives a slightly different figure for it
+     * (2,148 in the Size field and 2,128 in the description), as it is not known which is right.
+     */
+    private static function withoutConflicts(array $units, $project): array
+    {
+        $text = self::text(implode(' ', [$project->meta_description, $project->body, $project->body_2,
+            $project->body_3, $project->body_4]));
+        preg_match_all('/(?<![\d.])(\d{1,2},\d{3}|\d{3,5})\s*(?:sq|square)/i', $text, $m);
+        $written = array_map(fn($n) => (int) str_replace(',', '', $n), $m[1]);
+
+        $known = [];
+        foreach ($units as $unit) {
+            array_push($known, ...array_values(array_filter($unit['floorSize'], 'is_int')));
+        }
+        $others = array_diff($written, $known);
+
+        return array_values(array_filter($units, function ($unit) use ($others) {
+            foreach (array_filter($unit['floorSize'], 'is_int') as $size) {
+                foreach ($others as $other) {
+                    if (abs($other - $size) <= $size * 0.02) {
+                        return false;
+                    }
+                }
+            }
+
+            return true;
+        }));
+    }
+
+    /**
+     * Lists in the project text that are introduced as facilities or amenities.
+     * Room lists and construction or fitting specifications are not amenities.
+     */
+    private static function amenities($project): array
+    {
+        $extra = self::extra($project);
+        $html = '';
+        foreach (['body' => 'status_body', 'body_2' => 'status_body_2', 'body_4' => 'status_body_4'] as $field => $flag) {
+            // a box switched off in the admin is not on the page
+            if (($extra[$flag] ?? '1') != '0') {
+                $html .= (string) $project->$field;
+            }
+        }
+        if (stripos($html, '<li') === false) {
+            return [];
+        }
+
+        $document = new \DOMDocument();
+        $previous = libxml_use_internal_errors(true);
+        $document->loadHTML('<?xml encoding="UTF-8"><div>' . $html . '</div>');
+        libxml_clear_errors();
+        libxml_use_internal_errors($previous);
+
+        $names = [];
+        foreach ((new \DOMXPath($document))->query('//ul|//ol') as $list) {
+            $heading = self::textBefore($list);
+            // a longer sentence may sit between the heading and its list
+            if (mb_strlen($heading) > 120) {
+                $heading = self::textBefore($list, 1);
+            }
+            if (mb_strlen($heading) > 120
+                || !preg_match('/facilit|amenit/i', $heading)
+                || preg_match('/bed ?room|electric|water|construction|material|nearby/i', $heading)) {
+                continue;
+            }
+            foreach ($list->getElementsByTagName('li') as $item) {
+                // drop icons in front and punctuation at the end
+                $name = rtrim(preg_replace('/^[^\p{L}\p{N}]+/u', '', self::text($item->textContent)), ' .;,');
+                if ($name !== '' && mb_strlen($name) <= 100) {
+                    $names[mb_strtolower($name)] = $name;
+                }
+            }
+        }
+
+        return array_map(
+            fn($name) => ['@type' => 'LocationFeatureSpecification', 'name' => $name, 'value' => true],
+            array_values($names)
+        );
     }
 
     public static function blogPosting($blog): array
@@ -109,10 +285,12 @@ class Seo
             'name' => self::text($event->title),
             'description' => self::limit(self::firstText($event->meta_description, $event->body)),
             'url' => url()->current(),
-            'image' => array_values(array_filter($images)),
-            // the saved time is local time at the venue, so no time zone is added
-            'startDate' => self::date($event->start_date, 'Y-m-d\TH:i'),
-            'endDate' => self::date($event->end_date, 'Y-m-d\TH:i'),
+            'image' => array_map(fn($url) => str_replace(' ', '%20', $url), array_values(array_filter($images))),
+            // the saved time is Dhaka time at the venue
+            'startDate' => self::dhakaTime($event->start_date),
+            'endDate' => self::dhakaTime($event->end_date),
+            'eventAttendanceMode' => 'https://schema.org/OfflineEventAttendanceMode',
+            'eventStatus' => self::isFuture($event->start_date) ? 'https://schema.org/EventScheduled' : null,
             'location' => ['@type' => 'Place', 'name' => self::text($event->location), 'address' => $address],
             'organizer' => self::organization(),
         ]);
@@ -150,17 +328,45 @@ class Seo
     /** One LocalBusiness for each office on the office locations page. */
     public static function offices($offices): array
     {
-        return $offices->map(fn($office) => self::clean([
-            '@context' => 'https://schema.org',
-            '@type' => 'LocalBusiness',
-            'name' => self::text($office->title),
-            'url' => url()->current(),
-            'telephone' => self::text($office->short),
-            'address' => self::address($office->location),
-            'hasMap' => self::text($office->url),
-            'image' => asset(self::LOGO),
-            'parentOrganization' => self::organization(),
-        ]))->values()->all();
+        $company = config('organization.name', self::BRAND);
+
+        return $offices->map(function ($office) use ($company) {
+            $title = self::text($office->title);
+            $location = self::text($office->location);
+            [$street, $city, $postCode] = self::addressParts($location);
+
+            return self::clean([
+                '@context' => 'https://schema.org',
+                '@type' => 'LocalBusiness',
+                '@id' => url('/office-locations') . '#' . Str::slug($title),
+                'name' => $company . ' — ' . $title,
+                'url' => url()->current(),
+                'telephone' => config('organization.telephone') ?: self::text($office->short),
+                'address' => $location === '' ? null : self::clean([
+                    '@type' => 'PostalAddress',
+                    'streetAddress' => $street ?? $location,
+                    'addressLocality' => $street === null ? null : $city,
+                    'postalCode' => $street === null ? null : $postCode,
+                    'addressCountry' => 'BD',
+                ]),
+                'geo' => self::officeGeo($title),
+                'hasMap' => self::text($office->url),
+                'image' => asset(self::LOGO),
+                'parentOrganization' => ['@type' => 'Organization', '@id' => url('/') . '/#organization'],
+            ]);
+        })->values()->all();
+    }
+
+    /** Coordinates are kept with the company facts and matched by the office name. */
+    private static function officeGeo(string $title): ?array
+    {
+        foreach (config('organization.location', []) as $place) {
+            if ($title !== '' && Str::endsWith(Str::lower($place['name']), Str::lower($title))) {
+                return $place['geo'] ?? null;
+            }
+        }
+
+        return null;
     }
 
     private static function article(string $type, $record, $published, ?string $description): array
@@ -170,7 +376,10 @@ class Seo
             '@type' => $type,
             'headline' => self::text($record->title),
             'description' => self::limit($description),
-            'image' => $record->img_path ? [asset($record->img_path)] : null,
+            // search engines may not read .jfif, so its WebP copy is used when there is one
+            'image' => $record->img_path ? [asset(preg_match('/\.jfif$/i', $record->img_path)
+                ? ImageOptimizer::small($record->img_path)
+                : $record->img_path)] : null,
             'datePublished' => self::date($published, 'Y-m-d'),
             'dateModified' => self::date($record->updated_at, 'Y-m-d'),
             'mainEntityOfPage' => url()->current(),
@@ -185,16 +394,73 @@ class Seo
         return array_merge(
             ['@context' => 'https://schema.org'],
             self::organization(),
-            ['image' => asset(self::LOGO)],
-            config('organization')
+            ['@type' => ['Organization', 'RealEstateAgent'], 'image' => asset(self::LOGO)],
+            config('organization', [])
         );
+    }
+
+    /** Home page only. The site has no search page, so there is no SearchAction. */
+    public static function website(): array
+    {
+        $home = url('/') . '/';
+
+        return [
+            '@context' => 'https://schema.org',
+            '@type' => 'WebSite',
+            '@id' => $home . '#website',
+            'url' => $home,
+            'name' => self::BRAND,
+            'publisher' => ['@id' => $home . '#organization'],
+        ];
+    }
+
+    /** The entries of a listing page; each item is ['name' => ..., 'url' => ...]. */
+    public static function itemList($items): ?array
+    {
+        $elements = [];
+        foreach ($items as $item) {
+            $elements[] = [
+                '@type' => 'ListItem',
+                'position' => count($elements) + 1,
+                'name' => self::text($item['name']),
+                'url' => url($item['url']),
+            ];
+        }
+
+        return $elements === [] ? null : [
+            '@context' => 'https://schema.org',
+            '@type' => 'ItemList',
+            'itemListElement' => $elements,
+        ];
+    }
+
+    public static function collectionPage(string $name, $items): ?array
+    {
+        if (!$list = self::itemList($items)) {
+            return null;
+        }
+        unset($list['@context']);
+
+        return [
+            '@context' => 'https://schema.org',
+            '@type' => 'CollectionPage',
+            'name' => $name,
+            'url' => url()->current(),
+            'mainEntity' => $list,
+        ];
+    }
+
+    /** JSON-LD never uses the www address, whichever address the visitor came through. */
+    public static function withoutWww(string $json): string
+    {
+        return str_replace('://www.bhaiyahousing.com', '://bhaiyahousing.com', $json);
     }
 
     /** Short form used inside other blocks. The shared @id ties it to the full company block. */
     private static function organization(): array
     {
         $home = url('/') . '/';
-        $name = config('organization.name');
+        $name = config('organization.name', self::BRAND);
 
         return [
             '@type' => 'Organization',
@@ -223,7 +489,28 @@ class Seo
         $html = strip_tags((string) $html, ['p', 'br', 'ul', 'ol', 'li', 'b', 'strong', 'div']);
         $html = preg_replace('/<(\w+)\b[^>]*?(\/?)>/', '<$1$2>', $html);
 
+        // "&amp;" becomes "&"; "<" and ">" stay encoded so that text never turns into a tag
+        $html = preg_replace_callback('/&#?\w+;/', function ($m) {
+            $char = html_entity_decode($m[0], ENT_QUOTES | ENT_HTML5, 'UTF-8');
+
+            return $char === '<' || $char === '>' ? $m[0] : str_replace("\u{00A0}", ' ', $char);
+        }, $html);
+
         return self::text($html) === '' ? '' : trim($html);
+    }
+
+    private static function dhakaTime($value): ?string
+    {
+        $local = self::date($value, 'Y-m-d\TH:i:s');
+
+        return $local === null ? null : $local . '+06:00';
+    }
+
+    private static function isFuture($value): bool
+    {
+        $time = self::dhakaTime($value);
+
+        return $time !== null && \Carbon\Carbon::parse($time)->isFuture();
     }
 
     private static function limit(?string $text): ?string
