@@ -46,6 +46,25 @@
                  </h2>
              </div>
          @endif
+         @php
+             // The saved concern name. Without one, the name is taken from the logo file name,
+             // e.g. nabisco-biscuit-and-bread-factory-logo.webp -> "Nabisco Biscuit And Bread Factory".
+             $concernName = function ($logo) {
+                 $saved = trim((string) ($logo->title ?? ''));
+                 if ($saved !== '') {
+                     return $saved;
+                 }
+                 $file = pathinfo((string) ($logo->img_path ?? ''), PATHINFO_FILENAME);
+                 // a file named only with digits (an upload with a random name) has no name in it
+                 if ($file === '' || preg_match('/^[\d_-]+$/', $file)) {
+                     return 'Bhaiya Group concern';
+                 }
+                 $name = trim(str_replace(['-logo', '-', '_'], [' ', ' ', ' '], $file));
+
+                 return \Illuminate\Support\Str::title($name);
+             };
+         @endphp
+
 
          <!-- Logo Grid -->
          @if (count($rows) > 0)
@@ -59,7 +78,7 @@
                              @foreach ($row as $colIndex => $logo)
                                  <div class="logo-cell flex-1 flex items-center justify-center p-8 lg:p-10 group cursor-pointer transition-all duration-300 hover:bg-white"
                                      style="{{ $colIndex < count($row) - 1 ? 'border-right:1px solid #d8d0c8;' : '' }} min-height:200px;">
-                                     <img src="{{ asset($logo->img_path) ?? '' }}" alt="{{ $logo->title ?: 'Bhaiya Group concern logo' }}" title="{{ $logo->title ?: 'Bhaiya Group concern logo' }}"
+                                     <img src="{{ asset($logo->img_path) ?? '' }}" alt="{{ $concernName($logo) }}" title="{{ $concernName($logo) }}"
                                          class="w-auto object-contain grayscale opacity-70 group-hover:grayscale-0 group-hover:opacity-100 transition-all duration-300"
                                          onerror="this.style.display='none';" />
                                  </div>
@@ -87,7 +106,7 @@
                          @foreach ($row as $logo)
                              <div class="flex items-center justify-center p-6 border-b border-r border-[#d8d0c8] group cursor-pointer transition-all duration-300 hover:bg-white"
                                  style="min-height:110px;">
-                                 <img src="{{ asset($logo->img_path) ?? '' }}" alt="{{ $logo->title ?: 'Bhaiya Group concern logo' }}" title="{{ $logo->title ?: 'Bhaiya Group concern logo' }}"
+                                 <img src="{{ asset($logo->img_path) ?? '' }}" alt="{{ $concernName($logo) }}" title="{{ $concernName($logo) }}"
                                      class="max-h-12 w-auto object-contain grayscale opacity-70 group-hover:grayscale-0 group-hover:opacity-100 transition-all duration-300"
                                      onerror="this.style.display='none';" />
                              </div>
