@@ -460,15 +460,15 @@
 
         <div class="container mx-auto  mb-10 mt-16">
             <br>
-            <div class="mb-6 md:mb-8 lg:mb-12">
+            <div class="mb-10 md:mb-12 lg:mb-16">
                 <h2
-                    class="text-4xl sm:text-5xl md:text-6xl lg:text-[75px] text-[#313131] leading-[0.9] tracking-tight px-5">
+                    class="text-4xl sm:text-5xl md:text-6xl lg:text-[75px] text-[#313131] leading-[1.05] tracking-tight px-5">
                     About <span class="font-migra-italic">Bhaiya <br> Housing</span>
                 </h2>
             </div>
 
             <div class="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-10 lg:gap-24 mb-12 md:mb-16 lg:mb-24">
-                <div class="text-[#595959] text-sm md:text-[15px] leading-relaxed pl-16 scroll-move" data-axis="Y">
+                <div class="text-[#595959] text-sm md:text-[15px] leading-relaxed px-5 md:px-0 md:pl-16 scroll-move" data-axis="Y">
                     {{ $aboutBhaiya?->short ?? '' }}
                 </div>
                 <div class="text-[#595959] text-sm md:text-[15px] leading-relaxed px-5">
