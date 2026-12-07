@@ -104,7 +104,8 @@
                     <a href="{{ $social->url }}"
                         target="_blank"
                         rel="noopener noreferrer"
-                        aria-label="{{ $social->title }}"
+                        aria-label="Visit Bhaiya Housing on {{ $social->title }}"
+                        title="Visit Bhaiya Housing on {{ $social->title }}"
                         tabindex="-1">
                         <div class="w-12 h-12 flex items-center justify-center rounded-full shadow-lg cursor-pointer transition-colors duration-300 hover:opacity-80"
                             style="background:{{ ($social->extra && !str_starts_with(trim($social->extra), '{')) ? $social->extra : '#1a73e8' }};">
