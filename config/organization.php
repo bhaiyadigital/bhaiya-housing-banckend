@@ -20,7 +20,7 @@ return [
     'parentOrganization' => [
         '@type' => 'Organization',
         'name' => 'Bhaiya Group of Industries',
-        'description' => 'One of Bangladesh\'s most prominent and diversified conglomerates, with a legacy spanning over 50 years and interests in food manufacturing, real estate, insurance and hospitality.',
+        'description' => 'One of Bangladesh\'s most prominent and diversified conglomerates, with a legacy spanning over 54 years and interests in food manufacturing, real estate, insurance and hospitality.',
         'founder' => ['@type' => 'Person', 'name' => 'Alhaj Maksud Ali'],
     ],
     'address' => [
