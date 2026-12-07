@@ -98,9 +98,10 @@
         <div class="absolute inset-0 z-0 flex">
             <div class="hidden md:block md:w-1/2 bg-white"></div>
             <div class="w-full md:w-1/2 relative bg-white">
+                {{-- decorative texture: a CSS background, so it is not an image for search or accessibility tools --}}
                 @if ($missionVision?->img_path)
-                    <img src="{{ asset($missionVision->img_path) }}" alt="" aria-hidden="true"
-                        class="w-full h-full object-cover">
+                    <div class="w-full h-full" aria-hidden="true"
+                        style="background-image: url('{{ asset($missionVision->img_path) }}'); background-size: cover; background-position: center;"></div>
                 @endif
             </div>
         </div>
