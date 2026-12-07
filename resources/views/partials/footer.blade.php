@@ -116,7 +116,7 @@
         <div class="flex flex-col gap-8 pt-2 items-center">
           @foreach($socials as $social)
           <a href="{{ $social->url }}" target="_blank" rel="noopener"
-            aria-label="{{ $social->title ?? $social->name }}" title="Visit Bhaiya Housing on {{ $social->title ?? $social->name }}"
+            aria-label="Visit Bhaiya Housing on {{ $social->title ?? $social->name }}" title="Visit Bhaiya Housing on {{ $social->title ?? $social->name }}"
             class="mobile-social-link text-white opacity-85 hover:opacity-100">
             {!! $social->short !!}
           </a>
@@ -252,7 +252,7 @@
         <div class="flex items-center gap-5 mt-2">
           @foreach($socials as $social)
           <a href="{{ $social->url }}" target="_blank" rel="noopener"
-            aria-label="{{ $social->title ?? $social->name }}" title="Visit Bhaiya Housing on {{ $social->title ?? $social->name }}"
+            aria-label="Visit Bhaiya Housing on {{ $social->title ?? $social->name }}" title="Visit Bhaiya Housing on {{ $social->title ?? $social->name }}"
             class="desktop-social-link text-white opacity-60 hover:opacity-100 transition-opacity duration-200">
             {!! $social->short !!}
           </a>
