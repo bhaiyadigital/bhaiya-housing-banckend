@@ -9,7 +9,7 @@
 
     {{-- ===== HERO ===== --}}
     <section class="hero-fixed fixed top-0 left-0 w-full overflow-hidden h-[70vh] md:h-[80vh]">
-        <img src="{{ $contactHero?->img_path ?? asset('assets/images/contact-customer.jpg') }}" alt="Office Locations"
+        <img src="{{ $contactHero?->img_path ?? asset('assets/images/contact-customer.jpg') }}" alt="Office Locations" title="Office Locations"
             class="absolute inset-0 w-full h-full object-cover" />
         <div class="absolute inset-0 bg-black/50"></div>
 

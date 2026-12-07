@@ -120,7 +120,7 @@
     <!-- ===== HERO ===== -->
     <section class="hero-fixed fixed top-0 left-0 w-full overflow-hidden h-[600px] md:h-[700px] lg:h-[900px]">
         <!-- Background Image -->
-        <img src="{{ $eventHero->img_path ?? '' }}" alt="Bhaiya Housing news and events" class="absolute inset-0 w-full h-full object-cover" />
+        <img src="{{ $eventHero->img_path ?? '' }}" alt="Bhaiya Housing news and events" title="Bhaiya Housing news and events" class="absolute inset-0 w-full h-full object-cover" />
 
         <!-- Dark Overlay -->
         <div class="absolute inset-0 bg-black/50"></div>

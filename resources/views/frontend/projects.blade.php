@@ -8,7 +8,7 @@
      <section class="hero-fixed fixed top-0 left-0 w-full overflow-hidden h-[600px] md:h-[700px] lg:h-[900px]"
          style="z-index:1; transform-origin:top center; will-change:transform;">
 
-         <img src="{{ $projectHero->img_path ?? '' }}" alt="Bhaiya Housing projects" class="absolute inset-0 w-full h-full object-cover" />
+         <img src="{{ $projectHero->img_path ?? '' }}" alt="Bhaiya Housing projects" title="Bhaiya Housing projects" class="absolute inset-0 w-full h-full object-cover" />
 
          <div class="absolute inset-0 bg-black/50"></div>
 
@@ -164,7 +164,7 @@
                                  @if ($p['sold_out'])
                                      <span style="position:absolute;top:12px;left:12px;z-index:2;background:#b91c1c;color:#fff;font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;padding:5px 12px;border-radius:3px;">Sold Out</span>
                                  @endif
-                                 <img src="{{ $p['img'] }}" alt="{{ $cardTitle }}" loading="lazy"
+                                 <img src="{{ $p['img'] }}" alt="{{ $cardTitle }}" title="{{ $cardTitle }}" loading="lazy"
                                      class="w-full h-full object-cover transition-transform duration-700 ease-in-out group-hover:scale-105"
                                      onerror="this.parentElement.style.background='#c8bfb0'; this.style.display='none';" />
                              </div>

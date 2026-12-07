@@ -225,7 +225,7 @@
                             {{ $blog->start_date ? \Carbon\Carbon::parse($blog->start_date)->format('d F Y') : $blog->created_at->format('d F Y') }}
                         </div>
                     </div>
-                    <img src="{{ asset($blog->img_path) }}" class="w-full " alt="{{ $blog->title }}" />
+                    <img src="{{ asset($blog->img_path) }}" class="w-full " alt="{{ $blog->title }}" title="{{ $blog->title }}" />
                     <h1 class="text-3xl md:text-[30px] font-bold text-gray-900 leading-[1.1] mb-3 mt-4">
                         {{ $blog->title }}
                     </h1>
@@ -292,7 +292,7 @@
                                     <div class="w-28 h-28 flex-shrink-0 overflow-hidden bg-gray-100 rounded-sm">
                                         <img src="{{ asset(\App\Support\ImageOptimizer::small($rb->img_path)) }}"
                                             class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
-                                            alt="{{ $rb->title }}" />
+                                            alt="{{ $rb->title }}" title="{{ $rb->title }}" />
                                     </div>
                                     <div class="flex flex-col">
                                         <span class="text-xs font-bold text-gray-600 uppercase tracking-widest mb-1">

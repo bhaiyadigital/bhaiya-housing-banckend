@@ -10,7 +10,7 @@
         class="fixed hero-fixed  top-0 left-0 w-full z-0 overflow-hidden
                 h-[600px] md:h-[700px] lg:h-[900px]">
         <!-- Background Image -->
-        <img src="{{ asset($career->img_path ?? '') }}" alt="Careers at Bhaiya Housing" class="absolute inset-0 w-full h-full object-cover">
+        <img src="{{ asset($career->img_path ?? '') }}" alt="Careers at Bhaiya Housing" title="Careers at Bhaiya Housing" class="absolute inset-0 w-full h-full object-cover">
 
         <!-- Dark Overlay -->
         <div class="absolute inset-0 bg-black/50"></div>
@@ -63,7 +63,7 @@
                         <!-- Main Image -->
                         @if ($careerOverview?->img_path)
                             <div class="relative z-10">
-                                <img src="{{ asset($careerOverview->img_path) }}" alt="Working at Bhaiya Housing"
+                                <img src="{{ asset($careerOverview->img_path) }}" alt="Working at Bhaiya Housing" title="Working at Bhaiya Housing"
                                     class="w-full object-cover shadow-sm" style="height: 450px;">
                             </div>
                         @endif
@@ -83,7 +83,7 @@
                     <!-- Right large image -->
                     <div class="w-full md:w-8/12">
                         @if ($rightImg)
-                            <img src="{{ asset($rightImg) }}" alt="Bhaiya Housing office" class="w-full object-cover scroll-move"
+                            <img src="{{ asset($rightImg) }}" alt="Bhaiya Housing office" title="Bhaiya Housing office" class="w-full object-cover scroll-move"
                                 data-axis="Y" style="height: 450px;">
                         @endif
                     </div>

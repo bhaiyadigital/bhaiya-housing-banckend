@@ -47,7 +47,7 @@
             <!-- Logo -->
             <a href="/" class="z-50 flex-shrink-0" aria-label="home page logo">
 
-                <img src="{{ asset($setting->img_path) }}" alt="Bhaiya Housing logo" width="180" height="60"
+                <img src="{{ asset($setting->img_path) }}" alt="Bhaiya Housing logo" title="Bhaiya Housing logo" width="180" height="60"
                     style="aspect-ratio: 180 / 60; display: block;" fetchpriority="high" loading="eager" decoding="sync">
 
                 <span class="hidden text-white font-semibold tracking-widest text-base md:text-xl"
@@ -103,7 +103,7 @@
         <!-- Top bar -->
         <div class="relative z-10 flex items-center justify-between px-6 sm:px-8 md:px-14 py-5 md:py-7 flex-shrink-0">
             <a href="/" aria-label="home page image">
-                <img src="{{ asset($setting->img_path ?? '') }}" alt="{{ $setting->title ?? 'Bhaiya' }}" width="120"
+                <img src="{{ asset($setting->img_path ?? '') }}" alt="{{ $setting->title ?? 'Bhaiya' }}" title="{{ $setting->title ?? 'Bhaiya' }}" width="120"
                     height="40" class="h-8 md:h-10 w-auto object-contain" loading="lazy" />
                 <span class="hidden text-white font-semibold text-lg tracking-widest"
                     style="font-family:'Jost',sans-serif;">

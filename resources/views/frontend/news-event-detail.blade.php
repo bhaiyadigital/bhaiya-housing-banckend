@@ -171,7 +171,7 @@
                     {{-- Thumbnail --}}
                     @if ($item->img_path)
                         <div class="w-full overflow-hidden mb-8 md:mb-10 " style="height: clamp(220px, 40vw, 500px);">
-                            <img src="{{ asset($item->img_path) }}" alt="{{ $item->title }}"
+                            <img src="{{ asset($item->img_path) }}" alt="{{ $item->title }}" title="{{ $item->title }}"
                                 class="h-full object-contain object-left"
                                 onerror="this.parentElement.style.background='#d6cfc5'; this.style.display='none';" />
                         </div>
@@ -219,7 +219,7 @@
                                     {{-- এখানে href এবং glightbox ক্লাস যোগ করা হয়েছে --}}
                                     <a href="{{ asset($img) }}" class="glightbox block overflow-hidden rounded-lg shadow-sm"
                                         style="height: clamp(140px, 18vw, 200px);">
-                                        <img src="{{ asset($img) }}" alt="{{ $item->title }} - photo {{ $loop->iteration }}"
+                                        <img src="{{ asset($img) }}" alt="{{ $item->title }} - photo {{ $loop->iteration }}" title="{{ $item->title }} - photo {{ $loop->iteration }}"
                                             class="w-full h-full object-cover hover:scale-110 transition-transform duration-700 cursor-zoom-in"
                                             onerror="this.parentElement.style.background='#c8c0b8'; this.style.display='none';" />
                                     </a>
