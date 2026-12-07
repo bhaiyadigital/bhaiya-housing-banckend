@@ -152,7 +152,7 @@
 
              {{-- Every project is rendered here so search engines can follow the links.
                   The script below only shows or hides these cards (filters, Load More). --}}
-             <div id="projectsGrid" class="grid grid-cols-2 gap-x-4 lg:gap-x-8 gap-y-8 md:gap-y-12 mt-10 md:mt-12">
+             <div id="projectsGrid" class="grid grid-cols-2 lg:grid-cols-4 gap-x-4 lg:gap-x-8 gap-y-8 md:gap-y-12 mt-10 md:mt-12">
                  @foreach ($allProjects as $p)
                      @php($cardTitle = html_entity_decode($p['title'] ?? '', ENT_QUOTES | ENT_HTML5, 'UTF-8'))
                      <a href="{{ $p['url'] }}" aria-label="View {{ $cardTitle }}"
@@ -160,7 +160,7 @@
                          class="block group" data-id="{{ $p['id'] }}"
                          @if ($loop->index >= 4) style="display:none" @endif>
                          <div class="group cursor-pointer pl-4 md:pl-10">
-                             <div class="overflow-hidden mb-4 h-[350px] md:h-[600px] w-full" style="position:relative;">
+                             <div class="overflow-hidden mb-4 h-[350px] md:h-[600px] lg:h-[420px] w-full" style="position:relative;">
                                  @if ($p['sold_out'])
                                      <span style="position:absolute;top:12px;left:12px;z-index:2;background:#b91c1c;color:#fff;font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;padding:5px 12px;border-radius:3px;">Sold Out</span>
                                  @endif
