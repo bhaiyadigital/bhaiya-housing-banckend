@@ -37,7 +37,7 @@
             <div class="bg-white rounded-xl shadow-sm p-5 md:p-6 mb-10 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 border border-gray-100">
                 <div>
                     <h2 class="text-xl md:text-2xl font-bold text-gray-900 tracking-tight" style="font-family:'Jost',sans-serif;">
-                        Our Sales &amp; Office Outlets
+                Our Office Location
                     </h2>
                     <p class="text-sm text-gray-500 mt-0.5">Find the nearest branch or office in your city</p>
                 </div>
