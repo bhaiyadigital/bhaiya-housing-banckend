@@ -15,8 +15,7 @@
         <div class="absolute inset-0 flex items-center px-6 sm:px-10 md:px-20">
             <h1 class="text-white md:pl-12 pt-20 md:pt-32 font-light tracking-normal md:tracking-[-4px]"
                 style="font-size: clamp(32px, 3.85vw, 74px); line-height: 1.2;">
-                Explore <span class="font-migra-italic">Our </span>
-                Blog
+                Explore <span class="font-migra-italic" style="margin-right: 0.3em;">Our</span> Blog
             </h1>
         </div>
 
