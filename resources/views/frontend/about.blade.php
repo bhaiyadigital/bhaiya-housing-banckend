@@ -260,7 +260,7 @@
 
     <div class="relative z-10 w-full mt-0 md:-mt-16" data-aos="fade-down">
         <h2 class="timeline-heading font-semibold tracking-tight leading-none text-[#f6f6f6] opacity-90 text-5xl sm:text-7xl md:text-[120px] lg:text-[153px]">
-            History Timeline
+            <span class="lg:hidden">History </span>Timeline
         </h2>
     </div>
 
