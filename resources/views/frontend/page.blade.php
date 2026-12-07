@@ -43,7 +43,7 @@
 
 
     <!-- DETAIL CONTENT -->
-    <section class="relative z-10 w-full py-16 md:py-24 bg-white overflow-hidden">
+    <section class="relative z-10 w-full pt-10 md:pt-12 pb-16 md:pb-20 bg-white overflow-hidden">
         <div class="container mx-auto px-4 sm:px-6 lg:px-14">
 
             <div class="max-w-4xl mx-auto">
