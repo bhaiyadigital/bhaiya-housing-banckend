@@ -2,7 +2,7 @@
 @section('meta')
     @include('partials.meta', [
         'pageKey'     => 'career',
-        'title'       => \App\Support\Seo::title($job, 'Bhaiya Housing Career'),
+        'title'       => \App\Support\Seo::title($job),
         'description' => \App\Support\Seo::firstText($job->meta_description, $job->short),
         'crumb'       => $job->title,
         'parent'      => ['Career', url('/career')],

@@ -1,6 +1,6 @@
 @extends('layouts.front')
 @section('meta')
-    @include('partials.meta', ['pageKey' => 'blog', 'schemas' => [\App\Support\Seo::itemList($blogs->map(fn($b) => ['name' => $b->title, 'url' => route('blog.details', $b->name)]))]])
+    @include('partials.meta', ['pageKey' => 'blog', 'schemas' => [\App\Support\Seo::collectionPage('Blog', $blogs->map(fn($b) => ['name' => $b->title, 'url' => route('blog.details', $b->name)]))]])
 @endsection
 
 

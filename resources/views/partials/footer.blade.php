@@ -116,7 +116,7 @@
         <div class="flex flex-col gap-8 pt-2 items-center">
           @foreach($socials as $social)
           <a href="{{ $social->url }}" target="_blank" rel="noopener"
-            aria-label="{{ $social->title ?? $social->name }}"
+            aria-label="{{ $social->title ?? $social->name }}" title="Visit Bhaiya Housing on {{ $social->title ?? $social->name }}"
             class="mobile-social-link text-white opacity-85 hover:opacity-100">
             {!! $social->short !!}
           </a>
@@ -148,7 +148,13 @@
 
         @if($setting?->body_2)
         <div>
-          <p class="text-white text-lg font-medium mb-1.5">Corporate Office:</p>
+          <p class="flex items-center gap-2 text-white text-lg font-bold mb-1.5">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" class="w-5 h-5 shrink-0 text-[#C0A46F]" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0z" />
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1115 0z" />
+            </svg>
+            Corporate Office:
+          </p>
           <div class="mobile-corp-address">
             {!! $setting->body_2 !!}
           </div>
@@ -157,7 +163,13 @@
 
         @if($setting?->body)
         <div>
-          <p class="text-white text-lg font-medium mb-1.5">Head Office:</p>
+          <p class="flex items-center gap-2 text-white text-lg font-bold mb-1.5">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" class="w-5 h-5 shrink-0 text-[#C0A46F]" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0z" />
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1115 0z" />
+            </svg>
+            Head Office:
+          </p>
           <div class="mobile-head-office-address">
             {!! $setting->body !!}
           </div>
@@ -206,8 +218,14 @@
         <!-- Corporate Office -->
         @if($setting?->body_2)
         <div class="mb-5">
-          <p class="text-white text-sm font-medium mb-1">Corporate Office:</p>
-          <div class="desktop-corp-address text-sm font-light leading-relaxed">
+          <p class="flex items-center gap-2 text-white text-sm font-bold mb-1">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" class="w-4 h-4 shrink-0 text-[#C0A46F]" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0z" />
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1115 0z" />
+            </svg>
+            Corporate Office:
+          </p>
+          <div class="desktop-corp-address text-[18px] font-light leading-relaxed">
             {!! $setting->body_2 !!}
           </div>
         </div>
@@ -216,8 +234,14 @@
         <!-- Head Office -->
         @if($setting?->body)
         <div class="mb-8">
-          <p class="text-white text-sm font-medium mb-1">Head Office:</p>
-          <div class="desktop-head-office-address text-sm font-light leading-relaxed">
+          <p class="flex items-center gap-2 text-white text-sm font-bold mb-1">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" class="w-4 h-4 shrink-0 text-[#C0A46F]" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0z" />
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1115 0z" />
+            </svg>
+            Head Office:
+          </p>
+          <div class="desktop-head-office-address text-[18px] font-light leading-relaxed">
             {!! $setting->body !!}
           </div>
         </div>
@@ -228,7 +252,7 @@
         <div class="flex items-center gap-5 mt-2">
           @foreach($socials as $social)
           <a href="{{ $social->url }}" target="_blank" rel="noopener"
-            aria-label="{{ $social->title ?? $social->name }}"
+            aria-label="{{ $social->title ?? $social->name }}" title="Visit Bhaiya Housing on {{ $social->title ?? $social->name }}"
             class="desktop-social-link text-white opacity-60 hover:opacity-100 transition-opacity duration-200">
             {!! $social->short !!}
           </a>
@@ -243,7 +267,7 @@
 
         <!-- Slogan -->
         @if($setting?->name)
-        <p class="text-white text-sm font-light md:mt-16 leading-loose ">
+        <p class="text-white text-[18px] font-light md:mt-16 leading-loose ">
           {{ $setting->name }}
         </p>
         @endif

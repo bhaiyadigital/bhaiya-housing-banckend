@@ -324,6 +324,15 @@
 </section>
 
 
+    @php
+        // "T. M. Reza Latif – Assistant Director, Bhaiya Housing": used for the photo's alt text and title
+        $personLabel = function ($person) {
+            $label = collect([$person->name ?? null, $person->title ?? null])->filter()->implode(' – ');
+
+            return $label === '' ? 'Bhaiya Housing' : $label . ', Bhaiya Housing';
+        };
+    @endphp
+
     <!-- ===== MESSAGE FROM LEADERS SECTION ===== -->
     <section class="relative w-full py-16 md:py-20 lg:py-32 bg-[#05100a] text-white overflow-hidden">
 
@@ -347,7 +356,7 @@
 
                         <div class="w-full md:w-1/2 relative px-0">
                             <div class="relative z-10 overflow-hidden shadow-2xl">
-                                <img src="{{ asset($leader->img_path ?? '') }}" alt="{{ $leader->title ?: 'Bhaiya Housing leadership' }}"
+                                <img src="{{ asset($leader->img_path ?? '') }}" alt="{{ $personLabel($leader) }}" title="{{ $personLabel($leader) }}"
                                     width="600" height="650" loading="lazy" decoding="async"
                                     class="w-full h-[380px] sm:h-[480px] md:h-[550px] lg:h-[650px] grayscale hover:grayscale-0 transition-all duration-700 object-cover">
                             </div>
@@ -393,7 +402,7 @@
 
                         <div class="w-full md:w-1/2 relative px-0">
                             <div class="relative z-10 overflow-hidden shadow-2xl border-l-4 border-emerald-900/30">
-                                <img src="{{ asset($leader->img_path ?? '') }}" alt="{{ $leader->title ?: 'Bhaiya Housing leadership' }}"
+                                <img src="{{ asset($leader->img_path ?? '') }}" alt="{{ $personLabel($leader) }}" title="{{ $personLabel($leader) }}"
                                     width="600" height="650" loading="lazy" decoding="async"
                                     class="w-full h-[380px] sm:h-[480px] md:h-[550px] lg:h-[650px] grayscale hover:grayscale-0 transition-all duration-700 object-cover">
                             </div>
@@ -431,7 +440,7 @@
                     <div class="group" data-aos="fade-up" data-aos-delay="{{ (($index % 4) + 1) * 100 }}">
                         <div class="aspect-[4/5] overflow-hidden bg-gray-200 mb-3 md:mb-4 shadow-sm">
                             <img src="{{ asset($member->img_path) }}" width="400" height="500" loading="lazy"
-                                decoding="async" alt="{{ trim(($member->title ?? '') . ', ' . ($member->name ?? ''), ', ') }}" class="w-full h-full object-cover">
+                                decoding="async" alt="{{ $personLabel($member) }}" title="{{ $personLabel($member) }}" class="w-full h-full object-cover">
                         </div>
                         <p class="text-lg sm:text-xl md:text-2xl font-bold text-gray-800">{{ $member->title }}</p>
                         <p class="text-sm sm:text-base md:text-lg text-gray-500 font-medium">{{ $member->name }}</p>

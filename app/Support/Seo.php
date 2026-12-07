@@ -36,20 +36,87 @@ class Seo
         return null;
     }
 
-    /** The admin's meta title as written; otherwise the record title with the brand added. */
-    public static function title($record, string $suffix = self::BRAND): string
+    /**
+     * The page's own title without the brand: the admin's meta title, otherwise the record title.
+     * The brand is added by pageTitle(), so the format is the same on every page.
+     */
+    public static function title($record): string
     {
-        if ($custom = self::firstText($record->meta_title)) {
-            return $custom;
+        return self::firstCore([$record->meta_title ?? null, $record->title ?? null]) ?? '';
+    }
+
+    /** The first candidate that still has text once the brand is removed, or null. */
+    public static function firstCore(array $values): ?string
+    {
+        foreach ($values as $value) {
+            if (($core = self::stripBrand(self::text($value))) !== '') {
+                return $core;
+            }
         }
 
-        $title = self::text($record->title);
-        if ($title === '') {
-            return $suffix;
+        return null;
+    }
+
+    /** Removes "| Bhaiya Housing" style segments and a title that is only the brand. */
+    private static function stripBrand(string $title): string
+    {
+        $parts = array_map('trim', explode('|', $title));
+        if (count($parts) > 1) {
+            $parts = array_values(array_filter($parts, fn($part) => $part !== '' && !preg_match('/bhaiya\s+housing/i', $part)));
+            $title = implode(' | ', $parts);
         }
 
-        // do not repeat the brand when the title already has it
-        return Str::contains($title, 'Bhaiya Housing', true) ? $title : $title . ' | ' . $suffix;
+        return preg_match('/^bhaiya\s+housing(\s+ltd\.?)?$/i', $title) ? '' : $title;
+    }
+
+    /**
+     * Home: "Bhaiya Housing Ltd. | Real Estate Company in Bangladesh".
+     * Every other page: "Residential & Commercial Projects in Bangladesh | Bhaiya Housing Ltd.".
+     */
+    public static function pageTitle(string $core, bool $home): string
+    {
+        if ($home) {
+            return 'Bhaiya Housing Ltd. | ' . ($core !== '' ? $core : 'Real Estate Company in Bangladesh');
+        }
+
+        return $core === '' ? 'Bhaiya Housing Ltd.' : $core . ' | Bhaiya Housing Ltd.';
+    }
+
+    /**
+     * WebPage block for every public page. $type is WebPage, AboutPage or ContactPage.
+     * The home page also names the organization as its main entity.
+     */
+    public static function webPage(string $name, string $description, string $type = 'WebPage', bool $home = false): array
+    {
+        $homeUrl = url('/') . '/';
+
+        return self::clean([
+            '@context' => 'https://schema.org',
+            '@type' => $type,
+            '@id' => url()->current() . '#webpage',
+            'url' => url()->current(),
+            'name' => $name,
+            'description' => self::limit($description),
+            'isPartOf' => ['@id' => $homeUrl . '#website'],
+            'publisher' => ['@id' => $homeUrl . '#organization'],
+            'inLanguage' => 'en',
+            'mainEntity' => $home ? ['@id' => $homeUrl . '#organization'] : null,
+        ]);
+    }
+
+    /** RealEstateListing for a project details page; the project itself is the about entity. */
+    public static function realEstateListing($project): array
+    {
+        return self::clean([
+            '@context' => 'https://schema.org',
+            '@type' => 'RealEstateListing',
+            '@id' => url()->current() . '#listing',
+            'url' => url()->current(),
+            'name' => self::text($project->title),
+            'description' => self::limit(self::projectDescription($project)),
+            'about' => ['@id' => url()->current() . '#project'],
+            'isPartOf' => ['@id' => url('/') . '/#website'],
+        ]);
     }
 
     /** The written description of a project, or a sentence made from its name, type and location. */

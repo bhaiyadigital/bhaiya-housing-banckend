@@ -107,6 +107,43 @@ class OrganizationSchemaTest extends TestCase
         $this->assertSame('<p>Sales & Marketing &lt;b&gt;</p>', Seo::jobPosting($job)['description']);
     }
 
+    private function renderMeta(string $pageKey, array $extra = []): string
+    {
+        $setting = Content::forceCreate(['type' => 'settings', 'title' => 'Bhaiya Housing Ltd.', 'status' => 1]);
+        view()->share(['setting' => $setting, 'socials' => collect(), 'pages' => collect(),
+            'allMeta' => collect(), 'menuImages' => collect()]);
+
+        return view('partials.meta', ['pageKey' => $pageKey] + $extra)->render();
+    }
+
+    public function test_home_title_puts_the_brand_first_and_other_pages_last(): void
+    {
+        $this->assertStringContainsString(
+            '<title>Bhaiya Housing Ltd. | Real Estate Company in Bangladesh</title>',
+            $this->renderMeta('home'));
+
+        $this->assertStringContainsString(
+            '<title>Residential &amp; Commercial Projects in Bangladesh | Bhaiya Housing Ltd.</title>',
+            $this->renderMeta('projects'));
+
+        $this->assertStringContainsString(
+            '<title>Daisy Dell | Bhaiya Housing Ltd.</title>',
+            $this->renderMeta('projects', ['title' => Seo::title((object) ['meta_title' => null, 'title' => 'Daisy Dell | Bhaiya Housing'])]));
+    }
+
+    public function test_organization_is_printed_on_the_home_page_only(): void
+    {
+        $this->assertStringContainsString('"RealEstateAgent"', $this->renderMeta('home'));
+        $this->assertStringNotContainsString('"RealEstateAgent"', $this->renderMeta('about'));
+    }
+
+    public function test_each_page_type_gets_a_webpage_block(): void
+    {
+        $this->assertStringContainsString('"AboutPage"', $this->renderMeta('about'));
+        $this->assertStringContainsString('"ContactPage"', $this->renderMeta('customer'));
+        $this->assertStringContainsString('"@type":"WebPage"', $this->renderMeta('projects'));
+    }
+
     public function test_other_blocks_point_to_the_same_organization(): void
     {
         $blog = Content::forceCreate(['type' => 'blogs', 'name' => 'a', 'title' => 'A', 'status' => 1]);

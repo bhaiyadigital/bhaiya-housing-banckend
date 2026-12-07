@@ -18,21 +18,23 @@
     // Per-page defaults, used only when the admin has not set a meta title/description
     // for that page (Contents -> meta_info). Without these, every page without admin
     // meta fell back to the Home title and description (duplicate titles in search results).
+    // Titles here have no brand: pageTitle() adds "| Bhaiya Housing Ltd." (or the home format).
     $pageDefaults = [
-        'about'            => ['About Bhaiya Housing | Real Estate Developer in Dhaka', 'Learn about Bhaiya Housing, part of Bhaiya Group: our mission, vision, leadership and the values behind every home we build.'],
-        'projects'         => ['Apartments for Sale in Dhaka | Bhaiya Housing Projects', 'Explore ongoing and upcoming residential and commercial projects by Bhaiya Housing in Dhaka.'],
-        'career'           => ['Career at Bhaiya Housing | Real Estate Jobs in Dhaka', 'Join the Bhaiya Housing team. See current job openings and apply online.'],
-        'blog'             => ['Real Estate Blog Bangladesh: Apartment Guides | Bhaiya Housing', 'Read the latest articles, news and real estate insights from Bhaiya Housing.'],
-        'blogs'            => ['Real Estate Blog Bangladesh: Apartment Guides | Bhaiya Housing', 'Read the latest articles, news and real estate insights from Bhaiya Housing.'],
-        'event'            => ['News & Events | Bhaiya Housing', 'News, events and announcements from Bhaiya Housing.'],
-        'events'           => ['News & Events | Bhaiya Housing', 'News, events and announcements from Bhaiya Housing.'],
-        'customer'         => ['Contact Bhaiya Housing | Buy an Apartment in Dhaka', 'Interested in a Bhaiya Housing apartment? Send us your enquiry and our team will get back to you.'],
-        'contact'          => ['Contact Bhaiya Housing | Buy an Apartment in Dhaka', 'Interested in a Bhaiya Housing apartment? Send us your enquiry and our team will get back to you.'],
-        'landowner'        => ['Landowner Joint Venture in Dhaka | Bhaiya Housing', 'Own land? Partner with Bhaiya Housing to turn your property into a landmark development.'],
-        'concern'          => ['Bhaiya Group Concerns & Ventures | Bhaiya Housing', 'Explore the companies and ventures under the Bhaiya Group umbrella.'],
-        'office-locations' => ['Office Locations & Branches | Bhaiya Housing', 'Find the Bhaiya Housing head office and corporate office in Dhaka, with address, phone and directions.'],
+        'about'            => ['About Us: Real Estate Developer in Dhaka', 'Learn about Bhaiya Housing, part of Bhaiya Group: our mission, vision, leadership and the values behind every home we build.'],
+        'projects'         => ['Residential & Commercial Projects in Bangladesh', 'Explore ongoing and upcoming residential and commercial projects by Bhaiya Housing in Dhaka.'],
+        'career'           => ['Career: Real Estate Jobs in Dhaka', 'Join the Bhaiya Housing team. See current job openings and apply online.'],
+        'blog'             => ['Real Estate Blog Bangladesh: Apartment Guides', 'Read the latest articles, news and real estate insights from Bhaiya Housing.'],
+        'blogs'            => ['Real Estate Blog Bangladesh: Apartment Guides', 'Read the latest articles, news and real estate insights from Bhaiya Housing.'],
+        'event'            => ['News & Events', 'News, events and announcements from Bhaiya Housing.'],
+        'events'           => ['News & Events', 'News, events and announcements from Bhaiya Housing.'],
+        'customer'         => ['Contact Us: Buy an Apartment in Dhaka', 'Interested in a Bhaiya Housing apartment? Send us your enquiry and our team will get back to you.'],
+        'contact'          => ['Contact Us: Buy an Apartment in Dhaka', 'Interested in a Bhaiya Housing apartment? Send us your enquiry and our team will get back to you.'],
+        'landowner'        => ['Landowner Joint Venture in Dhaka', 'Own land? Partner with Bhaiya Housing to turn your property into a landmark development.'],
+        'concern'          => ['Bhaiya Group Concerns & Ventures', 'Explore the companies and ventures under the Bhaiya Group umbrella.'],
+        'office-locations' => ['Office Locations & Branches', 'Find the Bhaiya Housing head office and corporate office in Dhaka, with address, phone and directions.'],
     ];
     $pageDefault = $pageDefaults[$pageKey] ?? null;
+    $isHome = $pageKey === 'home';
 
     // Admin text may already contain HTML entities (&amp;, &nbsp;) and tags. Decode it once here,
     // otherwise Blade escapes it a second time and "&amp;" shows up literally in search results.
@@ -42,9 +44,12 @@
     $recordTitle = \App\Support\Seo::firstText($record->meta_title ?? null);
     $recordDesc = \App\Support\Seo::firstText($record->meta_description ?? null);
 
-    $displayTitle = $title ?? ($pageMeta->meta_title ?? ($recordTitle ?? ($pageDefault[0] ?? ($setting->meta_title ?? $setting->title))));
-
-    $displayTitle = $plainText($displayTitle);
+    // a detail page passes its own title and never falls back to the section's title
+    $titleCandidates = $title !== null
+        ? [$title]
+        : [$pageMeta->meta_title ?? null, $recordTitle, $pageDefault[0] ?? null, $setting?->meta_title, $setting?->title];
+    $coreTitle = \App\Support\Seo::firstCore($titleCandidates) ?? '';
+    $displayTitle = \App\Support\Seo::pageTitle($coreTitle, $isHome);
 
     $displayDesc = $plainText($description ?? ($pageMeta->meta_description ?? ($recordDesc ?? ($pageDefault[1] ?? ($setting->meta_description ?? 'Building dreams since 1972.')))));
     $displayKeywords = $keywords ?? ($pageMeta->meta_keywords ?? (\App\Support\Seo::firstText($record->meta_keywords ?? null) ?? ($setting->meta_keywords ?? '')));
@@ -65,7 +70,7 @@
             'event' => 'News & Events', 'customer' => 'Contact as Customer', 'landowner' => 'Contact as Landowner',
             'concern' => 'Our Concerns', 'office-locations' => 'Office Locations',
         ];
-        $crumbName = $plainText($crumb ?? ($crumbNames[$pageKey] ?? $displayTitle));
+        $crumbName = $plainText($crumb ?? ($crumbNames[$pageKey] ?? $coreTitle));
         $breadcrumbItems[] = ['@type' => 'ListItem', 'position' => count($breadcrumbItems) + 1, 'name' => $crumbName, 'item' => $currentUrl];
     }
 
@@ -96,8 +101,20 @@
             '@type' => 'BreadcrumbList',
             'itemListElement' => $breadcrumbItems,
         ],
-        'organization' => \App\Support\Seo::organizationSchema(),
+        // the full Organization block is on the home page only; other pages refer to it by @id
+        'organization' => $isHome ? \App\Support\Seo::organizationSchema() : null,
     ];
+
+    // every page gets a WebPage; about and contact pages also get their own page type
+    $webPageSchemas = [\App\Support\Seo::webPage($displayTitle, $displayDesc, 'WebPage', $isHome)];
+    $pageType = match ($pageKey) {
+        'about' => 'AboutPage',
+        'customer', 'contact', 'landowner' => 'ContactPage',
+        default => null,
+    };
+    if ($pageType) {
+        $webPageSchemas[] = \App\Support\Seo::webPage($displayTitle, $displayDesc, $pageType);
+    }
 @endphp
 
 {{-- HTML Meta Tags --}}
@@ -122,7 +139,9 @@
 
 {{-- JSON-LD Scripts --}}
 <script type="application/ld+json">{!! json_encode($schema['breadcrumb'], JSON_UNESCAPED_SLASHES | JSON_PRETTY_PRINT | JSON_HEX_TAG) !!}</script>
-<script type="application/ld+json">{!! \App\Support\Seo::withoutWww(json_encode($schema['organization'], JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_PRETTY_PRINT | JSON_HEX_TAG)) !!}</script>
-@foreach (array_filter($schemas) as $block)
+@if ($schema['organization'])
+    <script type="application/ld+json">{!! \App\Support\Seo::withoutWww(json_encode($schema['organization'], JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_PRETTY_PRINT | JSON_HEX_TAG)) !!}</script>
+@endif
+@foreach (array_filter(array_merge($webPageSchemas, $schemas)) as $block)
     <script type="application/ld+json">{!! \App\Support\Seo::withoutWww(json_encode($block, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_INVALID_UTF8_SUBSTITUTE)) !!}</script>
 @endforeach

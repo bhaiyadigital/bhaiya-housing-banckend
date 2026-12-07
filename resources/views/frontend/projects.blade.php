@@ -155,7 +155,9 @@
              <div id="projectsGrid" class="grid grid-cols-2 gap-x-4 lg:gap-x-8 gap-y-8 md:gap-y-12 mt-10 md:mt-12">
                  @foreach ($allProjects as $p)
                      @php($cardTitle = html_entity_decode($p['title'] ?? '', ENT_QUOTES | ENT_HTML5, 'UTF-8'))
-                     <a href="{{ $p['url'] }}" aria-label="View {{ $cardTitle }}" class="block group" data-id="{{ $p['id'] }}"
+                     <a href="{{ $p['url'] }}" aria-label="View {{ $cardTitle }}"
+                         title="{{ $cardTitle }} – {{ $p['type'] ? ucfirst($p['type']) . ' ' : '' }}Project by Bhaiya Housing"
+                         class="block group" data-id="{{ $p['id'] }}"
                          @if ($loop->index >= 4) style="display:none" @endif>
                          <div class="group cursor-pointer pl-4 md:pl-10">
                              <div class="overflow-hidden mb-4 h-[350px] md:h-[600px] w-full" style="position:relative;">

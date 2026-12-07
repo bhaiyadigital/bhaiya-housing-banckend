@@ -1,7 +1,7 @@
 @extends('layouts.front')
 
 @section('meta')
-    <title>Page Not Found | Bhaiya Housing</title>
+    <title>Page Not Found | Bhaiya Housing Ltd.</title>
     <meta name="robots" content="noindex, follow">
 @endsection
 

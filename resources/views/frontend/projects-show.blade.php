@@ -17,7 +17,7 @@
          'description' => \App\Support\Seo::projectDescription($project),
          'crumb' => $project->title,
          'parent' => ['Projects', route('projects')],
-         'schemas' => [\App\Support\Seo::project($project, array_merge([$pImg], $imgPaths))],
+         'schemas' => [\App\Support\Seo::realEstateListing($project), \App\Support\Seo::project($project, array_merge([$pImg], $imgPaths))],
          'keywords' => $project->meta_keywords,
          'image' => $pImg,
      ])
