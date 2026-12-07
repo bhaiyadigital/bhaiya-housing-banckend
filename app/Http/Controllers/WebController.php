@@ -539,47 +539,6 @@ class WebController extends Controller
         return view('frontend.office-locations', compact('contactHero', 'offices', 'cities'));
     }
 
-    /**
-     * Checks the reCAPTCHA v3 token sent with a normal (non-AJAX) form.
-     * Returns null when the visitor passes, otherwise a message to show on the form.
-     * When no secret key is configured (e.g. local development) the check is skipped.
-     */
-    private function recaptchaError(Request $request, string $action): ?string
-    {
-        $secret = config('services.recaptcha.secret_key');
-        if (empty($secret)) {
-            return null;
-        }
-
-        $failed = 'We could not confirm that you are not a robot. Please try again.';
-        $token  = $request->input('g-recaptcha-response');
-        if (empty($token)) {
-            return $failed;
-        }
-
-        try {
-            $result = Http::asForm()->timeout(8)->post('https://www.google.com/recaptcha/api/siteverify', [
-                'secret'   => $secret,
-                'response' => $token,
-                'remoteip' => $request->ip(),
-            ])->json();
-        } catch (\Throwable $e) {
-            // Google could not be reached: do not lose a real enquiry because of that
-            \Illuminate\Support\Facades\Log::warning('reCAPTCHA check skipped: ' . $e->getMessage());
-            return null;
-        }
-
-        if (
-            !($result['success'] ?? false)
-            || ($result['score'] ?? 0) < 0.5
-            || (isset($result['action']) && $result['action'] !== $action)
-        ) {
-            return $failed;
-        }
-
-        return null;
-    }
-
     public function customerContactStore(Request $request)
     {
         $validator = Validator::make($request->all(), [
@@ -604,13 +563,6 @@ class WebController extends Controller
         if ($validator->fails()) {
             return redirect()->back()
                 ->withErrors($validator)
-                ->withInput()
-                ->withFragment('contact-section');
-        }
-
-        if ($error = $this->recaptchaError($request, 'customer_contact')) {
-            return redirect()->back()
-                ->withErrors(['g-recaptcha-response' => $error])
                 ->withInput()
                 ->withFragment('contact-section');
         }
@@ -650,21 +602,10 @@ class WebController extends Controller
             'message' => 'nullable|string|max:2000',
             'designation' => 'nullable|string|max:255',
             'estimate_budget' => 'nullable|string|max:255',
-            'g-recaptcha-response' => 'required',
         ]);
 
         if ($validator->fails()) {
             return response()->json(['errors' => $validator->errors()], 422);
-        }
-
-        $response = Http::asForm()->post('https://www.google.com/recaptcha/api/siteverify', [
-            'secret' => config('services.recaptcha.secret_key'),
-            'response' => $request->input('g-recaptcha-response'),
-            'remoteip' => $request->ip(),
-        ])->json();
-
-        if (!($response['success'] ?? false) || ($response['score'] ?? 0) < 0.5) {
-            return response()->json(['errors' => ['g-recaptcha-response' => ['reCAPTCHA verification failed.']]], 422);
         }
 
         $validated = $validator->validated();
@@ -728,13 +669,6 @@ class WebController extends Controller
         if ($validator->fails()) {
             return redirect()->back()
                 ->withErrors($validator)
-                ->withInput()
-                ->withFragment('landowner-section');
-        }
-
-        if ($error = $this->recaptchaError($request, 'landowner_contact')) {
-            return redirect()->back()
-                ->withErrors(['g-recaptcha-response' => $error])
                 ->withInput()
                 ->withFragment('landowner-section');
         }
