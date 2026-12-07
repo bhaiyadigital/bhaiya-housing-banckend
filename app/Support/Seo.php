@@ -104,6 +104,34 @@ class Seo
         ]);
     }
 
+    /**
+     * Blocks that share an @id describe one entity, so they become one block with all their
+     * properties and a list of types, e.g. ["WebPage", "AboutPage"]. When both define a
+     * property, the first block's value is kept.
+     */
+    public static function mergeSameId(array $blocks): array
+    {
+        $merged = [];
+        $index = [];
+        foreach ($blocks as $block) {
+            $id = $block['@id'] ?? null;
+            if ($id === null || !isset($index[$id])) {
+                if ($id !== null) {
+                    $index[$id] = count($merged);
+                }
+                $merged[] = $block;
+                continue;
+            }
+
+            $i = $index[$id];
+            $types = array_values(array_unique(array_merge((array) $merged[$i]['@type'], (array) $block['@type'])));
+            $merged[$i] = array_merge($block, $merged[$i]);
+            $merged[$i]['@type'] = count($types) === 1 ? $types[0] : $types;
+        }
+
+        return $merged;
+    }
+
     /** RealEstateListing for a project details page; the project itself is the about entity. */
     public static function realEstateListing($project): array
     {
@@ -349,6 +377,7 @@ class Seo
         return self::clean([
             '@context' => 'https://schema.org',
             '@type' => 'Event',
+            '@id' => url()->current() . '#event',
             'name' => self::text($event->title),
             'description' => self::limit(self::firstText($event->meta_description, $event->body)),
             'url' => url()->current(),
@@ -379,6 +408,7 @@ class Seo
         return self::clean([
             '@context' => 'https://schema.org',
             '@type' => 'JobPosting',
+            '@id' => url()->current() . '#jobposting',
             'title' => self::text($job->title),
             'description' => $description,
             'datePosted' => self::date($job->created_at, 'Y-m-d'),
@@ -449,7 +479,8 @@ class Seo
                 : $record->img_path)] : null,
             'datePublished' => self::date($published, 'Y-m-d'),
             'dateModified' => self::date($record->updated_at, 'Y-m-d'),
-            'mainEntityOfPage' => url()->current(),
+            '@id' => url()->current() . '#' . Str::lower($type),
+            'mainEntityOfPage' => ['@id' => url()->current() . '#webpage'],
             'author' => self::organization(),
             'publisher' => self::organization(),
         ]);
@@ -497,6 +528,7 @@ class Seo
         return $elements === [] ? null : [
             '@context' => 'https://schema.org',
             '@type' => 'ItemList',
+            '@id' => url()->current() . '#itemlist',
             'itemListElement' => $elements,
         ];
     }
@@ -511,6 +543,7 @@ class Seo
         return [
             '@context' => 'https://schema.org',
             '@type' => 'CollectionPage',
+            '@id' => url()->current() . '#webpage',
             'name' => $name,
             'url' => url()->current(),
             'mainEntity' => $list,

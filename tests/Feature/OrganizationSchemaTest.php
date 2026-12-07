@@ -144,6 +144,39 @@ class OrganizationSchemaTest extends TestCase
         $this->assertStringContainsString('"@type":"WebPage"', $this->renderMeta('projects'));
     }
 
+    public function test_webpage_and_page_type_are_one_block_with_both_types(): void
+    {
+        $html = $this->renderMeta('about');
+        $this->assertStringContainsString('"@type":["WebPage","AboutPage"]', $html);
+        $this->assertStringNotContainsString('"@type":"AboutPage"', $html);
+
+        $html = $this->renderMeta('projects', ['schemas' => [Seo::collectionPage('Projects', collect([
+            ['name' => 'P', 'url' => '/projects/p'],
+        ]))]]);
+        $this->assertStringContainsString('"@type":["WebPage","CollectionPage"]', $html);
+        $this->assertSame(1, substr_count($html, '#webpage"'));
+    }
+
+    public function test_every_json_ld_block_is_valid_json(): void
+    {
+        $html = $this->renderMeta('customer');
+        preg_match_all('#<script type="application/ld\+json">(.*?)</script>#s', $html, $m);
+        $this->assertNotEmpty($m[1]);
+        foreach ($m[1] as $json) {
+            json_decode($json, true);
+            $this->assertSame(JSON_ERROR_NONE, json_last_error(), 'invalid JSON-LD block');
+        }
+    }
+
+    public function test_posting_and_list_blocks_have_an_id(): void
+    {
+        $blog = Content::forceCreate(['type' => 'blogs', 'name' => 'a', 'title' => 'A', 'status' => 1]);
+        $url = url()->current();
+
+        $this->assertStringEndsWith('#blogposting', Seo::blogPosting($blog)['@id'] ?? '');
+        $this->assertStringEndsWith('#itemlist', Seo::itemList(collect([['name' => 'x', 'url' => '/x']]))['@id'] ?? '');
+    }
+
     public function test_other_blocks_point_to_the_same_organization(): void
     {
         $blog = Content::forceCreate(['type' => 'blogs', 'name' => 'a', 'title' => 'A', 'status' => 1]);

@@ -142,6 +142,6 @@
 @if ($schema['organization'])
     <script type="application/ld+json">{!! \App\Support\Seo::withoutWww(json_encode($schema['organization'], JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_PRETTY_PRINT | JSON_HEX_TAG)) !!}</script>
 @endif
-@foreach (array_filter(array_merge($webPageSchemas, $schemas)) as $block)
+@foreach (\App\Support\Seo::mergeSameId(array_filter(array_merge($webPageSchemas, $schemas))) as $block)
     <script type="application/ld+json">{!! \App\Support\Seo::withoutWww(json_encode($block, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_INVALID_UTF8_SUBSTITUTE)) !!}</script>
 @endforeach
