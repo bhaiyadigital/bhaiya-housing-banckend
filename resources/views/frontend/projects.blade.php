@@ -158,9 +158,9 @@
                      <a href="{{ $p['url'] }}" aria-label="View {{ $cardTitle }}"
                          title="{{ $cardTitle }} – {{ $p['type'] ? ucfirst($p['type']) . ' ' : '' }}Project by Bhaiya Housing"
                          class="block group" data-id="{{ $p['id'] }}"
-                         @if ($loop->index >= 4) style="display:none" @endif>
-                         <div class="group cursor-pointer pl-4 md:pl-10">
-                             <div class="overflow-hidden mb-4 h-[350px] md:h-[600px] lg:h-[420px] w-full" style="position:relative;">
+                         @if ($loop->index >= 8) style="display:none" @endif>
+                         <div class="group cursor-pointer pl-4 md:pl-0">
+                             <div class="overflow-hidden mb-4 aspect-[4/5] w-full" style="position:relative;">
                                  @if ($p['sold_out'])
                                      <span style="position:absolute;top:12px;left:12px;z-index:2;background:#b91c1c;color:#fff;font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;padding:5px 12px;border-radius:3px;">Sold Out</span>
                                  @endif
@@ -183,7 +183,7 @@
              </p>
 
              {{-- Load More --}}
-             <div class="flex justify-center mb-4 mt-10 md:mt-16 {{ $allProjects->count() > 4 ? '' : 'hidden' }}" id="loadMoreWrap">
+             <div class="flex justify-center mb-4 mt-10 md:mt-16 {{ $allProjects->count() > 8 ? '' : 'hidden' }}" id="loadMoreWrap">
                  <button onclick="loadMore()"
                      class="px-8 md:px-12 py-3 border border-gray-800 text-gray-800 text-sm font-light tracking-widest transition-all duration-300 hover:bg-gray-900 hover:text-white"
                      style="letter-spacing:0.1em;">
@@ -199,7 +199,7 @@
  @push('scripts')
      <script>
          const ALL_PROJECTS = @json($allProjects);
-         const PER_PAGE = 4;
+         const PER_PAGE = 8;
          let visibleCount = PER_PAGE;
          let filtered = [...ALL_PROJECTS];
 
