@@ -514,7 +514,7 @@
             </div>
 
             <div class="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-10 lg:gap-24 mb-16 md:mb-20 lg:mb-32">
-                <div class="text-[#595959] text-sm md:text-[15px] leading-relaxed pl-16">
+                <div class="text-[#595959] text-sm md:text-[15px] leading-relaxed px-5 md:px-0 md:pl-16">
                     {!! $aboutBhaiyaGroup?->body !!}
                 </div>
                 <div class="text-[#595959] text-sm md:text-[15px] leading-relaxed scroll-move px-5" data-axis="Y">
