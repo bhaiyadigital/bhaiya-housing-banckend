@@ -41,6 +41,7 @@
                     </h2>
                     <p class="text-sm text-gray-500 mt-0.5">Find the nearest branch or office in your city</p>
                 </div>
+
                 @include('partials.share-buttons', ['shareTitle' => 'Our Office Locations - ' . ($setting->title ?? 'Bhaiya Housing')])
             </div>
 
@@ -62,7 +63,7 @@
                                 </div>
                                 <a href="{{ route('office.locations.show', \Illuminate\Support\Str::slug($office->title)) }}"
                                     aria-label="View {{ $office->title }} details" title="View {{ $office->title }} details"
-                                    class="shrink-0 w-9 h-9 flex items-center justify-center rounded-full border border-gray-200 text-gray-500 hover:bg-[#C0A46F] hover:border-[#C0A46F] hover:text-white transition-colors">
+                                    class="shrink-0 text-gray-400 hover:text-[#C0A46F] transition-colors">
                                     <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg>
                                 </a>
                             </div>
@@ -83,65 +84,35 @@
                                 </div>
                             @endif
 
-                            {{-- Phone & Contact Info --}}
-                            @if ($office->short || $office->body || $office->body_2 || $office->body_3 || $setting?->extra || $setting?->short)
-                                <div class="mb-5">
-                                    <div class="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-gray-900 mb-2">
-                                        <svg class="w-4 h-4 text-[#152018]" viewBox="0 0 24 24" fill="currentColor">
-                                            <path d="M6.62 10.79a15.053 15.053 0 006.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/>
-                                        </svg>
-                                        <span>Contact Details</span>
-                                    </div>
-
-                                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 pl-6 text-sm">
-                                        @php $officePhone = $office->short ?: ($setting->extra ?? null); @endphp
-                                        @if ($officePhone)
-                                            <div>
-                                                <span class="block text-[11px] text-gray-400 font-medium">Phone</span>
-                                                <a href="tel:{{ preg_replace('/[^0-9+]/', '', $officePhone) }}" class="font-medium text-gray-800 hover:text-[#C0A46F] transition-colors">
-                                                    {{ $officePhone }}
-                                                </a>
-                                            </div>
-                                        @endif
-
-                                        @if ($office->body)
-                                            <div>
-                                                <span class="block text-[11px] text-gray-400 font-medium">Alternative Phone</span>
-                                                <a href="tel:{{ preg_replace('/[^0-9+]/', '', $office->body) }}" class="font-medium text-gray-800 hover:text-[#C0A46F] transition-colors">
-                                                    {{ $office->body }}
-                                                </a>
-                                            </div>
-                                        @endif
-
-                                        @if ($office->body_2)
-                                            @php
-                                                $waRaw = preg_replace('/[^0-9]/', '', $office->body_2);
-                                                if (str_starts_with($waRaw, '0')) {
-                                                    $waNum = '880' . substr($waRaw, 1);
-                                                } elseif (!str_starts_with($waRaw, '880')) {
-                                                    $waNum = '880' . $waRaw;
-                                                } else {
-                                                    $waNum = $waRaw;
-                                                }
-                                            @endphp
-                                            <div>
-                                                <span class="block text-[11px] text-gray-400 font-medium">WhatsApp</span>
-                                                <a href="https://wa.me/{{ $waNum }}" target="_blank" rel="noopener" class="font-medium text-emerald-600 hover:underline">
-                                                    {{ $office->body_2 }}
-                                                </a>
-                                            </div>
-                                        @endif
-
-                                        @php $officeEmail = $office->body_3 ?: ($setting->short ?? null); @endphp
-                                        @if ($officeEmail)
-                                            <div>
-                                                <span class="block text-[11px] text-gray-400 font-medium">Email</span>
-                                                <a href="mailto:{{ $officeEmail }}" class="font-medium text-gray-800 hover:text-[#C0A46F] transition-colors truncate block" title="{{ $officeEmail }}">
-                                                    {{ $officeEmail }}
-                                                </a>
-                                            </div>
-                                        @endif
-                                    </div>
+                            {{-- Phone & Email (simple lines, original card style) --}}
+                            @php
+                                $officePhone = $office->short ?: ($setting->extra ?? null);
+                                $officeEmail = $office->body_3 ?: ($setting->short ?? null);
+                            @endphp
+                            @if ($officePhone || $office->body || $office->body_2 || $officeEmail)
+                                <div class="mb-4 text-sm text-gray-600 leading-relaxed pl-6 space-y-1">
+                                    @if ($officePhone)
+                                        <p><a href="tel:{{ preg_replace('/[^0-9+]/', '', $officePhone) }}" class="hover:text-[#C0A46F] transition-colors">{{ $officePhone }}</a></p>
+                                    @endif
+                                    @if ($office->body)
+                                        <p><a href="tel:{{ preg_replace('/[^0-9+]/', '', $office->body) }}" class="hover:text-[#C0A46F] transition-colors">{{ $office->body }}</a></p>
+                                    @endif
+                                    @if ($office->body_2)
+                                        @php
+                                            $waRaw = preg_replace('/[^0-9]/', '', $office->body_2);
+                                            if (str_starts_with($waRaw, '0')) {
+                                                $waNum = '880' . substr($waRaw, 1);
+                                            } elseif (!str_starts_with($waRaw, '880')) {
+                                                $waNum = '880' . $waRaw;
+                                            } else {
+                                                $waNum = $waRaw;
+                                            }
+                                        @endphp
+                                        <p><a href="https://wa.me/{{ $waNum }}" target="_blank" rel="noopener" class="hover:text-[#C0A46F] transition-colors">{{ $office->body_2 }}</a></p>
+                                    @endif
+                                    @if ($officeEmail)
+                                        <p><a href="mailto:{{ $officeEmail }}" class="hover:text-[#C0A46F] transition-colors" title="{{ $officeEmail }}">{{ $officeEmail }}</a></p>
+                                    @endif
                                 </div>
                             @endif
                         </div>
@@ -193,6 +164,7 @@
                 @endforelse
             </div>
 
-            </section>
+        </div>
+    </section>
 
 @endsection
