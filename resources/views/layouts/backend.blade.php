@@ -61,7 +61,7 @@
                         <a href="#" class="nav-link d-flex align-items-center dropdown-toggle" data-bs-toggle="dropdown"
                             aria-expanded="false">
                             <img src="https://ui-avatars.com/api/?name={{ urlencode(Auth::user()->name) }}&background=0D8ABC&color=fff"
-                                class="rounded-circle me-2 shadow-sm" width="35" height="35" alt="User Image">
+                                class="rounded-circle me-2 shadow-sm" width="35" height="35" alt="{{ Auth::user()->name }}" title="Your profile">
                             <span class="d-none d-md-inline fw-semibold text-dark">{{ Auth::user()->name }}</span>
                         </a>
                         <ul class="dropdown-menu dropdown-menu-end shadow border-0 rounded-4 mt-3 p-3"

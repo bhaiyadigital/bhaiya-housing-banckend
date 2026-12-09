@@ -162,7 +162,7 @@
              @if (!empty($heroMobile))
                  <source media="(max-width: 480px)" srcset="{{ str_replace(' ', '%20', $heroMobile) }}">
              @endif
-             <img src="{{ $imgPaths[0] ?? '' }}" alt="{{ $project->title }}" title="{{ $project->title }}" class="absolute inset-0 w-full h-full object-cover" fetchpriority="high" />
+             <img src="{{ $imgPaths[0] ?? '' }}" alt="{{ $project->title }}" title="Photo: {{ $project->title }}" class="absolute inset-0 w-full h-full object-cover" fetchpriority="high" />
          </picture>
          <div class="absolute inset-0 bg-black/50"></div>
          <div class="absolute inset-0 flex items-center px-6 sm:px-10 md:px-20">
@@ -279,7 +279,7 @@
                  <!-- Right: Image -->
                  <div class="hidden md:block md:w-1/3 h-[350px] md:h-[600px] relative scroll-move" data-axis="Y"
                      style="margin-top: -20%;z-index:100">
-                     <img src="{{ $imgPaths[1] ?? '' }}" alt="{{ $project->title }}" title="{{ $project->title }}" loading="lazy" fetchpriority="low"
+                     <img src="{{ $imgPaths[1] ?? '' }}" alt="{{ $project->title }}" title="Photo: {{ $project->title }}" loading="lazy" fetchpriority="low"
                          class="w-full object-cover shadow-2xl" style="height: clamp(500px, 70vh, 800px);"
                          onerror="this.parentElement.style.background='#c0b8b0'; this.style.display='none';" />
                  </div>
@@ -296,7 +296,7 @@
 
                      <!-- Left Image -->
                      <div class="relative w-full md:w-1/2">
-                         <img src="{{ $imgPaths[2] ?? '' }}" alt="{{ $project->title }} - gallery photo 1" title="{{ $project->title }} - gallery photo 1" loading="lazy" fetchpriority="low" class="w-full object-cover shadow-lg"
+                         <img src="{{ $imgPaths[2] ?? '' }}" alt="{{ $project->title }} - gallery photo 1" title="Photo: {{ $project->title }} - gallery photo 1" loading="lazy" fetchpriority="low" class="w-full object-cover shadow-lg"
                              style="height: clamp(220px, 40vw, 500px);"
                              onerror="this.parentElement.style.background='#c0b8b0'; this.style.display='none';" />
 
@@ -313,7 +313,7 @@
 
                      <!-- Right Image -->
                      <div class="relative w-full md:w-1/2">
-                         <img src="{{ $imgPaths[3] ?? '' }}" alt="{{ $project->title }} - gallery photo 2" title="{{ $project->title }} - gallery photo 2" loading="lazy" fetchpriority="low" class="w-full object-cover shadow-lg"
+                         <img src="{{ $imgPaths[3] ?? '' }}" alt="{{ $project->title }} - gallery photo 2" title="Photo: {{ $project->title }} - gallery photo 2" loading="lazy" fetchpriority="low" class="w-full object-cover shadow-lg"
                              style="height: clamp(220px, 40vw, 500px);"
                              onerror="this.parentElement.style.background='#b0b8b8'; this.style.display='none';" />
 
@@ -575,7 +575,7 @@
                  <div class="flex-shrink-0 overflow-hidden cursor-pointer relative group"
                      style="width: clamp(50px, 7vw, 110px); height: 68%; margin-left: -30px; align-self: flex-start;"
                      onclick="galleryGoTo((galleryState.active - 2 + galleryState.total) % galleryState.total)">
-                     <img id="leftImg1" src="{{ $slide(-2) }}" loading="lazy" alt="{{ $project->title }}" title="{{ $project->title }}"
+                     <img id="leftImg1" src="{{ $slide(-2) }}" loading="lazy" alt="{{ $project->title }}" title="Photo: {{ $project->title }}"
                          class="w-full h-full object-cover block transition-all duration-700 group-hover:scale-105"
                          style="filter:brightness(0.5);" />
                  </div>
@@ -584,7 +584,7 @@
                  <div class="flex-shrink-0 overflow-hidden cursor-pointer relative group"
                      style="width: 25%; height: 68%; align-self: flex-start;"
                      onclick="galleryGoTo((galleryState.active - 1 + galleryState.total) % galleryState.total)">
-                     <img id="leftImg2" src="{{ $slide(-1) }}" loading="lazy" alt="{{ $project->title }}" title="{{ $project->title }}"
+                     <img id="leftImg2" src="{{ $slide(-1) }}" loading="lazy" alt="{{ $project->title }}" title="Photo: {{ $project->title }}"
                          class="w-full h-full object-cover block transition-all duration-700 group-hover:scale-105"
                          style="filter:brightness(0.52);" />
                  </div>
@@ -592,7 +592,7 @@
                  <!-- Center (tallest, full height) -->
                  <div class="flex-1 overflow-hidden cursor-pointer relative group"
                      style="height: 100%; align-self: flex-start;" onclick="galleryOpenLightbox(galleryState.active)">
-                     <img id="centerImg" src="{{ $slide(0) }}" loading="lazy" alt="{{ $project->title }}" title="{{ $project->title }}" class="w-full h-full object-cover block"
+                     <img id="centerImg" src="{{ $slide(0) }}" loading="lazy" alt="{{ $project->title }}" title="Photo: {{ $project->title }}" class="w-full h-full object-cover block"
                          style="filter:brightness(1); transition: opacity 0.4s ease, transform 0.55s ease;" />
                      <div
                          class="absolute inset-0 bg-black/0 group-hover:bg-black/20 transition-all duration-500 flex items-center justify-center">
@@ -611,7 +611,7 @@
                  <div class="flex-shrink-0 overflow-hidden cursor-pointer relative group"
                      style="width: clamp(70px, 11vw, 170px); height: 52%; align-self: flex-start;"
                      onclick="galleryGoTo((galleryState.active + 1) % galleryState.total)">
-                     <img id="rightImg1" src="{{ $slide(1) }}" loading="lazy" alt="{{ $project->title }}" title="{{ $project->title }}"
+                     <img id="rightImg1" src="{{ $slide(1) }}" loading="lazy" alt="{{ $project->title }}" title="Photo: {{ $project->title }}"
                          class="w-full h-full object-cover block transition-all duration-700 group-hover:scale-105"
                          style="filter:brightness(0.52);" />
                  </div>
@@ -620,7 +620,7 @@
                  <div class="flex-shrink-0 overflow-hidden cursor-pointer relative group"
                      style="width: clamp(50px, 7vw, 110px); height: 52%; margin-right: -30px; align-self: flex-start;"
                      onclick="galleryGoTo((galleryState.active + 2) % galleryState.total)">
-                     <img id="rightImg2" src="{{ $slide(2) }}" loading="lazy" alt="{{ $project->title }}" title="{{ $project->title }}"
+                     <img id="rightImg2" src="{{ $slide(2) }}" loading="lazy" alt="{{ $project->title }}" title="Photo: {{ $project->title }}"
                          class="w-full h-full object-cover block transition-all duration-700 group-hover:scale-105"
                          style="filter:brightness(0.5);" />
                  </div>
@@ -717,7 +717,7 @@
              </button>
 
              <div class="w-full h-full flex items-center justify-center px-16 overflow-hidden">
-                 <img id="lightboxImg" src="{{ $sliderImages[0] ?? asset('images/event.webp') }}" loading="lazy" alt="{{ $project->title }}" title="{{ $project->title }}"
+                 <img id="lightboxImg" src="{{ $sliderImages[0] ?? asset('images/event.webp') }}" loading="lazy" alt="{{ $project->title }}" title="Photo: {{ $project->title }}"
                      style="max-width:88vw; max-height:84vh; object-fit:contain; transform:scale(1); transition:transform 0.3s ease; transform-origin:center center; cursor:zoom-in;" />
              </div>
 

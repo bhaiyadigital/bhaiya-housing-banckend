@@ -191,7 +191,7 @@
         <!-- Logo -->
         <div class="mb-8">
           <img src="{{ $setting?->img_path ? asset($setting->img_path) : '' }}"
-            alt="{{ $setting?->title ?? 'Bhaiya Housing' }}" title="{{ $setting?->title ?? 'Bhaiya Housing' }}" class="w-[180px]"
+            alt="{{ $setting?->title ?? 'Bhaiya Housing' }}" title="Go to homepage" class="w-[180px]"
             onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
           <span class="hidden text-white text-2xl font-semibold tracking-widest">
             {{ strtoupper($setting?->title ?? 'BHAIYA HOUSING') }}

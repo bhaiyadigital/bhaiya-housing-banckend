@@ -258,7 +258,7 @@
                             </div>
                             @if ($content->img_path)
                                 <div class="mb-2 d-flex align-items-center gap-3 p-2 border rounded bg-light" style="max-width: fit-content;">
-                                    <img src="{{ asset($content->img_path) }}" id="thumbCurrent"
+                                    <img src="{{ asset($content->img_path) }}" alt="Current image" title="Currently saved image" id="thumbCurrent"
                                         style="height:80px; border-radius:4px; border:1px solid #dee2e6;"
                                         onload="displayImageDimensions(this, 'thumbCurrentDim')">
                                     <div>
@@ -526,7 +526,7 @@
                 img.onload = function() {
                     preview.innerHTML = `
                         <div class="card p-2 border shadow-sm position-relative" style="max-width: 220px; background: #fff;">
-                            <img src="${e.target.result}" style="width: 100%; height: 110px; object-fit: cover; border-radius: 4px;" class="border">
+                            <img src="${e.target.result}" alt="Image preview" title="Preview of the selected file" style="width: 100%; height: 110px; object-fit: cover; border-radius: 4px;" class="border">
                             <div class="mt-2 text-center">
                                 <span class="badge bg-primary text-white p-1 px-2 mb-1 d-inline-block" style="font-size: 11px;">
                                     <i class="bi bi-arrows-fullscreen me-1"></i>New: ${this.naturalWidth} × ${this.naturalHeight} px
@@ -562,6 +562,7 @@
 
             const img = document.createElement('img');
             img.src = URL.createObjectURL(input.files[0]);
+            img.alt = img.title = 'Image preview';
             img.style.cssText = 'height:80px; width:100px; object-fit:cover; border-radius:4px; border:1px solid #dee2e6;';
 
             const btn = document.createElement('button');

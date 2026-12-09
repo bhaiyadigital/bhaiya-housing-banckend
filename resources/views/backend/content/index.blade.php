@@ -170,7 +170,7 @@
                                     @if ($isProject)
                                         <td>
                                             @if ($item->img_path)
-                                                <img class="cl-thumb" src="{{ asset($item->img_path) }}" alt="" loading="lazy">
+                                                <img class="cl-thumb" src="{{ asset($item->img_path) }}" alt="{{ $item->title ?? 'Content image' }}" title="Photo: {{ $item->title ?? 'Content image' }}" loading="lazy">
                                             @else
                                                 <div class="cl-thumb d-flex align-items-center justify-content-center text-muted"><i class="bi bi-image"></i></div>
                                             @endif
@@ -211,7 +211,7 @@
                                             @if ($field == 'img_path')
                                                 <td>
                                                     @if ($item->$field)
-                                                        <img class="cl-thumb" src="{{ asset('/') }}{{ $item->$field }}" alt="" loading="lazy">
+                                                        <img class="cl-thumb" src="{{ asset('/') }}{{ $item->$field }}" alt="{{ $item->title ?? 'Content image' }}" title="Photo: {{ $item->title ?? 'Content image' }}" loading="lazy">
                                                     @else
                                                         <span class="text-muted">—</span>
                                                     @endif

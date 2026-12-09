@@ -392,7 +392,7 @@
                 img.onload = function() {
                     preview.innerHTML = `
                         <div class="card p-2 border shadow-sm position-relative" style="max-width: 220px; background: #fff;">
-                            <img src="${e.target.result}" style="width: 100%; height: 110px; object-fit: cover; border-radius: 4px;" class="border">
+                            <img src="${e.target.result}" alt="Image preview" title="Preview of the selected file" style="width: 100%; height: 110px; object-fit: cover; border-radius: 4px;" class="border">
                             <div class="mt-2 text-center">
                                 <span class="badge bg-primary text-white p-1 px-2 mb-1 d-inline-block" style="font-size: 11px;">
                                     <i class="bi bi-arrows-fullscreen me-1"></i>${this.naturalWidth} × ${this.naturalHeight} px
