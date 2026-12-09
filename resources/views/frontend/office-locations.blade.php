@@ -94,7 +94,7 @@
                                     </div>
 
                                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 pl-6 text-sm">
-                                        @php($officePhone = $office->short ?: ($setting->extra ?? null))
+                                        @php $officePhone = $office->short ?: ($setting->extra ?? null); @endphp
                                         @if ($officePhone)
                                             <div>
                                                 <span class="block text-[11px] text-gray-400 font-medium">Phone</span>
@@ -132,7 +132,7 @@
                                             </div>
                                         @endif
 
-                                        @php($officeEmail = $office->body_3 ?: ($setting->short ?? null))
+                                        @php $officeEmail = $office->body_3 ?: ($setting->short ?? null); @endphp
                                         @if ($officeEmail)
                                             <div>
                                                 <span class="block text-[11px] text-gray-400 font-medium">Email</span>
