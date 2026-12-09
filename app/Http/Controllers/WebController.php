@@ -539,6 +539,23 @@ class WebController extends Controller
         return view('frontend.office-locations', compact('contactHero', 'offices', 'cities'));
     }
 
+    public function officeLocationShow(string $slug)
+    {
+        $office = \App\Models\Content::where('type', 'office_location')
+            ->where('status', 1)
+            ->get()
+            ->first(fn ($office) => \Illuminate\Support\Str::slug($office->title) === $slug);
+
+        abort_if(!$office, 404);
+
+        $contactHero = \App\Models\Content::where('type', 'hero')
+            ->where('name', 'contact')
+            ->where('status', 1)
+            ->first();
+
+        return view('frontend.office-location', compact('contactHero', 'office'));
+    }
+
     public function customerContactStore(Request $request)
     {
         $validator = Validator::make($request->all(), [
