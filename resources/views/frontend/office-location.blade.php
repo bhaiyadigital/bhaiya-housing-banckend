@@ -61,7 +61,7 @@
                         $officePhone = $office->short ?: ($setting->extra ?? null);
                         $officeEmail = $office->body_3 ?: ($setting->short ?? null);
                     @endphp
-                    @if ($officePhone || $office->body || $office->body_2 || $officeEmail)
+                    @if ($officePhone || $officeEmail)
                         <div class="mb-5">
                             <div class="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-gray-900 mb-2">
                                 <svg class="w-4 h-4 text-[#152018]" viewBox="0 0 24 24" fill="currentColor">
@@ -72,30 +72,8 @@
                             <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 pl-6 text-sm">
                                 @if ($officePhone)
                                     <div>
-                                        <span class="block text-[11px] text-gray-400 font-medium">Primary Phone</span>
+                                        <span class="block text-[11px] text-gray-400 font-medium">Phone</span>
                                         <a href="tel:{{ preg_replace('/[^0-9+]/', '', $officePhone) }}" class="font-medium text-gray-800 hover:text-[#C0A46F] transition-colors">{{ $officePhone }}</a>
-                                    </div>
-                                @endif
-                                @if ($office->body)
-                                    <div>
-                                        <span class="block text-[11px] text-gray-400 font-medium">Alternative Phone</span>
-                                        <a href="tel:{{ preg_replace('/[^0-9+]/', '', $office->body) }}" class="font-medium text-gray-800 hover:text-[#C0A46F] transition-colors">{{ $office->body }}</a>
-                                    </div>
-                                @endif
-                                @if ($office->body_2)
-                                    @php
-                                        $waRaw = preg_replace('/[^0-9]/', '', $office->body_2);
-                                        if (str_starts_with($waRaw, '0')) {
-                                            $waNum = '880' . substr($waRaw, 1);
-                                        } elseif (!str_starts_with($waRaw, '880')) {
-                                            $waNum = '880' . $waRaw;
-                                        } else {
-                                            $waNum = $waRaw;
-                                        }
-                                    @endphp
-                                    <div>
-                                        <span class="block text-[11px] text-gray-400 font-medium">WhatsApp</span>
-                                        <a href="https://wa.me/{{ $waNum }}" target="_blank" rel="noopener" class="font-medium text-emerald-600 hover:underline">{{ $office->body_2 }}</a>
                                     </div>
                                 @endif
                                 @if ($officeEmail)
