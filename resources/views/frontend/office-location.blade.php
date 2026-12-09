@@ -52,7 +52,7 @@
                             </div>
                             <p class="text-sm text-gray-600 leading-relaxed pl-6">
                                 <a href="https://www.google.com/maps/search/?api=1&query={{ urlencode(strip_tags($office->location)) }}"
-                                    target="_blank" rel="noopener" class="hover:text-[#C0A46F] transition-colors">{!! nl2br(e($office->location)) !!}</a>
+                                    target="_blank" rel="noopener" class="text-inherit no-underline">{!! nl2br(e($office->location)) !!}</a>
                             </p>
                         </div>
                     @endif
@@ -66,12 +66,12 @@
                         <div class="mb-4">
                             @if ($officePhone)
                                 <p class="text-sm text-gray-600 leading-relaxed pl-6">
-                                    <a href="tel:{{ preg_replace('/[^0-9+]/', '', $officePhone) }}" class="hover:text-[#C0A46F] transition-colors">{{ $officePhone }}</a>
+                                    <a href="tel:{{ preg_replace('/[^0-9+]/', '', $officePhone) }}" class="text-inherit no-underline">{{ $officePhone }}</a>
                                 </p>
                             @endif
                             @if ($officeEmail)
                                 <p class="text-sm text-gray-600 leading-relaxed pl-6">
-                                    <a href="mailto:{{ $officeEmail }}" class="hover:text-[#C0A46F] transition-colors">{{ $officeEmail }}</a>
+                                    <a href="mailto:{{ $officeEmail }}" class="text-inherit no-underline">{{ $officeEmail }}</a>
                                 </p>
                             @endif
                         </div>

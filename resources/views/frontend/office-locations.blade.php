@@ -57,9 +57,9 @@
                             <div class="flex items-start justify-between gap-3 mb-4 pb-3 border-b border-gray-100">
                                 <div>
                                     <h3 class="text-lg md:text-xl font-bold text-gray-900 leading-snug">
-                                        <a href="{{ route('office.locations.show', \Illuminate\Support\Str::slug($office->title)) }}"
-                                            class="hover:text-[#C0A46F] transition-colors">{{ $office->title }}</a>
+                                        <a href="{{ route('office.locations.show', \Illuminate\Support\Str::slug($office->title)) }}" class="text-inherit no-underline">{{ $office->title }}</a>
                                     </h3>
+                                 
                                 </div>
                                 <a href="{{ route('office.locations.show', \Illuminate\Support\Str::slug($office->title)) }}"
                                     aria-label="View {{ $office->title }} details" title="View {{ $office->title }} details"
@@ -78,29 +78,88 @@
                                         <span>Address</span>
                                     </div>
                                     <p class="text-sm text-gray-600 leading-relaxed pl-6">
-                                        <a href="https://www.google.com/maps/search/?api=1&query={{ urlencode(strip_tags($office->location)) }}"
-                                            target="_blank" rel="noopener" class="hover:text-[#C0A46F] transition-colors">{!! nl2br(e($office->location)) !!}</a>
+                                        <a href="https://www.google.com/maps/search/?api=1&query={{ urlencode(strip_tags($office->location)) }}" target="_blank" rel="noopener" class="text-inherit no-underline">{!! nl2br(e($office->location)) !!}</a>
                                     </p>
                                 </div>
                             @endif
 
-                            {{-- Phone & Email after address --}}
+                            {{-- Phone & Email after address (site fallback when office fields are empty) --}}
                             @php
-                                $officePhone = $office->short ?: ($setting->extra ?? null);
-                                $officeEmail = $office->body_3 ?: ($setting->short ?? null);
+                                $officePhone = $office->short ? null : ($setting->extra ?? null);
+                                $officeEmail = $office->body_3 ? null : ($setting->short ?? null);
                             @endphp
                             @if ($officePhone || $officeEmail)
                                 <div class="mb-4">
                                     @if ($officePhone)
                                         <p class="text-sm text-gray-600 leading-relaxed pl-6">
-                                            <a href="tel:{{ preg_replace('/[^0-9+]/', '', $officePhone) }}" class="hover:text-[#C0A46F] transition-colors">{{ $officePhone }}</a>
+                                            <a href="tel:{{ preg_replace('/[^0-9+]/', '', $officePhone) }}" class="text-inherit no-underline">{{ $officePhone }}</a>
                                         </p>
                                     @endif
                                     @if ($officeEmail)
                                         <p class="text-sm text-gray-600 leading-relaxed pl-6">
-                                            <a href="mailto:{{ $officeEmail }}" class="hover:text-[#C0A46F] transition-colors">{{ $officeEmail }}</a>
+                                            <a href="mailto:{{ $officeEmail }}" class="text-inherit no-underline">{{ $officeEmail }}</a>
                                         </p>
                                     @endif
+                                </div>
+                            @endif
+
+                            {{-- Phone & Contact Info --}}
+                            @if ($office->short || $office->body || $office->body_2 || $office->body_3)
+                                <div class="mb-5">
+                                    <div class="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-gray-900 mb-2">
+                                        <svg class="w-4 h-4 text-[#152018]" viewBox="0 0 24 24" fill="currentColor">
+                                            <path d="M6.62 10.79a15.053 15.053 0 006.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/>
+                                        </svg>
+                                        <span>Contact Details</span>
+                                    </div>
+
+                                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 pl-6 text-sm">
+                                        @if ($office->short)
+                                            <div>
+                                                <span class="block text-[11px] text-gray-400 font-medium">Primary Phone</span>
+                                                <a href="tel:{{ preg_replace('/[^0-9+]/', '', $office->short) }}" class="font-medium text-gray-800 hover:text-[#C0A46F] transition-colors">
+                                                    {{ $office->short }}
+                                                </a>
+                                            </div>
+                                        @endif
+
+                                        @if ($office->body)
+                                            <div>
+                                                <span class="block text-[11px] text-gray-400 font-medium">Alternative Phone</span>
+                                                <a href="tel:{{ preg_replace('/[^0-9+]/', '', $office->body) }}" class="font-medium text-gray-800 hover:text-[#C0A46F] transition-colors">
+                                                    {{ $office->body }}
+                                                </a>
+                                            </div>
+                                        @endif
+
+                                        @if ($office->body_2)
+                                            @php
+                                                $waRaw = preg_replace('/[^0-9]/', '', $office->body_2);
+                                                if (str_starts_with($waRaw, '0')) {
+                                                    $waNum = '880' . substr($waRaw, 1);
+                                                } elseif (!str_starts_with($waRaw, '880')) {
+                                                    $waNum = '880' . $waRaw;
+                                                } else {
+                                                    $waNum = $waRaw;
+                                                }
+                                            @endphp
+                                            <div>
+                                                <span class="block text-[11px] text-gray-400 font-medium">WhatsApp</span>
+                                                <a href="https://wa.me/{{ $waNum }}" target="_blank" rel="noopener" class="font-medium text-emerald-600 hover:underline">
+                                                    {{ $office->body_2 }}
+                                                </a>
+                                            </div>
+                                        @endif
+
+                                        @if ($office->body_3)
+                                            <div>
+                                                <span class="block text-[11px] text-gray-400 font-medium">Email</span>
+                                                <a href="mailto:{{ $office->body_3 }}" class="font-medium text-gray-800 hover:text-[#C0A46F] transition-colors truncate block" title="{{ $office->body_3 }}">
+                                                    {{ $office->body_3 }}
+                                                </a>
+                                            </div>
+                                        @endif
+                                    </div>
                                 </div>
                             @endif
                         </div>
