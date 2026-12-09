@@ -33,42 +33,15 @@
 
         <div class="relative z-10 container mx-auto px-6 sm:px-10 md:px-16 lg:px-[100px]">
 
-            {{-- Header Row: Title & Search Filter --}}
+            {{-- Header Row: Title & Share --}}
             <div class="bg-white rounded-xl shadow-sm p-5 md:p-6 mb-10 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 border border-gray-100">
                 <div>
                     <h2 class="text-xl md:text-2xl font-bold text-gray-900 tracking-tight" style="font-family:'Jost',sans-serif;">
-                Our Office Location
+                        Our Office Locations
                     </h2>
                     <p class="text-sm text-gray-500 mt-0.5">Find the nearest branch or office in your city</p>
                 </div>
-
-                <div class="flex items-center gap-3 w-full sm:w-auto">
-                    {{-- City Filter --}}
-                    @if(isset($cities) && $cities->count() > 0)
-                        <div class="relative w-full sm:w-48">
-                            <select id="cityFilter" onchange="filterBranch()"
-                                class="w-full text-sm bg-gray-50 border border-gray-200 text-gray-700 py-2.5 px-3.5 pr-8 rounded-lg outline-none focus:border-[#C0A46F] focus:bg-white transition-colors">
-                                <option value="">All Cities</option>
-                                @foreach($cities as $city)
-                                    <option value="{{ strtolower($city) }}">{{ ucfirst(strtolower($city)) }}</option>
-                                @endforeach
-                            </select>
-                        </div>
-                    @endif
-
-                    {{-- Search Input with Icon --}}
-                    <div class="relative w-full sm:w-64">
-                        <input type="text" id="branchSearch" onkeyup="filterBranch()"
-                            placeholder="What's Your City / Branch?"
-                            class="w-full text-sm bg-gray-50 border border-gray-200 text-gray-800 placeholder-gray-400 py-2.5 pl-3.5 pr-10 rounded-lg outline-none focus:border-[#C0A46F] focus:bg-white transition-colors" />
-                        <div class="absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none text-gray-400">
-                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                <circle cx="11" cy="11" r="8"></circle>
-                                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
-                            </svg>
-                        </div>
-                    </div>
-                </div>
+                @include('partials.share-buttons', ['shareTitle' => 'Our Office Locations - ' . ($setting->title ?? 'Bhaiya Housing')])
             </div>
 
             {{-- Branch Cards Grid --}}
@@ -83,10 +56,15 @@
                             <div class="flex items-start justify-between gap-3 mb-4 pb-3 border-b border-gray-100">
                                 <div>
                                     <h3 class="text-lg md:text-xl font-bold text-gray-900 leading-snug">
-                                        {{ $office->title }}
+                                        <a href="{{ route('office.locations.show', \Illuminate\Support\Str::slug($office->title)) }}"
+                                            class="hover:text-[#C0A46F] transition-colors">{{ $office->title }}</a>
                                     </h3>
-                                 
                                 </div>
+                                <a href="{{ route('office.locations.show', \Illuminate\Support\Str::slug($office->title)) }}"
+                                    aria-label="View {{ $office->title }} details" title="View {{ $office->title }} details"
+                                    class="shrink-0 w-9 h-9 flex items-center justify-center rounded-full border border-gray-200 text-gray-500 hover:bg-[#C0A46F] hover:border-[#C0A46F] hover:text-white transition-colors">
+                                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg>
+                                </a>
                             </div>
 
                             {{-- Address --}}
@@ -99,13 +77,14 @@
                                         <span>Address</span>
                                     </div>
                                     <p class="text-sm text-gray-600 leading-relaxed pl-6">
-                                        {!! nl2br(e($office->location)) !!}
+                                        <a href="https://www.google.com/maps/search/?api=1&query={{ urlencode(strip_tags($office->location)) }}"
+                                            target="_blank" rel="noopener" class="hover:text-[#C0A46F] transition-colors">{!! nl2br(e($office->location)) !!}</a>
                                     </p>
                                 </div>
                             @endif
 
                             {{-- Phone & Contact Info --}}
-                            @if ($office->short || $office->body || $office->body_2 || $office->body_3)
+                            @if ($office->short || $office->body || $office->body_2 || $office->body_3 || $setting?->extra || $setting?->short)
                                 <div class="mb-5">
                                     <div class="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-gray-900 mb-2">
                                         <svg class="w-4 h-4 text-[#152018]" viewBox="0 0 24 24" fill="currentColor">
@@ -115,11 +94,12 @@
                                     </div>
 
                                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 pl-6 text-sm">
-                                        @if ($office->short)
+                                        @php($officePhone = $office->short ?: ($setting->extra ?? null))
+                                        @if ($officePhone)
                                             <div>
-                                                <span class="block text-[11px] text-gray-400 font-medium">Primary Phone</span>
-                                                <a href="tel:{{ preg_replace('/[^0-9+]/', '', $office->short) }}" class="font-medium text-gray-800 hover:text-[#C0A46F] transition-colors">
-                                                    {{ $office->short }}
+                                                <span class="block text-[11px] text-gray-400 font-medium">Phone</span>
+                                                <a href="tel:{{ preg_replace('/[^0-9+]/', '', $officePhone) }}" class="font-medium text-gray-800 hover:text-[#C0A46F] transition-colors">
+                                                    {{ $officePhone }}
                                                 </a>
                                             </div>
                                         @endif
@@ -152,11 +132,12 @@
                                             </div>
                                         @endif
 
-                                        @if ($office->body_3)
+                                        @php($officeEmail = $office->body_3 ?: ($setting->short ?? null))
+                                        @if ($officeEmail)
                                             <div>
                                                 <span class="block text-[11px] text-gray-400 font-medium">Email</span>
-                                                <a href="mailto:{{ $office->body_3 }}" class="font-medium text-gray-800 hover:text-[#C0A46F] transition-colors truncate block" title="{{ $office->body_3 }}">
-                                                    {{ $office->body_3 }}
+                                                <a href="mailto:{{ $officeEmail }}" class="font-medium text-gray-800 hover:text-[#C0A46F] transition-colors truncate block" title="{{ $officeEmail }}">
+                                                    {{ $officeEmail }}
                                                 </a>
                                             </div>
                                         @endif
@@ -212,49 +193,6 @@
                 @endforelse
             </div>
 
-            {{-- Empty search result notification --}}
-            <div id="noMatchMessage" class="hidden py-16 text-center bg-white rounded-xl border border-gray-100 mt-4">
-                <p class="text-base font-medium text-gray-700">No branch locations match your search criteria.</p>
-                <p class="text-xs text-gray-400 mt-1">Try clearing the search or choosing another city.</p>
-            </div>
-
-        </div>
-    </section>
+            </section>
 
 @endsection
-
-@push('scripts')
-    <script>
-        function filterBranch() {
-            const searchVal = (document.getElementById('branchSearch')?.value || '').toLowerCase().trim();
-            const cityVal = (document.getElementById('cityFilter')?.value || '').toLowerCase().trim();
-            const cards = document.querySelectorAll('.branch-card');
-            let visibleCount = 0;
-
-            cards.forEach(card => {
-                const cardCity = card.getAttribute('data-city') || '';
-                const cardSearch = card.getAttribute('data-search') || '';
-
-                const matchesCity = !cityVal || cardCity.includes(cityVal);
-                const matchesSearch = !searchVal || cardSearch.includes(searchVal);
-
-                if (matchesCity && matchesSearch) {
-                    card.style.display = 'flex';
-                    visibleCount++;
-                } else {
-                    card.style.display = 'none';
-                }
-            });
-
-            const noMatch = document.getElementById('noMatchMessage');
-            if (noMatch) {
-                if (visibleCount === 0 && cards.length > 0) {
-                    noMatch.classList.remove('hidden');
-                } else {
-                    noMatch.classList.add('hidden');
-                }
-            }
-        }
-    </script>
-@endpush
-
