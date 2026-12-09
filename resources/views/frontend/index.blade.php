@@ -148,7 +148,7 @@
                     class="mt-10 pl-8 sm:pl-12 md:pl-16 pb-[6vh] pr-4 sm:pr-6 md:pr-[40px] md:mt-28 max-w-[90%] sm:max-w-[70%] md:max-w-[60%] opacity-0 animate-[fadeUp_0.8s_0.55s_ease_forwards]">
 
                     <p
-                        class="text-white text-sm sm:text-base md:text-[1vw] font-normal tracking-normal md:tracking-[-1px] leading-relaxed">
+                        class="text-white text-base md:text-lg font-normal tracking-normal leading-relaxed">
                         {{ $hero->short ?? 'Immerse yourself in the artistry...' }}
                     </p>
 
@@ -156,12 +156,15 @@
             </div>
         </div>
 
-        {{-- Scroll indicator --}}
-        <div class="absolute bottom-10 left-4 md:left-16 z-20 animate-bounce">
+        {{-- Scroll indicator (centred so the floating call/chat buttons
+             bottom-left never cover its chevron) --}}
+        <div class="absolute bottom-10 left-1/2 -translate-x-1/2 z-20 animate-bounce">
             <div
-                class="w-12 h-12 md:w-14 md:h-14 rounded-full border border-white/30 hover:border-white/60 flex items-center justify-center transition-colors cursor-pointer">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"
-                    stroke-opacity="0.7">
+                class="w-12 h-12 md:w-14 md:h-14 rounded-full border border-white/50 hover:border-white/80 bg-black/20 flex items-center justify-center transition-colors cursor-pointer"
+                onclick="window.scrollBy({ top: window.innerHeight, behavior: 'smooth' })"
+                role="button" aria-label="Scroll down">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5"
+                    stroke-linecap="round" stroke-linejoin="round">
                     <polyline points="6 9 12 15 18 9"></polyline>
                 </svg>
             </div>

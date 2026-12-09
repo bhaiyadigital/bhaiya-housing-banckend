@@ -100,6 +100,26 @@
                     class="flex flex-col items-center gap-2 transform transition-all duration-500 opacity-0 translate-y-6 pointer-events-none"
                     aria-hidden="true">
 
+                    @php
+                        // DB-stored icon HTML ($social->short) renders invisible for
+                        // some platforms (same issue fixed in footer) — use known
+                        // white SVGs by platform name, DB icon only as fallback.
+                        $chatSocialIcons = [
+                            'facebook' => '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/></svg>',
+                            'instagram' => '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>',
+                            'youtube' => '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M22.54 6.42a2.78 2.78 0 00-1.95-1.96C18.88 4 12 4 12 4s-6.88 0-8.59.46a2.78 2.78 0 00-1.95 1.96A29 29 0 001 12a29 29 0 00.46 5.58 2.78 2.78 0 001.95 1.96C5.12 20 12 20 12 20s6.88 0 8.59-.46a2.78 2.78 0 001.95-1.96A29 29 0 0023 12a29 29 0 00-.46-5.58z"/><polygon points="9.75 15.02 15.5 12 9.75 8.98" fill="#0f2018"/></svg>',
+                            'whatsapp' => '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 2C6.48 2 2 6.48 2 12c0 1.85.5 3.57 1.37 5.06L2 22l4.94-1.37A9.96 9.96 0 0012 22c5.52 0 10-4.48 10-10S17.52 2 12 2z"/><path d="M17 15.17c0 .18-.04.37-.13.55-.12.23-.28.44-.5.62-.32.27-.67.4-1.04.4-.51 0-1.06-.12-1.63-.37a12.1 12.1 0 01-1.72-.99 12.6 12.6 0 01-3.04-3.04c-.42-.57-.75-1.14-.99-1.72-.25-.57-.37-1.12-.37-1.63 0-.36.13-.71.4-1.04.27-.32.58-.48.92-.48.13 0 .26.03.38.08.13.06.24.15.33.28l1.16 1.64c.09.13.15.24.19.35.04.1.07.2.07.3 0 .12-.04.24-.11.36-.07.12-.16.24-.28.36l-.38.4c-.06.06-.08.12-.08.2 0 .08.02.15.05.22.09.17.25.39.47.64.39.45.81.87 1.26 1.26.25.22.47.37.64.46.07.03.14.05.22.05.09 0 .15-.03.21-.09l.38-.38c.13-.13.25-.22.36-.28.12-.07.23-.1.36-.1.1 0 .2.02.31.07l1.66 1.18c.13.09.22.2.28.32.05.12.08.25.08.38z"/></svg>',
+                            'linkedin' => '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>',
+                            'messenger' => '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.36 2 2 6.13 2 11.7c0 2.91 1.19 5.44 3.14 7.17V22l3.22-1.77c1.1.3 2.32.47 3.64.47 5.64 0 10-4.13 10-9.7S17.64 2 12 2zm1.19 12.53l-2.55-2.72-4.98 2.72 5.48-5.81 2.61 2.72 4.92-2.72-5.48 5.81z"/></svg>',
+                        ];
+                        $chatSocialIcon = function ($social) use ($chatSocialIcons) {
+                            $key = strtolower(trim($social->title ?? $social->name ?? ''));
+                            foreach ($chatSocialIcons as $name => $svg) {
+                                if (str_contains($key, $name)) return $svg;
+                            }
+                            return $social->short;
+                        };
+                    @endphp
                     @foreach($socials as $social)
                     <a href="{{ $social->url }}"
                         target="_blank"
@@ -107,9 +127,9 @@
                         aria-label="Visit Bhaiya Housing on {{ $social->title }}"
                         title="Visit Bhaiya Housing on {{ $social->title }}"
                         tabindex="-1">
-                        <div class="w-12 h-12 flex items-center justify-center rounded-full shadow-lg cursor-pointer transition-colors duration-300 hover:opacity-80"
+                        <div class="w-12 h-12 flex items-center justify-center rounded-full shadow-lg cursor-pointer transition-colors duration-300 hover:opacity-80 text-white [&_svg]:w-[22px] [&_svg]:h-[22px] [&_svg]:block"
                             style="background:{{ ($social->extra && !str_starts_with(trim($social->extra), '{')) ? $social->extra : '#1a73e8' }};">
-                            {!! $social->short !!}
+                            {!! $chatSocialIcon($social) !!}
                         </div>
                     </a>
                     @endforeach
