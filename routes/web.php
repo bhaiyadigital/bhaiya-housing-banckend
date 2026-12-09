@@ -9,6 +9,7 @@ use App\Http\Controllers\JobApplicationController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\ContentController;
 use App\Http\Controllers\HomeController;
+use App\Http\Controllers\NewsletterController;
 use App\Http\Controllers\WebController;
 use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\Auth;
@@ -82,6 +83,7 @@ Route::get('/office-locations',        [WebController::class, 'officeLocations']
 Route::post('/customer-contact/store', [WebController::class, 'customerContactStore'])->name('contact.store')->middleware(\App\Http\Middleware\CheckBlockedIp::class);
 Route::post('/contact-inquiry', [WebController::class, 'contactInquiry'])->name('contact.inquiry')->middleware(\App\Http\Middleware\CheckBlockedIp::class);
 Route::get('/landowner-contact',        [WebController::class, 'landowner'])->name('landowner');
+Route::post('/newsletter/subscribe', [NewsletterController::class, 'subscribe'])->name('newsletter.subscribe');
 Route::post('/landowner-contact/store', [WebController::class, 'landownerStore'])->name('landowner.store')->middleware(\App\Http\Middleware\CheckBlockedIp::class);
 Route::get('/concerns', [WebController::class, 'concerns'])->name('concerns');
 Route::get('/news/{slug}',   [WebController::class, 'show'])->name('news.show');
