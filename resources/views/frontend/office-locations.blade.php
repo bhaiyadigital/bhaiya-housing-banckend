@@ -37,7 +37,7 @@
             <div class="bg-white rounded-xl shadow-sm p-5 md:p-6 mb-10 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 border border-gray-100">
                 <div>
                     <h2 class="text-xl md:text-2xl font-bold text-gray-900 tracking-tight" style="font-family:'Jost',sans-serif;">
-                        Our Office Locations
+                Our Office Locations
                     </h2>
                     <p class="text-sm text-gray-500 mt-0.5">Find the nearest branch or office in your city</p>
                 </div>
@@ -84,39 +84,23 @@
                                 </div>
                             @endif
 
-                            {{-- Phone & Contact Info (original design) --}}
+                            {{-- Phone & Email after address --}}
                             @php
                                 $officePhone = $office->short ?: ($setting->extra ?? null);
                                 $officeEmail = $office->body_3 ?: ($setting->short ?? null);
                             @endphp
                             @if ($officePhone || $officeEmail)
-                                <div class="mb-5">
-                                    <div class="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-gray-900 mb-2">
-                                        <svg class="w-4 h-4 text-[#152018]" viewBox="0 0 24 24" fill="currentColor">
-                                            <path d="M6.62 10.79a15.053 15.053 0 006.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/>
-                                        </svg>
-                                        <span>Contact Details</span>
-                                    </div>
-
-                                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 pl-6 text-sm">
-                                        @if ($officePhone)
-                                            <div>
-                                                <span class="block text-[11px] text-gray-400 font-medium">Phone</span>
-                                                <a href="tel:{{ preg_replace('/[^0-9+]/', '', $officePhone) }}" class="font-medium text-gray-800 hover:text-[#C0A46F] transition-colors">
-                                                    {{ $officePhone }}
-                                                </a>
-                                            </div>
-                                        @endif
-
-                                        @if ($officeEmail)
-                                            <div>
-                                                <span class="block text-[11px] text-gray-400 font-medium">Email</span>
-                                                <a href="mailto:{{ $officeEmail }}" class="font-medium text-gray-800 hover:text-[#C0A46F] transition-colors truncate block" title="{{ $officeEmail }}">
-                                                    {{ $officeEmail }}
-                                                </a>
-                                            </div>
-                                        @endif
-                                    </div>
+                                <div class="mb-4">
+                                    @if ($officePhone)
+                                        <p class="text-sm text-gray-600 leading-relaxed pl-6">
+                                            <a href="tel:{{ preg_replace('/[^0-9+]/', '', $officePhone) }}" class="hover:text-[#C0A46F] transition-colors">{{ $officePhone }}</a>
+                                        </p>
+                                    @endif
+                                    @if ($officeEmail)
+                                        <p class="text-sm text-gray-600 leading-relaxed pl-6">
+                                            <a href="mailto:{{ $officeEmail }}" class="hover:text-[#C0A46F] transition-colors">{{ $officeEmail }}</a>
+                                        </p>
+                                    @endif
                                 </div>
                             @endif
                         </div>
