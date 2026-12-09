@@ -2,10 +2,11 @@
 @section('meta')
     @include('partials.meta', [
         'pageKey' => 'pages',
-        'title' => $page->meta_title ?? $page->title,
-        'description' => $page->meta_description,
+        'title' => \App\Support\Seo::title($page),
+        'description' => \App\Support\Seo::firstText($page->meta_description, $page->body),
+        'crumb' => $page->title,
         'keywords' => $page->meta_keywords,
-        'image' => asset($page->img_path),
+        'image' => $page->img_path ? asset($page->img_path) : null,
     ])
 @endsection
 
@@ -42,10 +43,21 @@
 
 
     <!-- DETAIL CONTENT -->
-    <section class="relative z-10 w-full py-16 md:py-24 bg-white overflow-hidden">
+    <section class="relative z-10 w-full pt-10 md:pt-12 pb-16 md:pb-20 bg-white overflow-hidden">
         <div class="container mx-auto px-4 sm:px-6 lg:px-14">
 
             <div class="max-w-4xl mx-auto">
+                {{-- Editor content: tighter gaps between paragraphs, list items and headings --}}
+                <style>
+                    .page-body > :first-child { margin-top: 0; }
+                    .page-body p { margin: 0 0 0.9em; }
+                    .page-body h2 { margin: 1.6em 0 0.6em; line-height: 1.3; }
+                    .page-body h3 { margin: 1.3em 0 0.5em; line-height: 1.3; }
+                    .page-body ul, .page-body ol { margin: 0 0 1em; padding-left: 1.4em; }
+                    .page-body li { margin: 0.2em 0; }
+                    .page-body li > p { margin: 0; }
+                    .page-body p:empty, .page-body p:has(> br:only-child) { display: none; }
+                </style>
                 <div class="prose prose-sm md:prose-base max-w-none page-body text-gray-800 leading-relaxed">
                     {!! $page->body !!}
                 </div>

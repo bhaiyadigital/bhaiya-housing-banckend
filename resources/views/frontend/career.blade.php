@@ -1,7 +1,7 @@
 @extends('layouts.front')
 
 @section('meta')
-    @include('partials.meta', ['pageKey' => 'career'])
+    @include('partials.meta', ['pageKey' => 'career', 'record' => $careerOverview, 'schemas' => [\App\Support\Seo::itemList($jobPositions->map(fn($j) => ['name' => $j->title, 'url' => route('job.details', $j->name)]))]])
 @endsection
 
 @section('content')
@@ -10,7 +10,7 @@
         class="fixed hero-fixed  top-0 left-0 w-full z-0 overflow-hidden
                 h-[600px] md:h-[700px] lg:h-[900px]">
         <!-- Background Image -->
-        <img src="{{ asset($career->img_path ?? '') }}" alt="interior" class="absolute inset-0 w-full h-full object-cover">
+        <img src="{{ asset($career->img_path ?? '') }}" alt="Careers at Bhaiya Housing" title="Careers at Bhaiya Housing" class="absolute inset-0 w-full h-full object-cover">
 
         <!-- Dark Overlay -->
         <div class="absolute inset-0 bg-black/50"></div>
@@ -32,7 +32,7 @@
 
         <!-- Background Decoration Image (Full width) -->
         <div class="absolute inset-0 pointer-events-none z-0">
-            <img src="{{ asset('images/career-bg.webp') }}" alt="career bg" class="w-full h-full object-cover opacity-70">
+            <img loading="lazy" decoding="async" src="{{ asset('images/career-bg-sm.webp') }}" alt="" class="w-full h-full object-cover opacity-70">
         </div>
 
         <div class="overview mb-10">
@@ -63,7 +63,7 @@
                         <!-- Main Image -->
                         @if ($careerOverview?->img_path)
                             <div class="relative z-10">
-                                <img src="{{ asset($careerOverview->img_path) }}" alt="Career"
+                                <img src="{{ asset($careerOverview->img_path) }}" alt="Working at Bhaiya Housing" title="Working at Bhaiya Housing"
                                     class="w-full object-cover shadow-sm" style="height: 450px;">
                             </div>
                         @endif
@@ -83,7 +83,7 @@
                     <!-- Right large image -->
                     <div class="w-full md:w-8/12">
                         @if ($rightImg)
-                            <img src="{{ asset($rightImg) }}" alt="Office" class="w-full object-cover scroll-move"
+                            <img src="{{ asset($rightImg) }}" alt="Bhaiya Housing office" title="Bhaiya Housing office" class="w-full object-cover scroll-move"
                                 data-axis="Y" style="height: 450px;">
                         @endif
                     </div>
@@ -103,12 +103,12 @@
         <!-- Available Job Positions -->
         <div class="job-position">
             <div class="absolute inset-0 pointer-events-none z-0">
-                <img src="{{ asset('images/career-bg.webp') }}" alt="career bg"
+                <img loading="lazy" decoding="async" src="{{ asset('images/career-bg-sm.webp') }}" alt=""
                     class="w-full h-full object-cover opacity-10" onerror="this.style.display='none';">
             </div>
 
             <div class="absolute bottom-0 right-0 pointer-events-none z-0">
-                <img src="{{ asset('assets/images/reviewstonebg.webp') }}" alt="review stone"
+                <img src="{{ asset('assets/images/reviewstonebg.webp') }}" alt=""
                     style="width:120px; opacity:0.85;" onerror="this.style.display='none';">
             </div>
 
@@ -139,7 +139,7 @@
                     @endforeach
                     <div class=" absolute pointer-events-none scroll-move" data-axis="Y"
                         style="right:-140px; bottom:-60px; z-index:3;">
-                        <img src="{{ asset('images/overview-stone.webp') }}" alt="overview stone"
+                        <img src="{{ asset('images/overview-stone.webp') }}" alt=""
                             style="height:220px;width: 220px; " />
                     </div>
                     <!-- Bottom border -->
@@ -156,7 +156,7 @@
     <section id="apply-job-section" class="relative w-full overflow-hidden py-20" style="background:#1B281F;">
 
         <div class="absolute inset-0 pointer-events-none z-0">
-            <img src="{{ asset('images/form-bg.webp') }}" alt="form bg" class="w-full h-full object-cover opacity-20"
+            <img src="{{ asset('images/form-bg.webp') }}" alt="" class="w-full h-full object-cover opacity-20"
                 onerror="this.style.display='none';">
         </div>
 
@@ -183,7 +183,7 @@
                     <div>
                         <div
                             style="border-bottom:1px solid {{ $errors->has('name') ? '#ef4444' : 'rgba(255,255,255,0.25)' }};">
-                            <input type="text" name="name" placeholder="Your Full Name*" value="{{ old('name') }}"
+                            <input aria-label="Your name" type="text" name="name" placeholder="Your Full Name*" value="{{ old('name') }}"
                                 class="w-full bg-transparent text-white text-sm font-light py-3 outline-none placeholder-white/40">
                         </div>
                         @error('name')
@@ -195,7 +195,7 @@
                     <div>
                         <div
                             style="border-bottom:1px solid {{ $errors->has('phone') ? '#ef4444' : 'rgba(255,255,255,0.25)' }};">
-                            <input type="tel" name="phone" placeholder="Your Mobile Number*"
+                            <input aria-label="Phone number" type="tel" name="phone" placeholder="Your Mobile Number*"
                                 value="{{ old('phone') }}"
                                 class="w-full bg-transparent text-white text-sm font-light py-3 outline-none placeholder-white/40">
                         </div>
@@ -211,7 +211,7 @@
                     <div>
                         <div
                             style="border-bottom:1px solid {{ $errors->has('email') ? '#ef4444' : 'rgba(255,255,255,0.25)' }};">
-                            <input type="email" name="email" placeholder="Your Email Address*"
+                            <input aria-label="Email address" type="email" name="email" placeholder="Your Email Address*"
                                 value="{{ old('email') }}"
                                 class="w-full bg-transparent text-white text-sm font-light py-3 outline-none placeholder-white/40">
                         </div>
@@ -224,7 +224,7 @@
                     <div>
                         <div
                             style="border-bottom:1px solid {{ $errors->has('subject') ? '#ef4444' : 'rgba(255,255,255,0.25)' }};">
-                            <input type="text" name="subject" placeholder="Write Your Subject*"
+                            <input aria-label="Subject" type="text" name="subject" placeholder="Write Your Subject*"
                                 value="{{ old('subject') }}"
                                 class="w-full bg-transparent text-white text-sm font-light py-3 outline-none placeholder-white/40">
                         </div>
@@ -260,7 +260,7 @@
                 <div>
                     <div class="flex items-center gap-4 mb-4">
                         <p class="text-white text-sm font-normal">Upload Your Resume</p>
-                        <p class="text-white/40 text-xs font-light">PDF Files Only || Max 2MB</p>
+                        <p class="text-white/40 text-xs font-light">PDF only, max 2 MB</p>
                     </div>
                     <label for="resumeUpload" class="flex items-center gap-3 cursor-pointer w-fit">
                         <div
@@ -294,7 +294,7 @@
         </div>
 
         <div class="absolute pointer-events-none scroll-move z-[1000]" data-axis="Y" style="left:-140px; bottom:-60px;">
-            <img src="{{ asset('images/overview-stone.webp') }}" alt="overview stone"
+            <img src="{{ asset('images/overview-stone.webp') }}" alt=""
                 style="height:220px; width: 220px;" />
         </div>
     </section>

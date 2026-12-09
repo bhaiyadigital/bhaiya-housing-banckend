@@ -109,7 +109,8 @@ class WebController extends Controller
             'phone_code'    => '+880',
             'phone'         => $request->phone,
             'interested_in' => $request->interested_in,
-            'message' => $request->message, 'ip_address' => $request->ip(),
+            'message' => $request->message,
+            'ip_address' => $request->ip(),
             'is_read'       => false,
         ]);
 
@@ -127,7 +128,7 @@ class WebController extends Controller
         }
 
         $content = $query->first();
-        
+
         $about = Content::where('type', 'hero')
             ->where('name', 'about-hero')
             ->where('status', 1)
@@ -140,7 +141,7 @@ class WebController extends Controller
 
         $leadersMessage = $this->fetchContent('leaders-message', 1);
         $leaders = Content::where('type', 'leaders-message-item')->where('status', 1)->get();
-        $visionaries     = Content::where('type', 'visionaries-item')->where('status', 1)->get();
+        $visionaries     = Content::where('type', 'visionaries-item')->where('status', 1)->orderBy('sort_order')->orderBy('id')->get();
         $aboutBhaiya     = Content::where('type', 'about-bhaiya')->where('status', 1)->first();
         $aboutBhaiyaGroup = Content::where('type', 'about-bhaiya-group')->where('status', 1)->first();
 
@@ -178,7 +179,7 @@ class WebController extends Controller
         }
 
         $content = $query->first();
-        
+
         $career = Content::where('type', 'hero')
             ->where('name', 'career-hero')
             ->where('status', 1)
@@ -199,7 +200,7 @@ class WebController extends Controller
     }
     public function jobDetail(Request $request, $slug)
     {
-        
+
         $job = Content::where('type', 'job-position')
             ->where('name', $slug)
             ->where('status', 1)
@@ -207,7 +208,10 @@ class WebController extends Controller
 
         return view('frontend.careerDetails', compact('job'));
     }
-    public function trackFacebook($event, $userData = [], $customData = [], $eventId = null) { return FacebookConversionApi::sendEvent($event, $eventId, $customData, $userData); }
+    public function trackFacebook($event, $userData = [], $customData = [], $eventId = null)
+    {
+        return FacebookConversionApi::sendEvent($event, $eventId, $customData, $userData);
+    }
 
 
     public function applyJob(Request $request)
@@ -269,7 +273,7 @@ class WebController extends Controller
 
     public function pageShow(Request $request, $slug)
     {
-        
+
 
         $page = Content::where('type', 'pages')->where('name', $slug)->firstOrFail();
         return view('frontend.page', compact('page'));
@@ -296,16 +300,34 @@ class WebController extends Controller
                 'avatar' => $t->img_path ?? asset('assets/images/4.jpeg'),
             ])->values();
 
+        // Upcoming events first (soonest on top), then everything else newest first.
+        $today = now()->startOfDay();
         $newsEvents = Content::whereIn('type', ['news', 'events'])
             ->where('status', 1)
             ->orderBy('start_date', 'desc')
+            ->get()
+            ->sortBy(function ($item) use ($today) {
+                $d = $item->start_date ? \Carbon\Carbon::parse($item->start_date) : null;
+                return $d && $d->gte($today) ? [0, $d->timestamp] : [1, - ($d?->timestamp ?? 0)];
+            })
             ->take(6)
-            ->get();
+            ->values();
         $partners = $this->fetchContent('partners', 1);
 
-        
+
 
         return view('frontend.index', compact('hero', 'dreams', 'extraImages', 'featuredProjects', 'expertise', 'storiesSection', 'storiesItems', 'newsEvents', 'partners'));
+    }
+
+    /** The project's `extra` JSON as an array (it may be stored as a JSON string or already decoded). */
+    private function projectExtra($project): array
+    {
+        $extra = $project->extra;
+        if (is_string($extra)) {
+            $extra = json_decode($extra, true);
+        }
+
+        return is_array($extra) ? $extra : [];
     }
 
     public function projects(Request $request)
@@ -336,8 +358,9 @@ class WebController extends Controller
                     'title'    => $p->title,
                     'type'     => strtolower($p->short ?? ''),
                     'location' => $p->location ?? '',
-                    'img'      => $p->img_path ? asset(ltrim($p->img_path, '/')) : asset('frontend/images/building.webp'),
-                    'status'   => strtolower(json_decode($p->extra ?? '{}', true)['status'] ?? 'ongoing'),
+                    'img'      => $p->img_path ? asset(\App\Support\ImageOptimizer::small($p->img_path)) : asset('frontend/images/building.webp'),
+                    'status'   => strtolower($this->projectExtra($p)['status'] ?? 'ongoing'),
+                    'sold_out' => !empty($this->projectExtra($p)['sold_out']),
 
                     'url'      => route('projects.show', ['name' => $slug]),
                 ];
@@ -349,7 +372,7 @@ class WebController extends Controller
             ->pluck('location')
             ->unique()
             ->values();
-        
+
         return view('frontend.projects', compact('projectHero', 'allProjects', 'projectLocations', 'content'));
     }
 
@@ -368,6 +391,11 @@ class WebController extends Controller
 
         $sliderImages = array_slice($imgPaths, 3);
         $sliderTotal  = count($sliderImages);
+
+        // lighter copy of the top photo for phones, when one has been made
+        $firstPath  = array_values(json_decode($project->img_paths ?? '[]', true) ?: [])[0] ?? null;
+        $heroMobile = ($copy = \App\Support\ImageOptimizer::mobile($firstPath)) ? asset($copy) : null;
+
         $this->trackFacebook(
             'ViewContent',
             [
@@ -381,7 +409,7 @@ class WebController extends Controller
             ]
         );
 
-        return view('frontend.projects-show', compact('project', 'extra', 'imgPaths', 'sliderImages', 'sliderTotal'));
+        return view('frontend.projects-show', compact('project', 'extra', 'imgPaths', 'sliderImages', 'sliderTotal', 'heroMobile'));
     }
 
     public function events(Request $request)
@@ -414,7 +442,7 @@ class WebController extends Controller
                     : null,
                 'url' => '/' . ($item->type === 'events' ? 'event/' : 'news/') . ($item->name ?? $item->id),
             ])->values();
-        
+
         return view('frontend.event', compact('eventHero', 'newsEvents', 'content'));
     }
     public function page(Request $request, $slug)
@@ -424,7 +452,7 @@ class WebController extends Controller
             ->where('status', 1)
             ->firstOrFail();
 
-        
+
 
         return view('frontend.page', compact('page'));
     }
@@ -443,7 +471,7 @@ class WebController extends Controller
             ->where('status', 1)
             ->get();
 
-        
+
 
         return view('frontend.blogs', compact('blogs', 'content'));
     }
@@ -458,7 +486,7 @@ class WebController extends Controller
             ->where('status', 1)
             ->firstOrFail();
 
-        
+
 
         return view('frontend.blog-detail', compact('blog', 'blogs'));
     }
@@ -490,7 +518,7 @@ class WebController extends Controller
             ->latest()
             ->take(2)
             ->get();
-        
+
         return view('frontend.customer', compact('contactHero', 'contactImages'));
     }
 
@@ -521,8 +549,8 @@ class WebController extends Controller
                 'string',
                 'regex:/^\+?[0-9\s\-()]{7,18}$/',
             ],
-            'subject' => 'required|string|max:255',
-            'message' => 'required|string|max:2000',
+            'subject' => 'nullable|string|max:255',
+            'message' => 'nullable|string|max:2000',
         ], [
             'name.required'    => 'Please enter your name.',
             'email.email'      => 'Please enter a valid email address.',
@@ -570,25 +598,14 @@ class WebController extends Controller
             'name'    => 'required|string|max:255',
             'email'   => 'nullable|email|max:255',
             'phone'   => ['required', 'string', 'regex:/^\+?[0-9\s\-()]{7,18}$/'],
-            'subject' => 'required|string|max:255',
+            'subject' => 'nullable|string|max:255',
             'message' => 'nullable|string|max:2000',
             'designation' => 'nullable|string|max:255',
             'estimate_budget' => 'nullable|string|max:255',
-            'g-recaptcha-response' => 'required',
         ]);
 
         if ($validator->fails()) {
             return response()->json(['errors' => $validator->errors()], 422);
-        }
-
-        $response = Http::asForm()->post('https://www.google.com/recaptcha/api/siteverify', [
-            'secret' => config('services.recaptcha.secret_key'),
-            'response' => $request->input('g-recaptcha-response'),
-            'remoteip' => $request->ip(),
-        ])->json();
-
-        if (!($response['success'] ?? false) || ($response['score'] ?? 0) < 0.5) {
-            return response()->json(['errors' => ['g-recaptcha-response' => ['reCAPTCHA verification failed.']]], 422);
         }
 
         $validated = $validator->validated();
@@ -621,7 +638,7 @@ class WebController extends Controller
             ->latest()
             ->take(2)
             ->get();
-        
+
         return view('frontend.landowner', compact('hero', 'contactImages'));
     }
 
@@ -635,10 +652,10 @@ class WebController extends Controller
                 'string',
                 'regex:/^\+?[0-9\s\-()]{7,18}$/',
             ],
-            'locality'      => 'required|string|max:255',
+            'locality'      => 'nullable|string|max:255',
             'address'       => 'nullable|string|max:500',
-            'land_category' => 'required|string|max:255',
-            'message'       => 'required|string|max:2000',
+            'land_category' => 'nullable|string|max:255',
+            'message'       => 'nullable|string|max:2000',
         ], [
             'name.required'          => 'Please enter your name.',
             'email.email'            => 'Please enter a valid email address.',
@@ -714,7 +731,7 @@ class WebController extends Controller
             $i        += $chunkSize;
             $rowNum++;
         }
-        
+
         return view('frontend.concerns', compact('concern', 'rows', 'concernHero', 'content'));
     }
 
@@ -722,32 +739,39 @@ class WebController extends Controller
     {
         $sitemap = Sitemap::create();
 
-        // Static Pages
+        // Static pages, each with the content types shown on it (used for "last modified")
         $staticPages = [
-            '/',
-            '/about',
-            '/career',
-            '/projects',
-            '/event',
-            '/blog',
-            '/customer-contact',
-            '/landowner-contact',
-            '/concerns',
+            '/' => ['hero', 'building-dreams-for-decades', 'project', 'years-of-expertise', 'stories-of-satisfaction', 'stories-item', 'partners'],
+            '/about' => ['mission_vision', 'history-timeline', 'timeline-item', 'leaders-message', 'leaders-message-item', 'visionaries-item', 'about-bhaiya', 'about-bhaiya-group'],
+            '/career' => ['career-overview', 'job-position'],
+            '/projects' => ['project'],
+            '/event' => ['news', 'events'],
+            '/blog' => ['blogs'],
+            '/customer-contact' => ['contact-image'],
+            '/landowner-contact' => ['contact-image'],
+            '/concerns' => ['other-concern', 'other-logo'],
+            '/office-locations' => ['office_location'],
         ];
 
-        foreach ($staticPages as $page) {
-            $sitemap->add(
-                Url::create(url($page))
-                    ->setPriority(1.0)
-                    ->setChangeFrequency(Url::CHANGE_FREQUENCY_WEEKLY)
-            );
+        // newest change per content type, and for the whole site as the fallback
+        $changed = Content::selectRaw('type, MAX(updated_at) as changed')->groupBy('type')->pluck('changed', 'type');
+
+        foreach ($staticPages as $page => $types) {
+            $date = $changed->only($types)->max() ?? $changed->max();
+            $url = Url::create(url($page))
+                ->setPriority($page === '/' ? 1.0 : 0.8)
+                ->setChangeFrequency(Url::CHANGE_FREQUENCY_WEEKLY);
+            if ($date) {
+                $url->setLastModificationDate(\Carbon\Carbon::parse($date));
+            }
+            $sitemap->add($url);
         }
 
         $items = Content::where('status', 1)->get();
 
         foreach ($items as $item) {
             $slug = $item->name;
-            if (empty($slug)) continue; 
+            if (empty($slug)) continue;
 
             switch ($item->type) {
                 case 'job-position':
@@ -779,7 +803,3 @@ class WebController extends Controller
         return response($sitemap->render(), 200, ['Content-Type' => 'application/xml']);
     }
 }
-
-
-
-

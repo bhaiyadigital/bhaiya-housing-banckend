@@ -292,7 +292,9 @@
                         </a>
                     @endif
 
-                    <a href="{{ url()->previous() }}" class="btn btn-secondary ms-2">Cancel</a>
+                    <a href="{{ route('content.index', $type) }}" class="btn btn-secondary ms-2">
+                        <i class="bi bi-arrow-left"></i> Back to List
+                    </a>
                 </div>
             </div>
         </form>

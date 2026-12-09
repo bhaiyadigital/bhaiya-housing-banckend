@@ -8,6 +8,13 @@ use Illuminate\Support\Facades\Log;
 
 class ContentController extends Controller
 {
+    /**
+     * Content types whose `extra` column is a plain text value typed into the form
+     * (Hotline number, Background colour). Every other type stores the
+     * project/section settings JSON in `extra`.
+     */
+    private const PLAIN_EXTRA_TYPES = ['settings', 'social'];
+
     public function store(Request $request)
     {
 
@@ -52,6 +59,7 @@ class ContentController extends Controller
 
         $extra = json_encode([
             'status'          => $request->input('extra_status'),
+            'sold_out'        => $request->boolean('extra_sold_out'),
             'size'            => $sizeValue,
             'building_height' => $request->input('extra_height'),
             'facing'          => $request->input('extra_facing'),
@@ -67,6 +75,8 @@ class ContentController extends Controller
             'status_body_4'   => $request->input('extra_status_body_4', '1'),
             'title_body_4'  => $request->input('extra_title_body_4'),
         ]);
+
+        $this->makeHeroCopy($request->input('type'), $paths ?? []);
 
         // ── Save ───────────────────────────────────────────────────
         Content::create([
@@ -89,7 +99,7 @@ class ContentController extends Controller
             'start_date'       => $request->input('start_date'),
             'end_date'         => $request->input('end_date'),
             'location'         => $request->input('location'),
-            'extra'            => $extra,
+            'extra'            => in_array($request->input('type'), self::PLAIN_EXTRA_TYPES, true) ? $request->input('extra') : $extra,
             'status'           => $request->has('status') ? 1 : 0,
         ]);
 
@@ -114,11 +124,13 @@ class ContentController extends Controller
         if ($request->boolean('delete_img_path')) {
             if ($content->img_path && file_exists(public_path($content->img_path))) {
                 unlink(public_path($content->img_path));
+                \App\Support\ImageOptimizer::deleteCopies($content->img_path);
             }
             $path = null;
         } elseif ($request->hasFile('img_path')) {
             if ($content->img_path && file_exists(public_path($content->img_path))) {
                 unlink(public_path($content->img_path));
+                \App\Support\ImageOptimizer::deleteCopies($content->img_path);
             }
             $path = $this->uploadImage($request->file('img_path'));
         } else {
@@ -140,37 +152,83 @@ class ContentController extends Controller
                 $filePath = public_path($existingPaths[$index]);
                 if (file_exists($filePath)) {
                     unlink($filePath);
+                    \App\Support\ImageOptimizer::deleteCopies($existingPaths[$index]);
                 }
                 unset($existingPaths[$index]);
             }
         }
 
-        // 2. existing_order অনুযায়ী reorder করো
-        if ($request->filled('existing_order')) {
-            $order     = explode(',', $request->input('existing_order'));
-            $reordered = [];
-            foreach ($order as $idx) {
-                $idx = (int)$idx;
-                if (isset($existingPaths[$idx])) {
-                    $reordered[] = $existingPaths[$idx];
+        // 2 + 3. Final order of the photos.
+        //  New form: "image_order" lists every photo in the order shown on screen
+        //            ("e2,n0,e0,n1": eX = saved photo X, nX = X-th newly uploaded file),
+        //            so a new photo can be the cover and nothing has to be deleted first.
+        //  Old form (no image_order): reorder with existing_order, then append new uploads.
+        if ($request->filled('image_order')) {
+            $uploaded = $request->file('img_paths') ?? [];
+            if (!is_array($uploaded)) {
+                $uploaded = [$uploaded];
+            }
+            $newPaths = [];
+            foreach (array_values($uploaded) as $k => $file) {
+                if ($file && $file->isValid()) {
+                    $newPaths[$k] = $this->uploadImage($file);
                 }
             }
-            $existingPaths = $reordered;
-        } else {
-            $existingPaths = array_values($existingPaths);
-        }
 
-        // 3. নতুন upload append করো
-        //    hasFile() চেক করার আগে নিশ্চিত করো file আছে কিনা
-        if ($request->hasFile('img_paths')) {
-            $uploadedFiles = $request->file('img_paths');
-            // single file হলেও array হিসেবে handle করো
-            if (!is_array($uploadedFiles)) {
-                $uploadedFiles = [$uploadedFiles];
+            $final = [];
+            $usedExisting = [];
+            $usedNew = [];
+            foreach (array_filter(explode(',', $request->input('image_order'))) as $token) {
+                $token = trim($token);
+                $num   = (int) substr($token, 1);
+                if ($token !== '' && $token[0] === 'e' && isset($existingPaths[$num]) && !isset($usedExisting[$num])) {
+                    $final[] = $existingPaths[$num];
+                    $usedExisting[$num] = true;
+                } elseif ($token !== '' && $token[0] === 'n' && isset($newPaths[$num]) && !isset($usedNew[$num])) {
+                    $final[] = $newPaths[$num];
+                    $usedNew[$num] = true;
+                }
             }
-            foreach ($uploadedFiles as $file) {
-                if ($file && $file->isValid()) {
-                    $existingPaths[] = $this->uploadImage($file);
+            // Safety net: never lose a photo that was not mentioned in the order.
+            foreach ($existingPaths as $idx => $path) {
+                if (!isset($usedExisting[$idx])) {
+                    $final[] = $path;
+                }
+            }
+            foreach ($newPaths as $k => $path) {
+                if (!isset($usedNew[$k])) {
+                    $final[] = $path;
+                }
+            }
+            $existingPaths = $final;
+        } else {
+            // 2. existing_order অনুযায়ী reorder করো
+            if ($request->filled('existing_order')) {
+                $order     = explode(',', $request->input('existing_order'));
+                $reordered = [];
+                foreach ($order as $idx) {
+                    $idx = (int)$idx;
+                    if (isset($existingPaths[$idx])) {
+                        $reordered[] = $existingPaths[$idx];
+                    }
+                }
+                $existingPaths = $reordered;
+            } else {
+                $existingPaths = array_values($existingPaths);
+            }
+
+            // 3. নতুন upload append করো
+            //    hasFile() চেক করার আগে নিশ্চিত করো file আছে কিনা
+            if ($request->hasFile('img_paths')) {
+                $uploadedFiles = $request->file('img_paths');
+                // single file হলেও array হিসেবে handle করো
+                if (!is_array($uploadedFiles)) {
+                    $uploadedFiles = [$uploadedFiles];
+                }
+                foreach ($uploadedFiles as $file) {
+                    if ($file && $file->isValid()) {
+                        $existingPaths[] = $this->uploadImage($file);
+                    }
                 }
             }
         }
@@ -178,6 +236,7 @@ class ContentController extends Controller
         // existingPaths empty হলেও null না করে empty array রাখো
         // তাহলে পরে আবার image add করা যাবে
         $paths = json_encode($existingPaths);
+        $this->makeHeroCopy($request->input('type'), $existingPaths);
 
         // ── Video ──────────────────────────────────────────────────
         if ($request->boolean('delete_video')) {
@@ -203,6 +262,7 @@ class ContentController extends Controller
 
         $extra = json_encode([
             'status'          => $request->input('extra_status'),
+            'sold_out'        => $request->boolean('extra_sold_out'),
             'size'            => $sizeValue,
             'building_height' => $request->input('extra_height'),
             'facing'          => $request->input('extra_facing'),
@@ -241,12 +301,21 @@ class ContentController extends Controller
             'start_date'       => $request->input('start_date'),
             'end_date'         => $request->input('end_date'),
             'location'         => $request->input('location'),
-            'extra'            => $request->input('type') == 'settings' ? $request->input('extra') : $extra,
+            'extra'            => in_array($request->input('type'), self::PLAIN_EXTRA_TYPES, true) ? $request->input('extra') : $extra,
             'status'           => $request->input('status', 0),
         ]);
 
         return redirect()->back()->with('status', $request->input('type') . ' updated successfully!');
     }
+    public function toggleStatus($id)
+    {
+        $content = Content::findOrFail($id);
+        $content->status = $content->status == 1 ? 0 : 1;
+        $content->save();
+
+        return response()->json(['status' => (int) $content->status]);
+    }
+
     public function destroy($type, $id)
     {
         // Delete the content instance
@@ -279,7 +348,6 @@ class ContentController extends Controller
     public function index($type)
     {
         $datas = Content::where('type', $type)->orderBy('sort_order', 'asc')->orderBy('id', 'asc')->get();
-        Log::info('Fetched ' . count($datas) . ' items of type ' . $datas);
         return view('backend.content.index', compact('datas', 'type'));
     }
     public function show($id)
@@ -287,10 +355,35 @@ class ContentController extends Controller
         $content = Content::find($id);
         return view('backend.content.show', compact('content'));
     }
+    /** A project's first photo is the picture at the top of its page, so phones get a lighter copy. */
+    private function makeHeroCopy(?string $type, array $paths): void
+    {
+        $first = array_values($paths)[0] ?? null;
+        if ($type === 'project' && is_string($first) && !\App\Support\ImageOptimizer::mobile($first)) {
+            \App\Support\ImageOptimizer::makeMobile($first);
+        }
+    }
+
     public function uploadImage($image)
     {
-        $imageName = $image->getClientOriginalName();
+        // Keep the original name readable but make it unique, otherwise two uploads called
+        // "1.jpg" silently overwrite each other (even across different projects).
+        $original = pathinfo($image->getClientOriginalName(), PATHINFO_FILENAME);
+        $ext      = strtolower($image->getClientOriginalExtension() ?: 'jpg');
+        $safe     = trim(preg_replace('/[^A-Za-z0-9_-]+/', '-', $original), '-') ?: 'image';
+        $imageName = \Illuminate\Support\Str::limit($safe, 60, '') . '-' . date('ymd-His') . '-' . \Illuminate\Support\Str::lower(\Illuminate\Support\Str::random(5)) . '.' . $ext;
         $image->move(public_path('images'), $imageName);
+
+        // Large photos are saved as a lighter WebP; if that is not possible the original is kept.
+        $webpName = pathinfo($imageName, PATHINFO_FILENAME) . ($ext === 'webp' ? '-opt' : '') . '.webp';
+        if (in_array($ext, ['jpg', 'jpeg', 'jfif', 'png', 'webp'], true)
+            && \App\Support\ImageOptimizer::toWebp(public_path('images/' . $imageName), public_path('images/' . $webpName))) {
+            @unlink(public_path('images/' . $imageName));
+            $imageName = $webpName;
+        }
+
+        // extra copy for cards and thumbnails
+        \App\Support\ImageOptimizer::makeSmall('images/' . $imageName);
 
         return 'images/' . $imageName;
     }

@@ -2,10 +2,13 @@
 @section('meta')
     @include('partials.meta', [
         'pageKey' => 'blogs',
-        'title' => $blog->meta_title ?? $blog->title,
-        'description' => $blog->meta_description ?? $blog->short,
+        'title' => \App\Support\Seo::title($blog),
+        'description' => \App\Support\Seo::firstText($blog->meta_description, $blog->short, $blog->body),
+        'crumb' => $blog->title,
+        'parent' => ['Blog', url('/blog')],
+        'schemas' => [\App\Support\Seo::blogPosting($blog)],
         'keywords' => $blog->meta_keywords,
-        'image' => asset($blog->img_path),
+        'image' => $blog->img_path ? asset($blog->img_path) : null,
     ])
 @endsection
 @push('styles')
@@ -137,16 +140,17 @@
         $extra = json_decode($blog->extra, true) ?? [];
         $isAdmin = auth()->check();
 
-        $canSeeBody = (!empty(trim(strip_tags($blog->body)))) && (($extra['status_body'] ?? '1') == '1' || $isAdmin);
-        $canSeeBody2 = (!empty(trim(strip_tags($blog->body_2)))) && (($extra['status_body_2'] ?? '1') == '1' || $isAdmin);
-        $canSeeBody3 = (!empty(trim(strip_tags($blog->body_3)))) && (($extra['status_body_3'] ?? '1') == '1' || $isAdmin);
+        $canSeeBody = (!\App\Support\Html::isBlank($blog->body)) && (($extra['status_body'] ?? '1') == '1' || $isAdmin);
+        $canSeeBody2 = (!\App\Support\Html::isBlank($blog->body_2)) && (($extra['status_body_2'] ?? '1') == '1' || $isAdmin);
+        $canSeeBody3 = (!\App\Support\Html::isBlank($blog->body_3)) && (($extra['status_body_3'] ?? '1') == '1' || $isAdmin);
     @endphp
     <!-- ১. Hero Section (Olive Background) -->
 
     <section class="  bg-white" style="border: 1px solid gainsboro; margin-top:150px">
         <div class="container mx-auto px-6 md:px-10  ">
             <!-- Image Overlap using Negative Margin -->
-            <div class="flex   gap-2 text-sm bg-white/70  px-4 py-2 rounded-full  border-gray-100">
+            <div class="flex   gap-2 text-sm bg-white/70  px-4 py-2 rounded-full  border-gray-100"
+                style="align-items:center;">
 
                 <a href="{{ route('front.home') }}" aria-label="url" class="text-gray-600 hover:text-black">
                     Home
@@ -160,9 +164,11 @@
 
                 <span class="text-gray-300">›</span>
 
-                <span class="text-black font-semibold">
-                    {{ $blog->title }}
-                </span>
+                {{-- One line. Shows as many whole words as fit, then "..." (see fit-words script below).
+                     Without JS the CSS ellipsis is the fallback. --}}
+                <span class="text-black font-semibold fit-words" data-lines="1" data-full="{{ $blog->title }}"
+                    title="{{ $blog->title }}"
+                    style="flex:1 1 0; min-width:0; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">{{ $blog->title }}</span>
 
             </div>
         </div>
@@ -216,10 +222,10 @@
 
                         <!-- Right side: Date -->
                         <div class="text-gray-500 text-sm font-bold uppercase tracking-widest flex items-center">
-                            {{ $blog->start_date ? \Carbon\Carbon::parse($blog->start_date)->format('F d, Y') : $blog->created_at->format('F d, Y') }}
+                            {{ $blog->start_date ? \Carbon\Carbon::parse($blog->start_date)->format('d F Y') : $blog->created_at->format('d F Y') }}
                         </div>
                     </div>
-                    <img src="{{ asset($blog->img_path) }}" class="w-full " alt="{{ $blog->title }}" />
+                    <img src="{{ asset($blog->img_path) }}" class="w-full " alt="{{ $blog->title }}" title="{{ $blog->title }}" />
                     <h1 class="text-3xl md:text-[30px] font-bold text-gray-900 leading-[1.1] mb-3 mt-4">
                         {{ $blog->title }}
                     </h1>
@@ -280,21 +286,21 @@
                             Related Blog
                         </h3>
                         <div class="flex flex-col gap-10">
-                            @foreach ($blogs as $rb)
+                            @foreach ($blogs->where('id', '!=', $blog->id) as $rb)
                                 <a href="{{ route('blog.details', $rb->name) }}" class="flex items-start gap-4 group"
                                     aria-label="Read related blog post">
                                     <div class="w-28 h-28 flex-shrink-0 overflow-hidden bg-gray-100 rounded-sm">
-                                        <img src="{{ asset($rb->img_path) }}"
+                                        <img src="{{ asset(\App\Support\ImageOptimizer::small($rb->img_path)) }}"
                                             class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
-                                            alt="{{ $rb->title }}" />
+                                            alt="{{ $rb->title }}" title="{{ $rb->title }}" />
                                     </div>
                                     <div class="flex flex-col">
                                         <span class="text-xs font-bold text-gray-600 uppercase tracking-widest mb-1">
-                                            {{ $rb->start_date ? \Carbon\Carbon::parse($rb->start_date)->format('M d, Y') : $rb->created_at->format('M d, Y') }}
+                                            {{ $rb->start_date ? \Carbon\Carbon::parse($rb->start_date)->format('d F Y') : $rb->created_at->format('d F Y') }}
                                         </span>
                                         <h4
                                             class="text-gray-900 font-bold leading-snug text-sm transition-colors group-hover:text-[#5B5F4C]">
-                                            {{ Str::limit($rb->title, 55) }}
+                                            {{ $rb->title }}
                                         </h4>
                                     </div>
                                 </a>
@@ -309,6 +315,36 @@
 
 @endsection
 @push('scripts')
+<script>
+    // Show as many WHOLE words as fit (1 line for the breadcrumb, 3 lines for related posts),
+    // then "...". Never cuts in the middle of a word.
+    (function () {
+        function fits(el, lines) {
+            if (lines === 1) return el.scrollWidth <= el.clientWidth + 1;
+            var lh = parseFloat(getComputedStyle(el).lineHeight) || 20;
+            return el.getBoundingClientRect().height <= lh * lines + 1;
+        }
+        function fit(el) {
+            var full = el.getAttribute('data-full') || el.textContent;
+            var lines = parseInt(el.getAttribute('data-lines') || '1', 10);
+            el.textContent = full;
+            if (fits(el, lines)) return;
+            var words = full.split(/\s+/);
+            while (words.length > 1) {
+                words.pop();
+                var text = words.join(' ').replace(/[\s,:;\-–—]+$/, '') + '...';
+                el.textContent = text;
+                if (fits(el, lines)) return;
+            }
+        }
+        function run() { document.querySelectorAll('.fit-words').forEach(fit); }
+        var t;
+        window.addEventListener('resize', function () { clearTimeout(t); t = setTimeout(run, 120); });
+        if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', run); else run();
+        window.addEventListener('load', run);
+        if (document.fonts && document.fonts.ready) document.fonts.ready.then(run);
+    })();
+</script>
 <script>
     (function() {
         function trackBlog() {

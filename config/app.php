@@ -15,6 +15,9 @@ return [
 
     'name' => env('APP_NAME', 'Laravel'),
 
+    // Show the "we are updating the website" top banner only during real maintenance.
+    'maintenance_banner' => env('MAINTENANCE_BANNER', false),
+
     /*
     |--------------------------------------------------------------------------
     | Application Environment

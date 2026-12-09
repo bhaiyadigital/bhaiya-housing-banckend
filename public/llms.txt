@@ -1,0 +1,20 @@
+# Bhaiya Housing
+
+> Bhaiya Housing is a real estate developer in Bangladesh, part of Bhaiya Group. It builds residential and commercial projects.
+
+## Main pages
+- [Home](https://bhaiyahousing.com/): overview and featured projects
+- [About](https://bhaiyahousing.com/about): company, mission, history and leadership
+- [Projects](https://bhaiyahousing.com/projects): all residential and commercial projects
+- [News and events](https://bhaiyahousing.com/event): announcements and housing fairs
+- [Blog](https://bhaiyahousing.com/blog): articles about apartments and real estate
+- [Career](https://bhaiyahousing.com/career): open positions
+- [Other concerns](https://bhaiyahousing.com/concerns): companies of Bhaiya Group
+
+## Contact
+- [Buy an apartment](https://bhaiyahousing.com/customer-contact): enquiry form for customers
+- [Offer land](https://bhaiyahousing.com/landowner-contact): enquiry form for landowners
+- [Office locations](https://bhaiyahousing.com/office-locations): addresses and phone numbers
+
+## All URLs
+- [Sitemap](https://bhaiyahousing.com/sitemap.xml)

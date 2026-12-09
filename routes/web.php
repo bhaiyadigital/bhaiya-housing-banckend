@@ -13,7 +13,9 @@ use App\Http\Controllers\WebController;
 use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\Auth;
 
-Auth::routes();
+// Public sign-up is disabled: any logged-in user can reach the admin pages,
+// so new accounts are created only from Admin -> Users.
+Auth::routes(['register' => false]);
 
 Route::get('/cc', function () {
     Artisan::call('optimize:clear');
@@ -22,7 +24,7 @@ Route::get('/cc', function () {
     Artisan::call('route:clear');
     Artisan::call('view:clear');
     return "✅ All caches cleared!";
-});
+})->middleware('auth');
 
 Route::get('/home', [HomeController::class, 'index'])->name('home');
 
@@ -50,6 +52,7 @@ Route::middleware(['auth'])->group(function () {
     Route::post('/contents/store', [ContentController::class, 'store'])->name('content.store');
     Route::post('/contents/update', [ContentController::class, 'update'])->name('content.update');
     Route::delete('/contents/destroy/{type}/{id}', [ContentController::class, 'destroy'])->name('content.destroy');
+    Route::post('/contents/{id}/toggle-status', [ContentController::class, 'toggleStatus'])->name('content.toggle-status');
     Route::get('contacts',              [ContactController::class, 'index'])->name('contacts.index');
     Route::post('/contacts/{id}/mark-read', [ContactController::class, 'markAsRead'])->name('contacts.mark-read');
     Route::delete('contacts/{contact}', [ContactController::class, 'destroy'])->name('contacts.destroy');

@@ -281,7 +281,7 @@ class AppServiceProvider extends ServiceProvider
                 'name'              => ['label' => 'Slug (e.g. sales-executive)', 'required' => true],
                 'short'             => ['label' => 'Job Description', 'required' => true],
                 'body'              => ['label' => 'Full Details (Summary, Responsibilities, Qualifications, Benefits)', 'required' => false],
-                'extra'             => ['label' => 'Department', 'required' => false],
+                'body_4'            => ['label' => 'Department (e.g. Sales & Marketing)', 'type' => 'text', 'required' => false],
                 'location'          => ['label' => 'Location', 'required' => false],
                 'body_2'            => ['label' => 'Job Type (e.g. Full Time)', 'required' => false],
                 'body_3'            => ['label' => 'Experience (e.g. 2+ years)', 'required' => false],

@@ -16,11 +16,6 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
 
 
-
-    @if (isset($setting->img_path))
-        <link rel="preload" as="image" href="{{ asset($setting->img_path) }}" fetchpriority="high">
-    @endif
-
     @vite(['resources/css/app.css', 'resources/js/app.js'])
     <style>
         html.lenis {
@@ -127,7 +122,9 @@
 
     </main>
 
-    @include('partials.floating')
+    @sectionMissing('withoutInquiry')
+        @include('partials.floating')
+    @endif
     @include('partials.footer')
     <!-- Facebook Pixel -->
     <script>
@@ -166,7 +163,7 @@
         }, 1500);
     </script>
         <noscript>
-        <img height="1" width="1" style="display:none"
+        <img height="1" width="1" alt="" style="display:none"
             src="https://www.facebook.com/tr?id=1810581886992684&ev=PageView&noscript=1" />
     </noscript>
 

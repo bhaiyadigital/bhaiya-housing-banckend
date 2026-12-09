@@ -12,13 +12,25 @@
 
      @include('partials.meta', [
          'pageKey' => 'projects',
-         'title' => $project->meta_title ?? $project->title,
-         'description' => $project->meta_description ?? $project->short,
+         'title' => \App\Support\Seo::title($project),
+         // "short" only holds the project type, so the written description is used first
+         'description' => \App\Support\Seo::projectDescription($project),
+         'crumb' => $project->title,
+         'parent' => ['Projects', route('projects')],
+         'schemas' => [\App\Support\Seo::realEstateListing($project), \App\Support\Seo::project($project, array_merge([$pImg], $imgPaths))],
          'keywords' => $project->meta_keywords,
          'image' => $pImg,
      ])
  @endsection
  @push('styles')
+     {{-- the top photo is the largest thing on the first screen, so it is requested first --}}
+     @if (!empty($heroMobile))
+         <link rel="preload" as="image" href="{{ $heroMobile }}" media="(max-width: 480px)" fetchpriority="high">
+         <link rel="preload" as="image" href="{{ $imgPaths[0] }}" media="not all and (max-width: 480px)" fetchpriority="high">
+     @elseif (!empty($imgPaths[0]))
+         <link rel="preload" as="image" href="{{ $imgPaths[0] }}" fetchpriority="high">
+     @endif
+     @include('partials.was-h1-style')
      <style>
          .blog-content-area hr {
              display: none !important;
@@ -133,10 +145,10 @@
          $extra = is_array($extra) ? $extra : json_decode($project->extra, true) ?? [];
          $isAdmin = auth()->check();
 
-         $hasBody = !empty(trim(strip_tags($project->body)));
-         $hasBody2 = !empty(trim(strip_tags($project->body_2)));
-         $hasBody3 = !empty(trim(strip_tags($project->body_3)));
-         $hasBody4 = !empty(trim(strip_tags($project->body_4)));
+         $hasBody = !\App\Support\Html::isBlank($project->body);
+         $hasBody2 = !\App\Support\Html::isBlank($project->body_2);
+         $hasBody3 = !\App\Support\Html::isBlank($project->body_3);
+         $hasBody4 = !\App\Support\Html::isBlank($project->body_4);
 
          $canSeeBody = $hasBody && (($extra['status_body'] ?? '1') == '1' || $isAdmin);
          $canSeeBody2 = $hasBody2 && (($extra['status_body_2'] ?? '1') == '1' || $isAdmin);
@@ -146,7 +158,12 @@
      <section
          class="hero-fixed fixed top-0 left-0 w-full overflow-hidden
                 h-[600px] md:h-[700px] lg:h-[900px]">
-         <img src="{{ $imgPaths[0] ?? '' }}" alt="{{ $project->title }}" class="absolute inset-0 w-full h-full object-cover" />
+         <picture>
+             @if (!empty($heroMobile))
+                 <source media="(max-width: 480px)" srcset="{{ str_replace(' ', '%20', $heroMobile) }}">
+             @endif
+             <img src="{{ $imgPaths[0] ?? '' }}" alt="{{ $project->title }}" title="{{ $project->title }}" class="absolute inset-0 w-full h-full object-cover" fetchpriority="high" />
+         </picture>
          <div class="absolute inset-0 bg-black/50"></div>
          <div class="absolute inset-0 flex items-center px-6 sm:px-10 md:px-20">
              <h1 class="text-white font-light pl-4 sm:pl-8 md:pl-12 pt-16 sm:pt-24 md:pt-32"
@@ -244,10 +261,15 @@
                              </div>
                          @endif
 
-                         @if (!empty($extra['status']))
+                         @if (!empty($extra['status']) || !empty($extra['sold_out']))
                              <div class="flex gap-8 py-4" style="border-bottom:1px solid #e0dbd4;">
                                  <p class="text-sm font-light text-gray-500 w-40 flex-shrink-0">Status</p>
-                                 <p class="text-sm font-light text-gray-700">{{ ucfirst($extra['status']) }}</p>
+                                 <p class="text-sm font-light text-gray-700">
+                                     {{ !empty($extra['status']) ? ucfirst($extra['status']) : '' }}
+                                     @if (!empty($extra['sold_out']))
+                                         <span style="display:inline-block;margin-left:{{ !empty($extra['status']) ? '8px' : '0' }};background:#b91c1c;color:#fff;font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;padding:3px 10px;border-radius:3px;vertical-align:middle;">Sold Out</span>
+                                     @endif
+                                 </p>
                              </div>
                          @endif
 
@@ -257,7 +279,7 @@
                  <!-- Right: Image -->
                  <div class="hidden md:block md:w-1/3 h-[350px] md:h-[600px] relative scroll-move" data-axis="Y"
                      style="margin-top: -20%;z-index:100">
-                     <img src="{{ $imgPaths[1] ?? '' }}" alt="{{ $project->title }}"
+                     <img src="{{ $imgPaths[1] ?? '' }}" alt="{{ $project->title }}" title="{{ $project->title }}" loading="lazy" fetchpriority="low"
                          class="w-full object-cover shadow-2xl" style="height: clamp(500px, 70vh, 800px);"
                          onerror="this.parentElement.style.background='#c0b8b0'; this.style.display='none';" />
                  </div>
@@ -274,12 +296,12 @@
 
                      <!-- Left Image -->
                      <div class="relative w-full md:w-1/2">
-                         <img src="{{ $imgPaths[2] ?? '' }}" alt="Gallery 1" class="w-full object-cover shadow-lg"
+                         <img src="{{ $imgPaths[2] ?? '' }}" alt="{{ $project->title }} - gallery photo 1" title="{{ $project->title }} - gallery photo 1" loading="lazy" fetchpriority="low" class="w-full object-cover shadow-lg"
                              style="height: clamp(220px, 40vw, 500px);"
                              onerror="this.parentElement.style.background='#c0b8b0'; this.style.display='none';" />
 
                          <!-- Left stone -->
-                         <img src="{{ asset('images/middle-stone.webp') }}" alt="left stone"
+                         <img src="{{ asset('images/middle-stone.webp') }}" alt=""
                              class="absolute pointer-events-none float-down scroll-move" md:block data-axis="Y"
                              style="width: clamp(60px, 8vw, 150px);
                            height: clamp(60px, 8vw, 150px);
@@ -291,12 +313,12 @@
 
                      <!-- Right Image -->
                      <div class="relative w-full md:w-1/2">
-                         <img src="{{ $imgPaths[3] ?? '' }}" alt="Gallery 2" class="w-full object-cover shadow-lg"
+                         <img src="{{ $imgPaths[3] ?? '' }}" alt="{{ $project->title }} - gallery photo 2" title="{{ $project->title }} - gallery photo 2" loading="lazy" fetchpriority="low" class="w-full object-cover shadow-lg"
                              style="height: clamp(220px, 40vw, 500px);"
                              onerror="this.parentElement.style.background='#b0b8b8'; this.style.display='none';" />
 
                          <!-- Right stone -->
-                         <img src="{{ asset('images/mission-stone.webp') }}" alt="mission stone"
+                         <img src="{{ asset('images/mission-stone.webp') }}" alt=""
                              class="absolute pointer-events-none float-up scroll-move" md:block data-axis="Y"
                              style="width: clamp(60px, 8vw, 150px);
                            height: clamp(60px, 8vw, 150px);
@@ -310,11 +332,14 @@
              </div>
          </section>
      @endif
+     {{-- MODERN FACILITIES SECTION HIDDEN: remove `false &&` below to show it again (featured projects only).
+          Its text is the same hard-coded list for every project (2,250 sq. ft., gym, rooftop garden...). --}}
+     @if (false && in_array(strtoupper((string) ($extra['featured'] ?? $project->featured ?? '')), ['YES', '1', 'TRUE'], true))
      <section class="relative z-10 w-full overflow-hidden" style="font-family:'Jost',sans-serif;">
 
          <!-- BG Image -->
          <div class="absolute inset-0" style="z-index:0;">
-             <img src="{{ asset('images/bg1.webp') }}" alt="bg1" class="w-full h-full object-cover"
+             <img src="{{ asset('images/bg1.webp') }}" alt="" class="w-full h-full object-cover"
                  onerror="this.style.display='none';" />
              <div class="absolute inset-0" style="background:rgba(13,26,17,0.88);"></div>
          </div>
@@ -484,6 +509,7 @@
          </div>
 
      </section>
+     @endif
 
 
      @if ($canSeeBody || $canSeeBody2)
@@ -491,7 +517,7 @@
 
              <!-- Background Decoration Image -->
              <div class="absolute inset-0 pointer-events-none z-0">
-                 <img src="{{ asset('images/career-bg.webp') }}" alt="carrer bg" class="w-full h-full object-cover">
+                 <img loading="lazy" decoding="async" src="{{ asset('images/career-bg-sm.webp') }}" alt="" class="w-full h-full object-cover">
              </div>
 
              <div class="relative z-10 max-w-7xl mx-auto px-6">
@@ -504,7 +530,7 @@
                              @if ($isAdmin && ($extra['status_body'] ?? '1') == '0')
                                  <div class="text-xs] text-red-500 font-bold mb-1 uppercase"></div>
                              @endif
-                             {!! $project->body !!}
+                             {!! \App\Support\Html::demoteH1($project->body) !!}
                          </div>
                      @endif
 
@@ -516,7 +542,7 @@
                                  @if ($isAdmin && ($extra['status_body_2'] ?? '1') == '0')
                                      <div class="text-xs text-red-500 font-bold mb-1 uppercase"></div>
                                  @endif
-                                 {!! $project->body_2 !!}
+                                 {!! \App\Support\Html::demoteH1($project->body_2) !!}
                              </div>
                          @endif
 
@@ -536,6 +562,11 @@
                      style="font-family:'Cormorant Garamond',serif; font-size:clamp(100px,20vw,280px); font-weight:700; color:rgba(0,0,0,0.05); white-space:nowrap; line-height:1;">Gallery</span>
              </div>
 
+             @php
+                 // same positions the slideshow script uses, so no image tag starts out empty
+                 $slide = fn($n) => $sliderImages[(($n % $sliderTotal) + $sliderTotal) % $sliderTotal];
+             @endphp
+
              <!-- Slider Track -->
              <div class="relative z-10 w-full flex items-start gap-2 lg:gap-3 overflow-hidden px-0"
                  style="height: clamp(300px, 45vw, 520px);">
@@ -544,7 +575,7 @@
                  <div class="flex-shrink-0 overflow-hidden cursor-pointer relative group"
                      style="width: clamp(50px, 7vw, 110px); height: 68%; margin-left: -30px; align-self: flex-start;"
                      onclick="galleryGoTo((galleryState.active - 2 + galleryState.total) % galleryState.total)">
-                     <img id="leftImg1" src="" alt=""
+                     <img id="leftImg1" src="{{ $slide(-2) }}" loading="lazy" alt="{{ $project->title }}" title="{{ $project->title }}"
                          class="w-full h-full object-cover block transition-all duration-700 group-hover:scale-105"
                          style="filter:brightness(0.5);" />
                  </div>
@@ -553,7 +584,7 @@
                  <div class="flex-shrink-0 overflow-hidden cursor-pointer relative group"
                      style="width: 25%; height: 68%; align-self: flex-start;"
                      onclick="galleryGoTo((galleryState.active - 1 + galleryState.total) % galleryState.total)">
-                     <img id="leftImg2" src="" alt=""
+                     <img id="leftImg2" src="{{ $slide(-1) }}" loading="lazy" alt="{{ $project->title }}" title="{{ $project->title }}"
                          class="w-full h-full object-cover block transition-all duration-700 group-hover:scale-105"
                          style="filter:brightness(0.52);" />
                  </div>
@@ -561,7 +592,7 @@
                  <!-- Center (tallest, full height) -->
                  <div class="flex-1 overflow-hidden cursor-pointer relative group"
                      style="height: 100%; align-self: flex-start;" onclick="galleryOpenLightbox(galleryState.active)">
-                     <img id="centerImg" src="" alt="" class="w-full h-full object-cover block"
+                     <img id="centerImg" src="{{ $slide(0) }}" loading="lazy" alt="{{ $project->title }}" title="{{ $project->title }}" class="w-full h-full object-cover block"
                          style="filter:brightness(1); transition: opacity 0.4s ease, transform 0.55s ease;" />
                      <div
                          class="absolute inset-0 bg-black/0 group-hover:bg-black/20 transition-all duration-500 flex items-center justify-center">
@@ -580,7 +611,7 @@
                  <div class="flex-shrink-0 overflow-hidden cursor-pointer relative group"
                      style="width: clamp(70px, 11vw, 170px); height: 52%; align-self: flex-start;"
                      onclick="galleryGoTo((galleryState.active + 1) % galleryState.total)">
-                     <img id="rightImg1" src="" alt=""
+                     <img id="rightImg1" src="{{ $slide(1) }}" loading="lazy" alt="{{ $project->title }}" title="{{ $project->title }}"
                          class="w-full h-full object-cover block transition-all duration-700 group-hover:scale-105"
                          style="filter:brightness(0.52);" />
                  </div>
@@ -589,7 +620,7 @@
                  <div class="flex-shrink-0 overflow-hidden cursor-pointer relative group"
                      style="width: clamp(50px, 7vw, 110px); height: 52%; margin-right: -30px; align-self: flex-start;"
                      onclick="galleryGoTo((galleryState.active + 2) % galleryState.total)">
-                     <img id="rightImg2" src="" alt=""
+                     <img id="rightImg2" src="{{ $slide(2) }}" loading="lazy" alt="{{ $project->title }}" title="{{ $project->title }}"
                          class="w-full h-full object-cover block transition-all duration-700 group-hover:scale-105"
                          style="filter:brightness(0.5);" />
                  </div>
@@ -686,7 +717,7 @@
              </button>
 
              <div class="w-full h-full flex items-center justify-center px-16 overflow-hidden">
-                 <img id="lightboxImg" src="" alt=""
+                 <img id="lightboxImg" src="{{ $sliderImages[0] ?? asset('images/event.webp') }}" loading="lazy" alt="{{ $project->title }}" title="{{ $project->title }}"
                      style="max-width:88vw; max-height:84vh; object-fit:contain; transform:scale(1); transition:transform 0.3s ease; transform-origin:center center; cursor:zoom-in;" />
              </div>
 
@@ -720,7 +751,7 @@
 
                      <div class="mt-8 border-t border-gray-100 pt-8">
                          <div class="blog-content-area prose prose-sm max-w-none custom-content text-gray-700">
-                             {!! $project->body_4 !!}
+                             {!! \App\Support\Html::demoteH1($project->body_4) !!}
                          </div>
                      </div>
                  </details>
@@ -778,6 +809,7 @@
              const iframe = document.getElementById('project-map');
              const loading = document.getElementById('map-loading');
              const error = document.getElementById('map-error');
+             if (!iframe) return; // this project page has no map
 
              let loaded = false;
 
@@ -795,6 +827,11 @@
          });
          (function() {
              const images = @json($sliderImages);
+             const galleryProjectName = @json($project->title ?? 'Bhaiya Housing project');
+             // Descriptive alt text for gallery photos, e.g. "Park Oasis - photo 3 of 12"
+             function galleryAlt(n) {
+                 return galleryProjectName + ' - photo ' + (idx(n) + 1) + ' of ' + images.length;
+             }
              const total = images.length;
              let autoTimer = null;
 
@@ -818,11 +855,12 @@
                  }
 
                  setTimeout(() => {
-                     document.getElementById('leftImg1').src = images[idx(a - 2)];
-                     document.getElementById('leftImg2').src = images[idx(a - 1)];
-                     centerImg.src = images[idx(a)];
-                     document.getElementById('rightImg1').src = images[idx(a + 1)];
-                     document.getElementById('rightImg2').src = images[idx(a + 2)];
+                     [['leftImg1', a - 2], ['leftImg2', a - 1], ['centerImg', a],
+                      ['rightImg1', a + 1], ['rightImg2', a + 2]].forEach(([id, n]) => {
+                         const el = document.getElementById(id);
+                         el.src = images[idx(n)];
+                         el.alt = galleryAlt(n);
+                     });
 
                      centerImg.style.opacity = '1';
                      centerImg.style.transform = 'scale(1)';
@@ -886,6 +924,7 @@
              function updateLightbox() {
                  const a = galleryState.active;
                  document.getElementById('lightboxImg').src = images[idx(a)];
+                 document.getElementById('lightboxImg').alt = galleryAlt(a);
                  document.getElementById('lightboxCounter').textContent =
                      String(a + 1).padStart(2, '0') + ' / ' + String(total).padStart(2, '0');
              }

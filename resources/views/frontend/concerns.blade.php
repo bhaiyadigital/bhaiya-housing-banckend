@@ -6,7 +6,7 @@
 
      {{-- ===== HERO ===== --}}
      <section class="fixed hero-fixed top-0 left-0 w-full z-0 overflow-hidden h-[600px] md:h-[700px] lg:h-[900px]">
-         <img src="{{ $concernHero?->img_path ?? asset('images/event.webp') }}" alt="interior"
+         <img src="{{ $concernHero?->img_path ?? asset('images/event.webp') }}" alt="Bhaiya Group concerns" title="Bhaiya Group concerns"
              class="absolute inset-0 w-full h-full object-cover" />
          <div class="absolute inset-0 bg-black/50"></div>
 
@@ -38,6 +38,34 @@
 
          </div>
 
+         <!-- Logo list title -->
+         @if (count($rows) > 0)
+             <div class="mx-auto px-4 sm:px-6 lg:px-14 pb-8 md:pb-10">
+                 <h2 class="text-gray-900" style="font-size: clamp(28px, 4vw, 56px); font-weight: 300; line-height: 1.2;">
+                     Our Concern <em style="font-family: 'Migra', serif; font-style: italic; font-weight: 300;">List</em>
+                 </h2>
+             </div>
+         @endif
+         @php
+             // The saved concern name. Without one, the name is taken from the logo file name,
+             // e.g. nabisco-biscuit-and-bread-factory-logo.webp -> "Nabisco Biscuit And Bread Factory".
+             $concernName = function ($logo) {
+                 $saved = trim((string) ($logo->title ?? ''));
+                 if ($saved !== '') {
+                     return $saved;
+                 }
+                 $file = pathinfo((string) ($logo->img_path ?? ''), PATHINFO_FILENAME);
+                 // a file named only with digits (an upload with a random name) has no name in it
+                 if ($file === '' || preg_match('/^[\d_-]+$/', $file)) {
+                     return 'Bhaiya Group concern';
+                 }
+                 $name = trim(str_replace(['-logo', '-', '_'], [' ', ' ', ' '], $file));
+
+                 return \Illuminate\Support\Str::title($name);
+             };
+         @endphp
+
+
          <!-- Logo Grid -->
          @if (count($rows) > 0)
              <div class="w-full" style="border-top:1px solid #d8d0c8;">
@@ -50,7 +78,7 @@
                              @foreach ($row as $colIndex => $logo)
                                  <div class="logo-cell flex-1 flex items-center justify-center p-8 lg:p-10 group cursor-pointer transition-all duration-300 hover:bg-white"
                                      style="{{ $colIndex < count($row) - 1 ? 'border-right:1px solid #d8d0c8;' : '' }} min-height:200px;">
-                                     <img src="{{ asset($logo->img_path) ?? '' }}" alt="{{ $logo->title ?? 'Brand' }}"
+                                     <img src="{{ asset($logo->img_path) ?? '' }}" alt="{{ $concernName($logo) }}" title="{{ $concernName($logo) }}"
                                          class="w-auto object-contain grayscale opacity-70 group-hover:grayscale-0 group-hover:opacity-100 transition-all duration-300"
                                          onerror="this.style.display='none';" />
                                  </div>
@@ -78,7 +106,7 @@
                          @foreach ($row as $logo)
                              <div class="flex items-center justify-center p-6 border-b border-r border-[#d8d0c8] group cursor-pointer transition-all duration-300 hover:bg-white"
                                  style="min-height:110px;">
-                                 <img src="{{ asset($logo->img_path) ?? '' }}" alt="{{ $logo->title ?? 'Brand' }}"
+                                 <img src="{{ asset($logo->img_path) ?? '' }}" alt="{{ $concernName($logo) }}" title="{{ $concernName($logo) }}"
                                      class="max-h-12 w-auto object-contain grayscale opacity-70 group-hover:grayscale-0 group-hover:opacity-100 transition-all duration-300"
                                      onerror="this.style.display='none';" />
                              </div>

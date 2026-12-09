@@ -1,6 +1,6 @@
  @extends('layouts.front')
  @section('meta')
-     @include('partials.meta', ['pageKey' => 'projects'])
+     @include('partials.meta', ['pageKey' => 'projects', 'schemas' => [\App\Support\Seo::collectionPage('Projects', $allProjects->map(fn($p) => ['name' => $p['title'], 'url' => $p['url']]))]])
  @endsection
 
  @section('content')
@@ -8,7 +8,7 @@
      <section class="hero-fixed fixed top-0 left-0 w-full overflow-hidden h-[600px] md:h-[700px] lg:h-[900px]"
          style="z-index:1; transform-origin:top center; will-change:transform;">
 
-         <img src="{{ $projectHero->img_path ?? '' }}" alt="hero image" class="absolute inset-0 w-full h-full object-cover" />
+         <img src="{{ $projectHero->img_path ?? '' }}" alt="Bhaiya Housing projects" title="Bhaiya Housing projects" class="absolute inset-0 w-full h-full object-cover" />
 
          <div class="absolute inset-0 bg-black/50"></div>
 
@@ -29,7 +29,7 @@
      {{-- Project section --}}
      <section class="relative w-full overflow-hidden py-10 md:py-16 mt-16 md:mt-32"
          style="z-index:2;
-           background:url('{{ asset('assets/images/testimonial-bg.png') }}') center center / cover no-repeat, #F6F6F6;
+           background:url('{{ asset('assets/images/testimonial-bg-sm.webp') }}') center center / cover no-repeat, #F6F6F6;
            box-shadow:0 -12px 40px rgba(0,0,0,0.15);">
 
          {{-- Ghost BG text: Signature — desktop only --}}
@@ -92,6 +92,7 @@
                          <option value="upcoming">Upcoming</option>
                          <option value="ongoing">Ongoing</option>
                          <option value="complete">Complete</option>
+                         <option value="sold-out">Sold Out</option>
                      </select>
                      <div class="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-gray-500">
                          <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
@@ -149,16 +150,40 @@
                  </span>
              </div>
 
-             <div id="projectsGrid" class="grid grid-cols-2 gap-x-4 lg:gap-x-8 gap-y-8 md:gap-y-12 mt-10 md:mt-12">
+             {{-- Every project is rendered here so search engines can follow the links.
+                  The script below only shows or hides these cards (filters, Load More). --}}
+             <div id="projectsGrid" class="grid grid-cols-2 lg:grid-cols-4 gap-x-4 lg:gap-x-8 gap-y-8 md:gap-y-12 mt-10 md:mt-12">
+                 @foreach ($allProjects as $p)
+                     @php($cardTitle = html_entity_decode($p['title'] ?? '', ENT_QUOTES | ENT_HTML5, 'UTF-8'))
+                     <a href="{{ $p['url'] }}" aria-label="View {{ $cardTitle }}"
+                         title="{{ $cardTitle }} – {{ $p['type'] ? ucfirst($p['type']) . ' ' : '' }}Project by Bhaiya Housing"
+                         class="block group" data-id="{{ $p['id'] }}"
+                         @if ($loop->index >= 8) style="display:none" @endif>
+                         <div class="group cursor-pointer pl-4 md:pl-0">
+                             <div class="overflow-hidden mb-4 aspect-[4/5] w-full" style="position:relative;">
+                                 @if ($p['sold_out'])
+                                     <span style="position:absolute;top:12px;left:12px;z-index:2;background:#b91c1c;color:#fff;font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;padding:5px 12px;border-radius:3px;">Sold Out</span>
+                                 @endif
+                                 <img src="{{ $p['img'] }}" alt="{{ $cardTitle }}" title="{{ $cardTitle }}" loading="lazy"
+                                     class="w-full h-full object-cover transition-transform duration-700 ease-in-out group-hover:scale-105"
+                                     onerror="this.parentElement.style.background='#c8bfb0'; this.style.display='none';" />
+                             </div>
+                             <div class="px-2 md:px-0">
+                                 <h3 class="text-lg md:text-xl font-medium text-gray-900">{{ $cardTitle }}</h3>
+                                 <p class="text-sm text-gray-500 mt-1">{{ html_entity_decode($p['location'] ?? '', ENT_QUOTES | ENT_HTML5, 'UTF-8') }}</p>
+                             </div>
+                         </div>
+                     </a>
+                 @endforeach
              </div>
 
              {{-- No results --}}
-             <p id="noResults" class="text-center text-gray-500 py-16 hidden" style="font-weight:300;">
+             <p id="noResults" class="text-center text-gray-500 py-16 {{ $allProjects->isEmpty() ? '' : 'hidden' }}" style="font-weight:300;">
                  No Projects Found
              </p>
 
              {{-- Load More --}}
-             <div class="flex justify-center mb-4 mt-10 md:mt-16" id="loadMoreWrap">
+             <div class="flex justify-center mb-4 mt-10 md:mt-16 {{ $allProjects->count() > 8 ? '' : 'hidden' }}" id="loadMoreWrap">
                  <button onclick="loadMore()"
                      class="px-8 md:px-12 py-3 border border-gray-800 text-gray-800 text-sm font-light tracking-widest transition-all duration-300 hover:bg-gray-900 hover:text-white"
                      style="letter-spacing:0.1em;">
@@ -174,7 +199,7 @@
  @push('scripts')
      <script>
          const ALL_PROJECTS = @json($allProjects);
-         const PER_PAGE = 4;
+         const PER_PAGE = 8;
          let visibleCount = PER_PAGE;
          let filtered = [...ALL_PROJECTS];
 
@@ -196,52 +221,33 @@
              return extra.status || '';
          }
 
+         // ── Does a project match the selected status? "Sold Out" is a separate flag, so a project can be
+         //    e.g. Ongoing and Sold Out at the same time. ──
+         function statusMatches(p, selected) {
+             if (selected === 'all') return true;
+             if (selected === 'sold-out') return !!p.sold_out;
+             return getStatus(p).toLowerCase() === selected;
+         }
+
          // ── Helper to safely extract project Type ──
          function getType(p) {
              if (p.type) return p.type;
              return p.short || ''; // 'short' কলামে Residential/Commercial টাইপ থাকলে
          }
 
-         // ── Project card HTML ──
-         function projectCard(p) {
-             const finalUrl = p.name ? `/project/${p.name}` : p.url;
-
-             return `
-            <a href="${finalUrl}" aria-label="View ${p.title}" class="block group">
-                <div class="group cursor-pointer pl-4 md:pl-10">
-                    <div class="overflow-hidden mb-4 h-[350px] md:h-[600px] w-full">
-                        <img
-                            src="${p.img}"
-                            alt="${p.title}"
-                            class="w-full h-full object-cover transition-transform duration-700 ease-in-out group-hover:scale-105"
-                            onerror="this.parentElement.style.background='#c8bfb0'; this.style.display='none';"
-                        />
-                    </div>
-                    <div class="px-2 md:px-0">
-                        <h3 class="text-lg md:text-xl font-medium text-gray-900">${p.title}</h3>
-                        <p class="text-sm text-gray-500 mt-1">${p.location ?? ''}</p>
-                    </div>
-                </div>
-            </a>`;
-         }
-
-         // ── Grid render ──
+         // ── Grid render: show the matching cards already on the page, hide the rest ──
          function renderGrid() {
              const grid = document.getElementById('projectsGrid');
              const noRes = document.getElementById('noResults');
              const loadWrap = document.getElementById('loadMoreWrap');
 
-             const slice = filtered.slice(0, visibleCount);
+             const visibleIds = new Set(filtered.slice(0, visibleCount).map(p => String(p.id)));
 
-             if (filtered.length === 0) {
-                 grid.innerHTML = '';
-                 noRes.classList.remove('hidden');
-                 loadWrap.classList.add('hidden');
-                 return;
-             }
+             grid.querySelectorAll(':scope > a').forEach(card => {
+                 card.style.display = visibleIds.has(card.dataset.id) ? '' : 'none';
+             });
 
-             noRes.classList.add('hidden');
-             grid.innerHTML = slice.map(projectCard).join('');
+             noRes.classList.toggle('hidden', filtered.length > 0);
              loadWrap.classList.toggle('hidden', visibleCount >= filtered.length);
          }
 
@@ -259,7 +265,7 @@
                  const projectType = getType(project).toLowerCase();
 
                  // স্ট্যাটাস এবং টাইপ ম্যাচ করছে কিনা যাচাই
-                 const matchesStatus = (selectedStatus === 'all' || projectStatus === selectedStatus);
+                 const matchesStatus = statusMatches(project, selectedStatus);
                  const matchesType = (selectedType === 'all' || projectType.includes(selectedType));
 
                  if (matchesStatus && matchesType && project.location) {
@@ -308,7 +314,7 @@
                  const projectType = getType(p).toLowerCase();
                  const projectLoc = (p.location || '').toLowerCase();
 
-                 const matchStatus = status === 'all' || projectStatus === status;
+                 const matchStatus = statusMatches(p, status);
                  const matchType = type === 'all' || projectType.includes(type);
                  const matchLocation = location === 'all' || projectLoc.includes(location);
 

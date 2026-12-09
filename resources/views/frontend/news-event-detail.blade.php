@@ -2,40 +2,50 @@
 @section('meta')
     @include('partials.meta', [
         'pageKey' => 'events',
-        'title' => $item->meta_title ?? $item->title,
-        'description' => $item->meta_description ?? $item->body,
+        'title' => \App\Support\Seo::title($item),
+        'description' => \App\Support\Seo::firstText($item->meta_description, $item->body),
+        'crumb' => $item->title,
+        'parent' => ['News & Events', url('/event')],
+        'schemas' => [$item->type === 'events'
+            ? \App\Support\Seo::event($item, [$item->img_path ? asset($item->img_path) : null])
+            : \App\Support\Seo::newsArticle($item)],
         'keywords' => $item->meta_keywords,
-        'image' => asset($item->img_path),
+        'image' => $item->img_path ? asset($item->img_path) : null,
     ])
 @endsection
+
+@push('styles')
+    @include('partials.was-h1-style')
+@endpush
 
 @section('content')
     @php
         $extra = is_array($item->extra) ? $item->extra : json_decode($item->extra, true) ?? [];
         $isAdmin = auth()->check();
 
-        $canSeeBody = !empty(trim(strip_tags($item->body))) && (($extra['status_body'] ?? '1') == '1' || $isAdmin);
+        $canSeeBody = !\App\Support\Html::isBlank($item->body) && (($extra['status_body'] ?? '1') == '1' || $isAdmin);
         $canSeeBody2 =
-            !empty(trim(strip_tags($item->body_2))) && (($extra['status_body_2'] ?? '1') == '1' || $isAdmin);
+            !\App\Support\Html::isBlank($item->body_2) && (($extra['status_body_2'] ?? '1') == '1' || $isAdmin);
         $canSeeBody3 =
-            !empty(trim(strip_tags($item->body_3))) && (($extra['status_body_3'] ?? '1') == '1' || $isAdmin);
+            !\App\Support\Html::isBlank($item->body_3) && (($extra['status_body_3'] ?? '1') == '1' || $isAdmin);
      @endphp
     <!-- ===== HERO ===== -->
     <section class="hero-fixed fixed top-0 left-0 w-full overflow-hidden
                     h-[500px] sm:h-[600px] md:h-[700px] lg:h-[900px]">
         <!-- Background Image -->
-        <img src="{{ asset('images/event.webp') }}" alt="event" class="absolute inset-0 w-full h-full object-cover" />
+        <img src="{{ asset('images/event.webp') }}" alt="" class="absolute inset-0 w-full h-full object-cover" />
 
         <!-- Dark Overlay -->
         <div class="absolute inset-0 bg-black/50"></div>
 
         <!-- Text -->
         <div class="absolute inset-0 flex items-center px-6 sm:px-10 md:px-20">
-            <h1 class="text-white font-light pl-4 sm:pl-8 md:pl-20 pt-16 sm:pt-24 md:pt-32"
+            {{-- banner line, not a heading: the news/event title below is the H1 --}}
+            <div class="text-white font-light pl-4 sm:pl-8 md:pl-20 pt-16 sm:pt-24 md:pt-32"
                 style="font-size: clamp(32px, 3.85vw, 90px); line-height: 1.2;">
                 Stay informed with<br>
                 <span class="font-migra-italic">Bhaiya Housing Ltd.</span>
-            </h1>
+            </div>
         </div>
     </section>
 
@@ -161,7 +171,7 @@
                     {{-- Thumbnail --}}
                     @if ($item->img_path)
                         <div class="w-full overflow-hidden mb-8 md:mb-10 " style="height: clamp(220px, 40vw, 500px);">
-                            <img src="{{ asset($item->img_path) }}" alt="{{ $item->title }}"
+                            <img src="{{ asset($item->img_path) }}" alt="{{ $item->title }}" title="{{ $item->title }}"
                                 class="h-full object-contain object-left"
                                 onerror="this.parentElement.style.background='#d6cfc5'; this.style.display='none';" />
                         </div>
@@ -174,7 +184,7 @@
                             @if ($isAdmin && ($extra['status_body'] ?? '1') == '0')
                                 <div class="text-xs text-red-500 font-semibold mb-1 uppercase"></div>
                             @endif
-                            {!! $item->body !!}
+                            {!! \App\Support\Html::demoteH1($item->body) !!}
                         </div>
                     @endif
 
@@ -185,7 +195,7 @@
                             @if ($isAdmin && ($extra['status_body_2'] ?? '1') == '0')
                                 <div class="text-xs text-red-500 font-bold mb-1 uppercase"></div>
                             @endif
-                            {!! $item->body_2 !!}
+                            {!! \App\Support\Html::demoteH1($item->body_2) !!}
                         </div>
                     @endif
 
@@ -196,7 +206,7 @@
                             @if ($isAdmin && ($extra['status_body_3'] ?? '1') == '0')
                                 <div class="text-xs text-red-500 font-bold mb-1 uppercase"></div>
                             @endif
-                            {!! $item->body_3 !!}
+                            {!! \App\Support\Html::demoteH1($item->body_3) !!}
                         </div>
                     @endif
 
@@ -209,7 +219,7 @@
                                     {{-- এখানে href এবং glightbox ক্লাস যোগ করা হয়েছে --}}
                                     <a href="{{ asset($img) }}" class="glightbox block overflow-hidden rounded-lg shadow-sm"
                                         style="height: clamp(140px, 18vw, 200px);">
-                                        <img src="{{ asset($img) }}" alt="Event photo"
+                                        <img src="{{ asset($img) }}" alt="{{ $item->title }} - photo {{ $loop->iteration }}" title="{{ $item->title }} - photo {{ $loop->iteration }}"
                                             class="w-full h-full object-cover hover:scale-110 transition-transform duration-700 cursor-zoom-in"
                                             onerror="this.parentElement.style.background='#c8c0b8'; this.style.display='none';" />
                                     </a>

@@ -21,14 +21,29 @@
         }
     </style>
 
-    <section class="relative w-full"
+    <section class="about-hero relative w-full"
         style="min-height: 500px; height: clamp(400px, 45vw, 560px); margin: 0; padding: 0; left: 0; position: relative;">
-        <img src="{{ asset($about->img_path ?? '') }}" alt="{{ $about->title ?? 'About' }}" width="1920" height="560"
+        <img src="{{ asset($about->img_path ?? '') }}" alt="{{ \App\Support\Seo::firstText($about->title ?? null) ?? 'About Bhaiya Housing' }}" title="{{ \App\Support\Seo::firstText($about->title ?? null) ?? 'About Bhaiya Housing' }}" width="1920" height="560"
             fetchpriority="high" loading="eager" decoding="async"
             class="absolute inset-0 w-full h-full object-cover object-center" />
         <div class="absolute inset-0 bg-black/55"></div>
 
-        <div class="container m-auto mx-auto absolute inset-0 flex flex-col justify-center p-4 md:p-0"
+        <style>
+            @media (max-width: 767px) {
+                .about-hero {
+                    height: auto !important;
+                }
+
+                .about-hero-content {
+                    position: relative !important;
+                    inset: auto !important;
+                    padding-top: 175px !important;
+                    padding-bottom: 32px !important;
+                    justify-content: flex-start !important;
+                }
+            }
+        </style>
+        <div class="about-hero-content container m-auto mx-auto absolute inset-0 flex flex-col justify-center p-4 md:p-0"
             style="padding-top: 88px;">
 
             <h1 data-aos="fade-up" data-aos-duration="1000" class="text-white leading-tight"
@@ -83,9 +98,10 @@
         <div class="absolute inset-0 z-0 flex">
             <div class="hidden md:block md:w-1/2 bg-white"></div>
             <div class="w-full md:w-1/2 relative bg-white">
+                {{-- decorative texture: a CSS background, so it is not an image for search or accessibility tools --}}
                 @if ($missionVision?->img_path)
-                    <img src="{{ asset($missionVision->img_path) }}" alt="Mission Vision Background"
-                        class="w-full h-full object-cover">
+                    <div class="w-full h-full" aria-hidden="true"
+                        style="background-image: url('{{ asset($missionVision->img_path) }}'); background-size: cover; background-position: center;"></div>
                 @endif
             </div>
         </div>
@@ -109,7 +125,7 @@
                     data-aos-duration="1000">
                     @if ($leftImg)
                         <img src="{{ asset($leftImg) }}" width="600" height="900" loading="lazy" decoding="async"
-                            alt="Left Image" class="w-full h-auto object-cover shadow-sm">
+                            alt="Bhaiya Housing project" title="Bhaiya Housing project" class="w-full h-auto object-cover shadow-sm">
                     @endif
                 </div>
 
@@ -121,17 +137,17 @@
                             data-aos-duration="1200">
 
                             <img src="{{ asset($topRightImg) }}" width="800" height="600" loading="lazy"
-                                decoding="async" alt="right image top" class="w-full h-auto object-cover shadow-sm">
+                                decoding="async" alt="Bhaiya Housing project" title="Bhaiya Housing project" class="w-full h-auto object-cover shadow-sm">
 
                             <!-- Stone decoration — hidden on small screens to prevent overflow -->
                             <div class="hidden sm:block absolute -bottom-16 md:-bottom-24 -left-8 md:-left-16 scroll-move z-[100]"
                                 data-axis="Y" style="width: clamp(90px, 7vw, 160px); height: auto;">
-                                <img src="{{ asset('images/mission-stone.webp') }}" alt="mission-stone" width="160"
+                                <img src="{{ asset('images/mission-stone.webp') }}" alt="" aria-hidden="true" width="160"
                                     height="160" loading="lazy"
                                     class="w-full h-auto object-contain drop-shadow-lg relative">
                                 <div class="w-8 h-8 md:w-12 md:h-12 absolute top-0 left-0">
                                     <img src="{{ asset('images/stone-bg.svg') }}" width="48" height="48"
-                                        loading="lazy" alt="stone-bg" class="w-full h-full object-contain">
+                                        loading="lazy" alt="" aria-hidden="true" class="w-full h-full object-contain">
                                 </div>
                             </div>
                         </div>
@@ -151,13 +167,13 @@
                             <div class="relative scroll-move" data-axis="Y">
 
                                 <img src="{{ asset($bottomRightImg) }}" width="600" height="400" loading="lazy"
-                                    decoding="async" alt="right bottom image"
+                                    decoding="async" alt="Bhaiya Housing project" title="Bhaiya Housing project"
                                     class="w-full h-auto object-cover shadow-sm">
 
                                 <!-- Stone decoration — hidden on small screens -->
                                 <div class="hidden sm:block absolute -bottom-6 md:-bottom-8 -right-6 md:-right-12 z-[999] scroll-move"
                                     data-axis="Y">
-                                    <img src="{{ asset('images/mission-stone-bottom.webp') }}" alt="mission-stone-bottom"
+                                    <img src="{{ asset('images/mission-stone-bottom.webp') }}" alt="" aria-hidden="true"
                                         class="object-contain drop-shadow-md relative z-[999]"
                                         style="width: clamp(90px, 7vw, 160px); height: auto;">
                                 </div>
@@ -217,90 +233,112 @@
 
     </section>
 
-    <!-- ===== TIMELINE SECTION ===== -->
-    <section id="timeline-section" style="background: #20281D;"
-        class="relative w-full min-h-screen flex flex-col justify-between overflow-hidden text-white py-12 md:py-16 px-4 sm:px-6 md:px-20 lg:px-32">
 
-        <div class="relative z-10 w-full -mt-8 md:-mt-16 md:-mt-20" data-aos="fade-down">
-            <h2
-                class="font-semibold tracking-tight leading-none text-[#f6f6f6] opacity-90
-                   text-5xl sm:text-7xl md:text-[120px] lg:text-[153px]">
-                <span class="block md:hidden  mt-1"> <br>
-                    History
-                </span>
-                Timeline
-            </h2>
+<style>
+    @media (max-width: 767px) {
+        #timeline-section { min-height: auto !important; }
+        #timeline-section .timeline-heading {
+            white-space: nowrap !important;
+            font-size: 32px !important;
+            line-height: 1 !important;
+            letter-spacing: -1px !important;
+        }
+        #timeline-year {
+            font-size: 2.6rem !important;
+            left: 108px !important;
+            top: -6px !important;
+        }
+        #timeline-desc {
+            font-size: 13px !important;
+            line-height: 1.45 !important;
+        }
+    }
+</style>
 
+<section id="timeline-section" style="background: #20281D;"
+    class="relative w-full md:min-h-screen flex flex-col justify-between overflow-hidden text-white py-6 md:py-16 px-4 sm:px-6 md:px-20 lg:px-32">
 
-        </div>
-        <!-- Background Image -->
-        <div class="absolute inset-0 z-0">
-            <img src="{{ asset('images/timeline-bg.avif') }}" alt="Background" width="1920" height="1080"
-                loading="lazy" decoding="async" class="w-full h-full object-cover ">
-        </div>
+    <div class="relative z-10 w-full mt-0 md:-mt-16" data-aos="fade-down">
+        <h2 class="timeline-heading font-semibold tracking-tight leading-none text-[#f6f6f6] opacity-90 text-5xl sm:text-7xl md:text-[120px] lg:text-[153px]">
+            <span class="lg:hidden">History </span>Timeline
+        </h2>
+    </div>
 
+    <!-- Background Image -->
+    <div class="absolute inset-0 z-0">
+        <img src="{{ asset('images/timeline-bg.avif') }}" alt="" aria-hidden="true" width="1920" height="1080"
+            loading="lazy" decoding="async" class="w-full h-full object-cover">
+    </div>
 
+    <!-- 2. Middle Content -->
+    <div class="relative z-10 flex flex-col md:flex-row items-center justify-center mt-4 md:mt-10 gap-4 md:gap-0">
 
-        <!-- 2. Middle Content -->
-        <div class="relative z-10 flex flex-col md:flex-row items-center justify-center mt-8 md:mt-10 gap-8 md:gap-0">
-
-            <!-- Image & Year -->
-            <div class="relative flex items-center justify-center w-full md:w-auto">
-                <div class="relative z-10" data-aos="zoom-in" data-aos-duration="1200">
-                    <div class="transform -rotate-6">
-                        <div
-                            class="w-[220px] h-[280px] sm:w-[280px] sm:h-[350px] md:w-[380px] md:h-[430px]  overflow-hidden shadow-2xl border-4 border-zinc-800 bg-zinc-900">
-                            <img id="timeline-img"
-                                src="{{ $timelineItems->first()?->img_path ? asset($timelineItems->first()->img_path) : '' }}"
-                                alt="Timeline" width="380" height="430" loading="lazy" decoding="async"
-                                class="w-full h-full opacity-50 object-cover">
-                        </div>
+        <!-- Image & Year -->
+        <div class="relative flex items-center justify-center w-full md:w-auto">
+            <div class="relative z-10" data-aos="zoom-in" data-aos-duration="1200">
+                <div class="transform -rotate-6">
+                    <div class="w-[150px] h-[190px] sm:w-[280px] sm:h-[350px] md:w-[380px] md:h-[430px] overflow-hidden shadow-2xl border-4 border-zinc-800 bg-zinc-900">
+                        <img id="timeline-img"
+                            src="{{ $timelineItems->first()?->img_path ? asset($timelineItems->first()->img_path) : '' }}"
+                            alt="Bhaiya Housing history timeline" title="Bhaiya Housing history timeline" width="380" height="430" loading="lazy" decoding="async"
+                            class="w-full h-full opacity-50 object-cover">
                     </div>
                 </div>
-
-                <div id="timeline-year"
-                    class="absolute z-20 top-0 left-24 sm:left-32 md:left-48 lg:left-64 text-[4rem] sm:text-[6rem] md:text-[9rem] lg:text-[11rem] font-bold leading-none text-gray-300 opacity-90 select-none tracking-tighter transition-all duration-700 pointer-events-none">
-                    {{ $timelineItems->first()?->title }}
-                </div>
             </div>
 
-            <!-- Description -->
-            <div id="content-wrap"
-                class="relative z-30 w-full md:max-w-[40%] md:mt-40  px-2 md:px-0 transition-all duration-500 ml-12">
-                <h2 id="timeline-title"
-                    class="text-2xl sm:text-3xl md:text-4xl   mb-1 md:mb-2 mt-16 text-white leading-tight">
-                    {!! nl2br(e($timelineItems->first()?->name ?? '')) !!}
-                </h2>
-                <p id="timeline-desc" class="text-white text-sm sm:text-base md:text-lg leading-relaxed">
-                    {!! $timelineItems->first()?->short !!}
-                </p>
+            <div id="timeline-year"
+                class="absolute z-20 top-0 left-24 sm:left-32 md:left-48 lg:left-64 text-[4rem] sm:text-[6rem] md:text-[9rem] lg:text-[11rem] font-bold leading-none text-gray-300 opacity-90 select-none tracking-tighter transition-all duration-700 pointer-events-none">
+                {{ $timelineItems->first()?->title }}
             </div>
         </div>
 
-        <!-- 3. Bottom Timeline Bar -->
-        <div class="relative z-40 w-full mt-12 md:mt-20 pb-6 md:pb-10">
-            <div class="relative w-full h-[2px] bg-gray-700 flex justify-between items-center">
-                <div id="progress-line"
-                    class="absolute left-0 top-0 h-full w-0 bg-white transition-all duration-700 shadow-[0_0_15px_white]">
-                </div>
+        <!-- Description -->
+        <div id="content-wrap"
+            class="relative z-30 w-full md:max-w-[40%] md:mt-40 px-2 md:px-0 transition-all duration-500 ml-0 md:ml-12">
+            <h2 id="timeline-title"
+                class="text-xl sm:text-3xl md:text-4xl mb-1 md:mb-2 mt-2 md:mt-16 text-white leading-tight">
+                {!! nl2br(e($timelineItems->first()?->name ?? '')) !!}
+            </h2>
+            <p id="timeline-desc" class="text-white text-sm sm:text-base md:text-lg leading-relaxed">
+                {!! $timelineItems->first()?->short !!}
+            </p>
+        </div>
+    </div>
 
-                @foreach ($timelineItems as $index => $item)
-                    <button onclick="changeTimeline({{ $index }})"
-                        aria-label="Go to timeline {{ $item->title }}"
-                        class="nav-dot relative z-10 w-4 h-4 md:w-6 md:h-6 rounded-full outline-none transition-all
+    <!-- 3. Bottom Timeline Bar -->
+    <div class="relative z-40 w-full mt-6 md:mt-20 pb-2 md:pb-10">
+        <div class="relative w-full h-[2px] bg-gray-700 flex justify-between items-center">
+            <div id="progress-line"
+                class="absolute left-0 top-0 h-full w-0 bg-white transition-all duration-700 shadow-[0_0_15px_white]">
+            </div>
+
+            @foreach ($timelineItems as $index => $item)
+                <button onclick="changeTimeline({{ $index }})"
+                    aria-label="Go to timeline {{ $item->title }}"
+                    class="nav-dot relative z-10 w-4 h-4 md:w-6 md:h-6 rounded-full outline-none transition-all
                     {{ $index === 0 ? 'bg-white ring-4 md:ring-8 ring-white/10 shadow-[0_0_15px_white]' : 'bg-gray-600 hover:bg-gray-400' }}">
-                    </button>
-                @endforeach
-            </div>
+                </button>
+            @endforeach
         </div>
+    </div>
 
-    </section>
+</section>
+
+
+    @php
+        // "T. M. Reza Latif – Assistant Director, Bhaiya Housing": used for the photo's alt text and title
+        $personLabel = function ($person) {
+            $label = collect([$person->name ?? null, $person->title ?? null])->filter()->implode(' – ');
+
+            return $label === '' ? 'Bhaiya Housing' : $label . ', Bhaiya Housing';
+        };
+    @endphp
 
     <!-- ===== MESSAGE FROM LEADERS SECTION ===== -->
     <section class="relative w-full py-16 md:py-20 lg:py-32 bg-[#05100a] text-white overflow-hidden">
 
         <div class="absolute inset-0 z-0 pointer-events-none">
-            <img src="{{ asset($leadersMessage?->img_path ?? '') }}" alt="leader" class="w-full h-full object-cover">
+            <img src="{{ asset($leadersMessage?->img_path ?? '') }}" alt="Message from our leaders" title="Message from our leaders" class="w-full h-full object-cover">
         </div>
 
         <div class="container mx-auto px-0 md:px-6 lg:px-14 relative z-10">
@@ -319,21 +357,21 @@
 
                         <div class="w-full md:w-1/2 relative px-0">
                             <div class="relative z-10 overflow-hidden shadow-2xl">
-                                <img src="{{ asset($leader->img_path ?? '') }}" alt="{{ $leader->title ?? '' }}"
+                                <img src="{{ asset($leader->img_path ?? '') }}" alt="{{ $personLabel($leader) }}" title="{{ $personLabel($leader) }}"
                                     width="600" height="650" loading="lazy" decoding="async"
                                     class="w-full h-[380px] sm:h-[480px] md:h-[550px] lg:h-[650px] grayscale hover:grayscale-0 transition-all duration-700 object-cover">
                             </div>
                             <div class="absolute -bottom-6 left-4 md:-left-6 w-10 h-10 md:w-12 md:h-12 z-20 scroll-move"
                                 data-axis="y">
                                 <img src="{{ asset('images/stone-bg.svg') }}" width="48" height="48"
-                                    loading="lazy" alt="stone" class="w-full h-full opacity-80">
+                                    loading="lazy" alt="" aria-hidden="true" class="w-full h-full opacity-80">
                             </div>
                         </div>
 
                         <div class="w-full md:w-1/2 scroll-move px-6 md:px-0" data-axis="y" data-aos="fade-left">
                             <div class="mb-4 md:mb-6">
                                 <img src="{{ asset('images/comma.svg') }}" width="48" height="48" loading="lazy"
-                                    alt="comma" class="w-8 md:w-12">
+                                    alt="" aria-hidden="true" class="w-8 md:w-12">
                             </div>
                             <h3 class="text-2xl sm:text-3xl md:text-4xl font-bold mb-1">{{ $leader->title }}</h3>
                             <p class="text-sm md:text-lg tracking-widest text-gray-200 mb-4 md:mb-8">{{ $leader->name }}
@@ -352,7 +390,7 @@
                         <div class="w-full md:w-1/2 px-6 md:px-0" data-aos="fade-right">
                             <div class="mb-4 md:mb-6">
                                 <img src="{{ asset('images/comma.svg') }}" width="48" height="48" loading="lazy"
-                                    alt="comma" class="w-8 md:w-12">
+                                    alt="" aria-hidden="true" class="w-8 md:w-12">
                             </div>
                             <h3 class="text-2xl sm:text-3xl md:text-4xl font-bold mb-1">{{ $leader->title ?? '' }}</h3>
                             <p class="text-sm md:text-lg tracking-widest text-gray-200 mb-4 md:mb-8">
@@ -365,14 +403,14 @@
 
                         <div class="w-full md:w-1/2 relative px-0">
                             <div class="relative z-10 overflow-hidden shadow-2xl border-l-4 border-emerald-900/30">
-                                <img src="{{ asset($leader->img_path ?? '') }}" alt="{{ $leader->title ?? '' }}"
+                                <img src="{{ asset($leader->img_path ?? '') }}" alt="{{ $personLabel($leader) }}" title="{{ $personLabel($leader) }}"
                                     width="600" height="650" loading="lazy" decoding="async"
                                     class="w-full h-[380px] sm:h-[480px] md:h-[550px] lg:h-[650px] grayscale hover:grayscale-0 transition-all duration-700 object-cover">
                             </div>
                             <div class="absolute -bottom-8 left-4 md:-left-6 w-10 h-10 md:w-12 md:h-12 z-20 transform rotate-180 scroll-move"
                                 data-axis="y">
                                 <img src="{{ asset('images/stone-bg.svg') }}" width="48" height="48"
-                                    loading="lazy" alt="stone" class="w-full h-full opacity-80">
+                                    loading="lazy" alt="" aria-hidden="true" class="w-full h-full opacity-80">
                             </div>
                         </div>
                     </div>
@@ -386,7 +424,7 @@
     <section class="relative w-full pt-16 md:pt-20 bg-[#f9f9f9] overflow-hidden mb-0 pb-0">
 
         <div class="absolute inset-0 z-0 opacity-40">
-            <img src="{{ asset('images/visionaries-bg.webp') }}" alt="background" class="w-full h-full object-cover">
+            <img loading="lazy" decoding="async" src="{{ asset('images/visionaries-bg-sm.webp') }}" alt="" aria-hidden="true" class="w-full h-full object-cover">
         </div>
 
         <div class="container mx-auto px-4 sm:px-6 md:px-12 relative z-10 mb-10">
@@ -403,7 +441,7 @@
                     <div class="group" data-aos="fade-up" data-aos-delay="{{ (($index % 4) + 1) * 100 }}">
                         <div class="aspect-[4/5] overflow-hidden bg-gray-200 mb-3 md:mb-4 shadow-sm">
                             <img src="{{ asset($member->img_path) }}" width="400" height="500" loading="lazy"
-                                decoding="async" class="w-full h-full object-cover">
+                                decoding="async" alt="{{ $personLabel($member) }}" title="{{ $personLabel($member) }}" class="w-full h-full object-cover">
                         </div>
                         <p class="text-lg sm:text-xl md:text-2xl font-bold text-gray-800">{{ $member->title }}</p>
                         <p class="text-sm sm:text-base md:text-lg text-gray-500 font-medium">{{ $member->name }}</p>
@@ -422,18 +460,18 @@
 
         <div class="container mx-auto  mb-10 mt-16">
             <br>
-            <div class="mb-6 md:mb-8 lg:mb-12">
+            <div class="mb-10 md:mb-12 lg:mb-16">
                 <h2
-                    class="text-4xl sm:text-5xl md:text-6xl lg:text-[75px] text-[#313131] leading-[0.9] tracking-tight px-5">
+                    class="text-4xl sm:text-5xl md:text-6xl lg:text-[75px] text-[#313131] leading-[1.05] tracking-tight px-5">
                     About <span class="font-migra-italic">Bhaiya <br> Housing</span>
                 </h2>
             </div>
 
             <div class="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-10 lg:gap-24 mb-12 md:mb-16 lg:mb-24">
-                <div class="text-[#595959] text-sm md:text-lg leading-relaxed pl-16 scroll-move" data-axis="Y">
+                <div class="text-[#595959] text-sm md:text-[15px] leading-relaxed px-5 md:px-0 md:pl-16 scroll-move" data-axis="Y">
                     {{ $aboutBhaiya?->short ?? '' }}
                 </div>
-                <div class="text-[#595959] text-sm md:text-lg leading-relaxed px-5">
+                <div class="text-[#595959] text-sm md:text-[15px] leading-relaxed px-5">
                     {!! $aboutBhaiya?->body ?? '' !!}
                 </div>
             </div>
@@ -442,14 +480,14 @@
                 @if ($aboutBhaiya?->img_path)
                     <div class="md:col-span-4 scroll-move" data-axis="y" data-aos="fade-right"
                         data-aos-duration="1000">
-                        <img src="{{ asset($aboutBhaiya->img_path) }}" alt="About"
+                        <img src="{{ asset($aboutBhaiya->img_path) }}" alt="About Bhaiya Housing" title="About Bhaiya Housing"
                             class="w-full h-full object-cover ">
                     </div>
                 @endif
                 @if ($aboutRightImg)
                     <div class="md:col-span-8" data-aos="fade-left" data-aos-duration="1000">
                         <img src="{{ asset($aboutRightImg) }}" width="1200" height="600" loading="lazy"
-                            decoding="async" alt="About" class="w-full h-full object-cover ">
+                            decoding="async" alt="About Bhaiya Housing" title="About Bhaiya Housing" class="w-full h-full object-cover ">
                     </div>
                 @endif
             </div>
@@ -476,7 +514,7 @@
             </div>
 
             <div class="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-10 lg:gap-24 mb-16 md:mb-20 lg:mb-32">
-                <div class="text-[#595959] text-sm md:text-[15px] leading-relaxed pl-16">
+                <div class="text-[#595959] text-sm md:text-[15px] leading-relaxed px-5 md:px-0 md:pl-16">
                     {!! $aboutBhaiyaGroup?->body !!}
                 </div>
                 <div class="text-[#595959] text-sm md:text-[15px] leading-relaxed scroll-move px-5" data-axis="Y">
@@ -489,7 +527,7 @@
         <div class="relative w-full overflow-visible mb-0 pb-0">
             @if ($aboutBhaiyaGroup?->img_path)
                 <div class="w-full">
-                    <img src="{{ asset($aboutBhaiyaGroup->img_path) }}" alt="Cover" width="1920" height="350"
+                    <img src="{{ asset($aboutBhaiyaGroup->img_path) }}" alt="Bhaiya Group" title="Bhaiya Group" width="1920" height="350"
                         loading="lazy" decoding="async" class="w-full h-[220px] md:h-[350px] object-cover block">
                 </div>
             @endif
@@ -499,9 +537,9 @@
                     data-aos="fade-down" data-aos-duration="1200" data-aos-easing="ease-out-back">
                     <div class="absolute -top-4 -left-8 md:-top-6 md:-left-12 w-10 h-10 md:w-16 md:h-16 z-30">
                         <img src="{{ asset('images/stone-bg.svg') }}" width="48" height="48" loading="lazy"
-                            alt="stone-bg" class="w-full h-full object-contain">
+                            alt="" aria-hidden="true" class="w-full h-full object-contain">
                     </div>
-                    <img src="{{ asset($groupOverflowImg) }}" alt="Building" width="400" height="300"
+                    <img src="{{ asset($groupOverflowImg) }}" alt="Bhaiya Housing building" title="Bhaiya Housing building" width="400" height="300"
                         loading="lazy" decoding="async"
                         class="w-[100px] sm:w-[160px] md:w-[300px] lg:w-[400px] h-auto object-cover block">
                 </div>
@@ -519,73 +557,65 @@
     const total = timelineData.length;
     let currentIndex = 0;
 
-    function safeInitAbout() {
-        // window.isMobile এবং window.gsap চেক করা
-        if (typeof window.gsap !== 'undefined' && typeof window.isMobile !== 'undefined') {
+    // plain DOM code: it must not wait for GSAP, which is not downloaded on phones
+    window.changeTimeline = function(index) {
+        if (index === currentIndex) return;
+        const direction = index > currentIndex ? 'up' : 'down';
+        currentIndex = index;
+        const data = timelineData[index];
 
-            window.changeTimeline = function(index) {
-                if (index === currentIndex) return;
-                const direction = index > currentIndex ? 'up' : 'down';
-                currentIndex = index;
-                const data = timelineData[index];
+        const year = document.getElementById('timeline-year');
+        const title = document.getElementById('timeline-title');
+        const desc = document.getElementById('timeline-desc');
+        const img = document.getElementById('timeline-img');
 
-                const year = document.getElementById('timeline-year');
-                const title = document.getElementById('timeline-title');
-                const desc = document.getElementById('timeline-desc');
-                const img = document.getElementById('timeline-img');
+        fadeOut([year, title, desc], direction, () => {
+            year.textContent = data.year;
+            title.innerHTML = data.title.replace(/\n/g, '<br>');
+            desc.innerHTML = data.desc;
+            fadeIn([year, title, desc], direction);
+        });
 
-                fadeOut([year, title, desc], direction, () => {
-                    year.textContent = data.year;
-                    title.innerHTML = data.title.replace(/\n/g, '<br>');
-                    desc.innerHTML = data.desc;
-                    fadeIn([year, title, desc], direction);
-                });
+        const newImg = new Image();
+        newImg.onload = () => {
+            fadeOut([img.parentElement], direction, () => {
+                img.src = newImg.src;
+                fadeIn([img.parentElement], direction);
+            });
+        };
+        newImg.src = data.img;
 
-                const newImg = new Image();
-                newImg.onload = () => {
-                    fadeOut([img.parentElement], direction, () => {
-                        img.src = newImg.src;
-                        fadeIn([img.parentElement], direction);
-                    });
-                };
-                newImg.src = data.img;
+        const percent = total > 1 ? (index / (total - 1)) * 100 : 0;
+        const progressLine = document.getElementById('progress-line');
+        if(progressLine) progressLine.style.width = percent + '%';
 
-                const percent = total > 1 ? (index / (total - 1)) * 100 : 0;
-                const progressLine = document.getElementById('progress-line');
-                if(progressLine) progressLine.style.width = percent + '%';
+        document.querySelectorAll('.nav-dot').forEach((dot, i) => {
+            dot.classList.toggle('bg-white', i === index);
+            dot.classList.toggle('bg-gray-600', i !== index);
+        });
+    };
 
-                document.querySelectorAll('.nav-dot').forEach((dot, i) => {
-                    dot.classList.toggle('bg-white', i === index);
-                    dot.classList.toggle('bg-gray-600', i !== index);
-                });
-            };
-
-            function fadeOut(elements, direction, callback) {
-                elements.forEach(el => {
-                    if(!el) return;
-                    el.style.transition = 'opacity 0.3s, transform 0.3s';
-                    el.style.opacity = '0';
-                    el.style.transform = `translateY(${direction === 'up' ? '-10px' : '10px'})`;
-                });
-                setTimeout(callback, 300);
-            }
-
-            function fadeIn(elements, direction) {
-                elements.forEach(el => {
-                    if(!el) return;
-                    el.style.transition = 'none';
-                    el.style.transform = `translateY(${direction === 'up' ? '10px' : '-10px'})`;
-                    requestAnimationFrame(() => {
-                        el.style.transition = 'opacity 0.4s, transform 0.4s';
-                        el.style.opacity = '1';
-                        el.style.transform = 'translateY(0)';
-                    });
-                });
-            }
-        } else {
-            setTimeout(safeInitAbout, 50);
-        }
+    function fadeOut(elements, direction, callback) {
+        elements.forEach(el => {
+            if(!el) return;
+            el.style.transition = 'opacity 0.3s, transform 0.3s';
+            el.style.opacity = '0';
+            el.style.transform = `translateY(${direction === 'up' ? '-10px' : '10px'})`;
+        });
+        setTimeout(callback, 300);
     }
-    window.addEventListener('load', safeInitAbout);
+
+    function fadeIn(elements, direction) {
+        elements.forEach(el => {
+            if(!el) return;
+            el.style.transition = 'none';
+            el.style.transform = `translateY(${direction === 'up' ? '10px' : '-10px'})`;
+            requestAnimationFrame(() => {
+                el.style.transition = 'opacity 0.4s, transform 0.4s';
+                el.style.opacity = '1';
+                el.style.transform = 'translateY(0)';
+            });
+        });
+    }
 </script>
 @endpush
