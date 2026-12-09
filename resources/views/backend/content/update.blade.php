@@ -60,7 +60,7 @@
                                 @if ($content->$field)
                                     <div class="mb-2 d-flex align-items-center gap-3 p-2 border rounded bg-light" id="thumbWrapper" style="max-width: fit-content;">
                                         <div class="position-relative">
-                                            <img width="110px" src="{{ asset('/') }}{{ $content->$field }}"
+                                            <img width="110px" alt="Current image" title="Currently saved image" src="{{ asset('/') }}{{ $content->$field }}"
                                                 class="border rounded p-1 bg-white" id="thumbCurrent"
                                                 onload="displayImageDimensions(this, 'thumbCurrentDim')">
                                         </div>
@@ -110,7 +110,7 @@
                                         @foreach ($images as $i => $img)
                                             <div class="card p-1 border shadow-sm text-center position-relative" id="imgItem{{ $i }}" style="width: 120px; background: #fff;">
                                                 <div style="position: relative;">
-                                                    <img style="width: 100%; height: 80px; object-fit: cover;" src="{{ asset('/') }}{{ $img }}"
+                                                    <img style="width: 100%; height: 80px; object-fit: cover;" alt="Existing image {{ $i + 1 }}" title="Saved image {{ $i + 1 }}" src="{{ asset('/') }}{{ $img }}"
                                                         class="border rounded p-1" id="existingImg{{ $i }}"
                                                         onload="displayCompactDimensions(this, 'dimExisting{{ $i }}')">
                                                     <span id="dimExisting{{ $i }}" class="badge bg-dark bg-opacity-75 text-white position-absolute bottom-0 start-0 m-1" style="font-size: 9px; font-weight: 500;">
@@ -458,6 +458,7 @@
 
             const img = document.createElement('img');
             img.src = URL.createObjectURL(input.files[0]);
+            img.alt = img.title = 'Image preview';
             img.style.cssText = 'height:80px; width:100px; object-fit:cover; border-radius:4px; border:1px solid #dee2e6;';
 
             const btn = document.createElement('button');
@@ -537,7 +538,7 @@
                 img.onload = function() {
                     container.innerHTML = `
                         <div class="card p-2 border shadow-sm position-relative" style="max-width: 220px; background: #fff;">
-                            <img src="${e.target.result}" style="width: 100%; height: 110px; object-fit: cover; border-radius: 4px;" class="border">
+                            <img src="${e.target.result}" alt="Image preview" title="Preview of the selected file" style="width: 100%; height: 110px; object-fit: cover; border-radius: 4px;" class="border">
                             <div class="mt-2 text-center">
                                 <span class="badge bg-primary text-white p-1 px-2 mb-1 d-inline-block" style="font-size: 11px;">
                                     <i class="bi bi-arrows-fullscreen me-1"></i>New: ${this.naturalWidth} × ${this.naturalHeight} px
@@ -570,6 +571,7 @@
 
                     const img = document.createElement('img');
                     img.src = URL.createObjectURL(file);
+                    img.alt = img.title = 'Image preview';
                     img.style.cssText = 'height:85px; width:100%; object-fit:cover; border-radius:4px;';
                     img.className = 'border';
 

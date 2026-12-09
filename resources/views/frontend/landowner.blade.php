@@ -8,7 +8,7 @@
 {{-- ===== HERO ===== --}}
 <section class="hero-fixed fixed top-0 left-0 w-full overflow-hidden h-[85vh]">
     <img src="{{ $contactHero?->img_path ?? asset('assets/images/contact-customer.jpg') }}"
-        alt="Contact Bhaiya Housing as a landowner" title="Contact Bhaiya Housing as a landowner" class="absolute inset-0 w-full h-full object-cover" />
+        alt="Contact Bhaiya Housing as a landowner" title="Photo: Contact Bhaiya Housing as a landowner" class="absolute inset-0 w-full h-full object-cover" />
     <div class="absolute inset-0 bg-black/50"></div>
 
     <div class="absolute inset-0 flex items-center px-6 sm:px-10 md:px-20">
@@ -159,7 +159,7 @@
 
                 <div class="absolute overflow-hidden shadow-xl w-[170px] sm:w-[200px] md:w-[260px] h-[210px] sm:h-[250px] md:h-[310px] left-0 top-[20px] md:top-[30px] z-10">
                     <img src="{{ $contactImages[1]->img_path ?? '' }}"
-                        alt="{{ $contactImages[1]->title ?? 'Interior' }}" title="{{ $contactImages[1]->title ?? 'Interior' }}"
+                        alt="{{ $contactImages[1]->title ?? 'Interior' }}" title="Photo: {{ $contactImages[1]->title ?? 'Interior' }}"
                         class="w-full h-full object-cover"
                         onerror="this.parentElement.style.background='#b8b0a8'; this.style.display='none';" />
                 </div>
@@ -173,7 +173,7 @@
 
                 <div class="absolute overflow-hidden shadow-2xl w-[170px] sm:w-[200px] md:w-[260px] h-[210px] sm:h-[250px] md:h-[310px] right-0 md:right-auto md:left-[220px] lg:left-[250px] top-[60px] md:top-[80px] z-20">
                     <img src="{{ $contactImages[0]->img_path ?? '' }}"
-                        alt="{{ $contactImages[0]->title ?? 'Dining' }}" title="{{ $contactImages[0]->title ?? 'Dining' }}"
+                        alt="{{ $contactImages[0]->title ?? 'Dining' }}" title="Photo: {{ $contactImages[0]->title ?? 'Dining' }}"
                         class="w-full h-full object-cover"
                         onerror="this.parentElement.style.background='#9a9290'; this.style.display='none';" />
                 </div>

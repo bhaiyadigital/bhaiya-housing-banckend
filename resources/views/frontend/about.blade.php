@@ -23,7 +23,7 @@
 
     <section class="about-hero relative w-full"
         style="min-height: 500px; height: clamp(400px, 45vw, 560px); margin: 0; padding: 0; left: 0; position: relative;">
-        <img src="{{ asset($about->img_path ?? '') }}" alt="{{ \App\Support\Seo::firstText($about->title ?? null) ?? 'About Bhaiya Housing' }}" title="{{ \App\Support\Seo::firstText($about->title ?? null) ?? 'About Bhaiya Housing' }}" width="1920" height="560"
+        <img src="{{ asset($about->img_path ?? '') }}" alt="{{ \App\Support\Seo::firstText($about->title ?? null) ?? 'About Bhaiya Housing' }}" title="Photo: {{ \App\Support\Seo::firstText($about->title ?? null) ?? 'About Bhaiya Housing' }}" width="1920" height="560"
             fetchpriority="high" loading="eager" decoding="async"
             class="absolute inset-0 w-full h-full object-cover object-center" />
         <div class="absolute inset-0 bg-black/55"></div>
@@ -125,7 +125,7 @@
                     data-aos-duration="1000">
                     @if ($leftImg)
                         <img src="{{ asset($leftImg) }}" width="600" height="900" loading="lazy" decoding="async"
-                            alt="Bhaiya Housing project" title="Bhaiya Housing project" class="w-full h-auto object-cover shadow-sm">
+                            alt="Bhaiya Housing project" title="Photo: Bhaiya Housing project" class="w-full h-auto object-cover shadow-sm">
                     @endif
                 </div>
 
@@ -137,7 +137,7 @@
                             data-aos-duration="1200">
 
                             <img src="{{ asset($topRightImg) }}" width="800" height="600" loading="lazy"
-                                decoding="async" alt="Bhaiya Housing project" title="Bhaiya Housing project" class="w-full h-auto object-cover shadow-sm">
+                                decoding="async" alt="Bhaiya Housing project" title="Photo: Bhaiya Housing project" class="w-full h-auto object-cover shadow-sm">
 
                             <!-- Stone decoration — hidden on small screens to prevent overflow -->
                             <div class="hidden sm:block absolute -bottom-16 md:-bottom-24 -left-8 md:-left-16 scroll-move z-[100]"
@@ -167,7 +167,7 @@
                             <div class="relative scroll-move" data-axis="Y">
 
                                 <img src="{{ asset($bottomRightImg) }}" width="600" height="400" loading="lazy"
-                                    decoding="async" alt="Bhaiya Housing project" title="Bhaiya Housing project"
+                                    decoding="async" alt="Bhaiya Housing project" title="Photo: Bhaiya Housing project"
                                     class="w-full h-auto object-cover shadow-sm">
 
                                 <!-- Stone decoration — hidden on small screens -->
@@ -280,7 +280,7 @@
                     <div class="w-[150px] h-[190px] sm:w-[280px] sm:h-[350px] md:w-[380px] md:h-[430px] overflow-hidden shadow-2xl border-4 border-zinc-800 bg-zinc-900">
                         <img id="timeline-img"
                             src="{{ $timelineItems->first()?->img_path ? asset($timelineItems->first()->img_path) : '' }}"
-                            alt="Bhaiya Housing history timeline" title="Bhaiya Housing history timeline" width="380" height="430" loading="lazy" decoding="async"
+                            alt="Bhaiya Housing history timeline" title="Photo: Bhaiya Housing history timeline" width="380" height="430" loading="lazy" decoding="async"
                             class="w-full h-full opacity-50 object-cover">
                     </div>
                 </div>
@@ -338,7 +338,7 @@
     <section class="relative w-full py-16 md:py-20 lg:py-32 bg-[#05100a] text-white overflow-hidden">
 
         <div class="absolute inset-0 z-0 pointer-events-none">
-            <img src="{{ asset($leadersMessage?->img_path ?? '') }}" alt="Message from our leaders" title="Message from our leaders" class="w-full h-full object-cover">
+            <img src="{{ asset($leadersMessage?->img_path ?? '') }}" alt="Message from our leaders" title="Photo: Message from our leaders" class="w-full h-full object-cover">
         </div>
 
         <div class="container mx-auto px-0 md:px-6 lg:px-14 relative z-10">
@@ -357,7 +357,7 @@
 
                         <div class="w-full md:w-1/2 relative px-0">
                             <div class="relative z-10 overflow-hidden shadow-2xl">
-                                <img src="{{ asset($leader->img_path ?? '') }}" alt="{{ $personLabel($leader) }}" title="{{ $personLabel($leader) }}"
+                                <img src="{{ asset($leader->img_path ?? '') }}" alt="{{ $personLabel($leader) }}" title="Photo: {{ $personLabel($leader) }}"
                                     width="600" height="650" loading="lazy" decoding="async"
                                     class="w-full h-[380px] sm:h-[480px] md:h-[550px] lg:h-[650px] grayscale hover:grayscale-0 transition-all duration-700 object-cover">
                             </div>
@@ -403,7 +403,7 @@
 
                         <div class="w-full md:w-1/2 relative px-0">
                             <div class="relative z-10 overflow-hidden shadow-2xl border-l-4 border-emerald-900/30">
-                                <img src="{{ asset($leader->img_path ?? '') }}" alt="{{ $personLabel($leader) }}" title="{{ $personLabel($leader) }}"
+                                <img src="{{ asset($leader->img_path ?? '') }}" alt="{{ $personLabel($leader) }}" title="Photo: {{ $personLabel($leader) }}"
                                     width="600" height="650" loading="lazy" decoding="async"
                                     class="w-full h-[380px] sm:h-[480px] md:h-[550px] lg:h-[650px] grayscale hover:grayscale-0 transition-all duration-700 object-cover">
                             </div>
@@ -441,7 +441,7 @@
                     <div class="group" data-aos="fade-up" data-aos-delay="{{ (($index % 4) + 1) * 100 }}">
                         <div class="aspect-[4/5] overflow-hidden bg-gray-200 mb-3 md:mb-4 shadow-sm">
                             <img src="{{ asset($member->img_path) }}" width="400" height="500" loading="lazy"
-                                decoding="async" alt="{{ $personLabel($member) }}" title="{{ $personLabel($member) }}" class="w-full h-full object-cover">
+                                decoding="async" alt="{{ $personLabel($member) }}" title="Photo: {{ $personLabel($member) }}" class="w-full h-full object-cover">
                         </div>
                         <p class="text-lg sm:text-xl md:text-2xl font-bold text-gray-800">{{ $member->title }}</p>
                         <p class="text-sm sm:text-base md:text-lg text-gray-500 font-medium">{{ $member->name }}</p>
@@ -480,14 +480,14 @@
                 @if ($aboutBhaiya?->img_path)
                     <div class="md:col-span-4 scroll-move" data-axis="y" data-aos="fade-right"
                         data-aos-duration="1000">
-                        <img src="{{ asset($aboutBhaiya->img_path) }}" alt="About Bhaiya Housing" title="About Bhaiya Housing"
+                        <img src="{{ asset($aboutBhaiya->img_path) }}" alt="About Bhaiya Housing" title="Photo: About Bhaiya Housing"
                             class="w-full h-full object-cover ">
                     </div>
                 @endif
                 @if ($aboutRightImg)
                     <div class="md:col-span-8" data-aos="fade-left" data-aos-duration="1000">
                         <img src="{{ asset($aboutRightImg) }}" width="1200" height="600" loading="lazy"
-                            decoding="async" alt="About Bhaiya Housing" title="About Bhaiya Housing" class="w-full h-full object-cover ">
+                            decoding="async" alt="About Bhaiya Housing" title="Photo: About Bhaiya Housing" class="w-full h-full object-cover ">
                     </div>
                 @endif
             </div>
@@ -527,7 +527,7 @@
         <div class="relative w-full overflow-visible mb-0 pb-0">
             @if ($aboutBhaiyaGroup?->img_path)
                 <div class="w-full">
-                    <img src="{{ asset($aboutBhaiyaGroup->img_path) }}" alt="Bhaiya Group" title="Bhaiya Group" width="1920" height="350"
+                    <img src="{{ asset($aboutBhaiyaGroup->img_path) }}" alt="Bhaiya Group" title="Photo: Bhaiya Group" width="1920" height="350"
                         loading="lazy" decoding="async" class="w-full h-[220px] md:h-[350px] object-cover block">
                 </div>
             @endif
@@ -539,7 +539,7 @@
                         <img src="{{ asset('images/stone-bg.svg') }}" width="48" height="48" loading="lazy"
                             alt="" aria-hidden="true" class="w-full h-full object-contain">
                     </div>
-                    <img src="{{ asset($groupOverflowImg) }}" alt="Bhaiya Housing building" title="Bhaiya Housing building" width="400" height="300"
+                    <img src="{{ asset($groupOverflowImg) }}" alt="Bhaiya Housing building" title="Photo: Bhaiya Housing building" width="400" height="300"
                         loading="lazy" decoding="async"
                         class="w-[100px] sm:w-[160px] md:w-[300px] lg:w-[400px] h-auto object-cover block">
                 </div>
