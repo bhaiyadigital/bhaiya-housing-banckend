@@ -61,11 +61,6 @@
                                     </h3>
                                  
                                 </div>
-                                <a href="{{ route('office.locations.show', \Illuminate\Support\Str::slug($office->title)) }}"
-                                    aria-label="View {{ $office->title }} details" title="View {{ $office->title }} details"
-                                    class="shrink-0 text-gray-400 hover:text-[#C0A46F] transition-colors">
-                                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg>
-                                </a>
                             </div>
 
                             {{-- Address --}}
@@ -85,8 +80,8 @@
 
                             {{-- Phone & Email after address (site fallback when office fields are empty) --}}
                             @php
-                                $officePhone = $office->short ? null : ($setting->extra ?? null);
-                                $officeEmail = $office->body_3 ? null : ($setting->short ?? null);
+                                $officePhone = $office->short ? null : (($setting->extra ?? null) ?: '+880 1938-886333');
+                                $officeEmail = $office->body_3 ? null : (($setting->short ?? null) ?: 'info@bhaiyahousing.com');
                             @endphp
                             @if ($officePhone || $officeEmail)
                                 <div class="mb-4">

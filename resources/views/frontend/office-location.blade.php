@@ -59,8 +59,8 @@
 
                     {{-- Phone & Email after address --}}
                     @php
-                        $officePhone = $office->short ?: ($setting->extra ?? null);
-                        $officeEmail = $office->body_3 ?: ($setting->short ?? null);
+                        $officePhone = $office->short ?: (($setting->extra ?? null) ?: '+880 1938-886333');
+                        $officeEmail = $office->body_3 ?: (($setting->short ?? null) ?: 'info@bhaiyahousing.com');
                     @endphp
                     @if ($officePhone || $officeEmail)
                         <div class="mb-4">
