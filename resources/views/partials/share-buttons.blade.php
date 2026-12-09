@@ -4,10 +4,10 @@
     $shareUrl = url()->current();
     $shareTitle = $shareTitle ?? ($setting->title ?? 'Bhaiya Housing');
     $youtubeSocial = isset($socials) ? $socials->first(fn ($s) => str_contains(strtolower($s->title ?? $s->name ?? ''), 'youtube')) : null;
-    $shareBtn = 'inline-flex items-center justify-center w-10 h-10 rounded-full border border-gray-200 bg-gray-50 text-gray-700 hover:bg-[#C0A46F] hover:border-[#C0A46F] hover:text-white transition-colors [&_svg]:w-[18px] [&_svg]:h-[18px] [&_svg]:block';
+    $shareBtn = 'inline-flex items-center justify-center w-8 h-8 rounded-full border border-gray-200 bg-gray-50 text-gray-500 hover:bg-[#C0A46F] hover:border-[#C0A46F] hover:text-white transition-colors [&_svg]:w-[14px] [&_svg]:h-[14px] [&_svg]:block';
 @endphp
 <div class="flex items-center gap-2" aria-label="Share this page">
-    <span class="text-sm font-medium text-gray-500 mr-1">Share:</span>
+    <span class="text-xs font-medium text-gray-500 mr-1">Share:</span>
     <a href="https://www.facebook.com/sharer/sharer.php?u={{ urlencode($shareUrl) }}" target="_blank" rel="noopener"
         aria-label="Share on Facebook" title="Share on Facebook" class="{{ $shareBtn }}">
         <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/></svg>
