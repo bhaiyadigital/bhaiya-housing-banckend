@@ -111,8 +111,8 @@
                                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 pl-6 text-sm">
                                         @if ($office->short)
                                             <div>
-                                                <span class="block text-[11px] text-gray-400 font-medium">Primary Phone</span>
-                                                <a href="tel:{{ preg_replace('/[^0-9+]/', '', $office->short) }}" class="font-medium text-gray-800 hover:text-[#C0A46F] transition-colors">
+                                                <span class="block text-sm text-gray-600 leading-relaxed">Primary Phone</span>
+                                                <a href="tel:{{ preg_replace('/[^0-9+]/', '', $office->short) }}" class="text-sm text-gray-600 leading-relaxed no-underline">
                                                     {{ $office->short }}
                                                 </a>
                                             </div>
@@ -120,8 +120,8 @@
 
                                         @if ($office->body_3)
                                             <div>
-                                                <span class="block text-[11px] text-gray-400 font-medium">Email</span>
-                                                <a href="mailto:{{ $office->body_3 }}" class="font-medium text-gray-800 hover:text-[#C0A46F] transition-colors truncate block" title="{{ $office->body_3 }}">
+                                                <span class="block text-sm text-gray-600 leading-relaxed">Email</span>
+                                                <a href="mailto:{{ $office->body_3 }}" class="text-sm text-gray-600 leading-relaxed no-underline truncate block" title="{{ $office->body_3 }}">
                                                     {{ $office->body_3 }}
                                                 </a>
                                             </div>
