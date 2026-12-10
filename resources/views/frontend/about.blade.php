@@ -277,11 +277,11 @@
         <div class="relative flex items-center justify-center w-full md:w-auto">
             <div class="relative z-10" data-aos="zoom-in" data-aos-duration="1200">
                 <div class="transform -rotate-6">
-                    <div class="w-[150px] h-[190px] sm:w-[280px] sm:h-[350px] md:w-[380px] md:h-[430px] overflow-hidden shadow-2xl border-4 border-zinc-800 bg-white">
+                    <div class="w-[150px] h-[190px] sm:w-[280px] sm:h-[350px] md:w-[380px] md:h-[430px] overflow-hidden shadow-2xl border-4 border-zinc-800 bg-white flex items-center justify-center">
                         <img id="timeline-img"
                             src="{{ $timelineItems->first()?->img_path ? asset($timelineItems->first()->img_path) : '' }}"
-                            alt="Bhaiya Housing history timeline" title="Photo: Bhaiya Housing history timeline" width="380" height="430" loading="lazy" decoding="async"
-                            class="w-full h-full object-contain">
+                            alt="Bhaiya Housing history timeline" title="Photo: Bhaiya Housing history timeline" loading="lazy" decoding="async"
+                            class="max-w-full max-h-full w-auto h-auto object-contain">
                     </div>
                 </div>
             </div>
