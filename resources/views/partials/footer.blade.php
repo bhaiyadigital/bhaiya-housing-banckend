@@ -236,7 +236,7 @@
             Corporate Office:
           </p>
           <a href="{{ 'https://www.google.com/maps/search/?api=1&query=' . urlencode(strip_tags($setting->body_2)) }}" target="_blank" rel="noopener" aria-label="Corporate office on Google Maps" class="no-underline">
-            <div class="mobile-corp-address">
+            <div class="mobile-corp-address pl-7">
               {!! $setting->body_2 !!}
             </div>
           </a>
@@ -253,7 +253,7 @@
             Head Office:
           </p>
           <a href="{{ 'https://www.google.com/maps/search/?api=1&query=' . urlencode(strip_tags($setting->body)) }}" target="_blank" rel="noopener" aria-label="Head office on Google Maps" class="no-underline">
-            <div class="mobile-head-office-address">
+            <div class="mobile-head-office-address pl-7">
               {!! $setting->body !!}
             </div>
           </a>
@@ -314,7 +314,7 @@
             Corporate Office:
           </p>
           <a href="{{ 'https://www.google.com/maps/search/?api=1&query=' . urlencode(strip_tags($setting->body_2)) }}" target="_blank" rel="noopener" aria-label="Corporate office on Google Maps" class="no-underline">
-            <div class="desktop-corp-address text-[18px] font-light leading-relaxed">
+            <div class="desktop-corp-address text-[18px] font-light leading-relaxed pl-6">
               {!! $setting->body_2 !!}
             </div>
           </a>
@@ -332,7 +332,7 @@
             Head Office:
           </p>
           <a href="{{ 'https://www.google.com/maps/search/?api=1&query=' . urlencode(strip_tags($setting->body)) }}" target="_blank" rel="noopener" aria-label="Head office on Google Maps" class="no-underline">
-            <div class="desktop-head-office-address text-[18px] font-light leading-relaxed">
+            <div class="desktop-head-office-address text-[18px] font-light leading-relaxed pl-6">
               {!! $setting->body !!}
             </div>
           </a>

@@ -78,26 +78,6 @@
                                 </div>
                             @endif
 
-                            {{-- Phone & Email after address (site fallback when office fields are empty) --}}
-                            @php
-                                $officePhone = $office->short ? null : (($setting->extra ?? null) ?: '+880 1938-886333');
-                                $officeEmail = $office->body_3 ? null : (($setting->short ?? null) ?: 'info@bhaiyahousing.com');
-                            @endphp
-                            @if ($officePhone || $officeEmail)
-                                <div class="mb-4">
-                                    @if ($officePhone)
-                                        <p class="text-sm text-gray-600 leading-relaxed pl-6">
-                                            <a href="tel:{{ preg_replace('/[^0-9+]/', '', $officePhone) }}" class="text-inherit no-underline">{{ $officePhone }}</a>
-                                        </p>
-                                    @endif
-                                    @if ($officeEmail)
-                                        <p class="text-sm text-gray-600 leading-relaxed pl-6">
-                                            <a href="mailto:{{ $officeEmail }}" class="text-inherit no-underline">{{ $officeEmail }}</a>
-                                        </p>
-                                    @endif
-                                </div>
-                            @endif
-
                             {{-- Phone & Contact Info --}}
                             @if ($office->short || $office->body_3)
                                 <div class="mb-5">
