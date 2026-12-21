@@ -137,7 +137,7 @@
                                         <label class="form-label small">Facing</label>
                                         <select name="extra_facing" id="extraFacing" class="form-select form-select-sm">
                                             <option value="">-- Select --</option>
-                                            @foreach (['North', 'South', 'East', 'West', 'North-East', 'North-West'] as $dir)
+                                            @foreach (['North', 'South', 'East', 'West', 'North-East', 'North-West', 'East-West', 'Possible Road'] as $dir)
                                                 <option value="{{ $dir }}"
                                                     {{ ($extra['facing'] ?? '') === $dir ? 'selected' : '' }}>
                                                     {{ $dir }}</option>
