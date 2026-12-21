@@ -74,6 +74,7 @@ class ContentController extends Controller
             'title_body_3'  => $request->input('extra_title_body_3'),
             'status_body_4'   => $request->input('extra_status_body_4', '1'),
             'title_body_4'  => $request->input('extra_title_body_4'),
+            'custom_fields' => $this->customFields($request),
         ]);
 
         $this->makeHeroCopy($request->input('type'), $paths ?? []);
@@ -277,7 +278,7 @@ class ContentController extends Controller
             'title_body_3'  => $request->input('extra_title_body_3'),
             'status_body_4'   => $request->input('extra_status_body_4'),
             'title_body_4'  => $request->input('extra_title_body_4'),
-
+            'custom_fields' => $this->customFields($request),
         ]);
 
         // ── Save ───────────────────────────────────────────────────
@@ -395,6 +396,37 @@ class ContentController extends Controller
 
         return 'videos/' . $videoName;
     }
+    /**
+     * Custom Key / Name / Value rows from the Project Details form, saved as extra['custom_fields'].
+     * Key becomes a clean slug (spaces -> _), duplicate keys are dropped, empty rows are skipped.
+     */
+    private function customFields(Request $request): array
+    {
+        $keys   = (array) $request->input('custom_key', []);
+        $names  = (array) $request->input('custom_name', []);
+        $values = (array) $request->input('custom_value', []);
+
+        $fields = [];
+        $seen   = [];
+        foreach ($keys as $i => $rawKey) {
+            $key = \Illuminate\Support\Str::slug(trim((string) $rawKey), '_');
+            if ($key === '' || isset($seen[$key])) {
+                continue;
+            }
+            $seen[$key] = true;
+
+            $name  = trim((string) ($names[$i] ?? ''));
+            $value = trim((string) ($values[$i] ?? ''));
+            $fields[] = [
+                'key'   => $key,
+                'name'  => $name !== '' ? $name : $key,
+                'value' => $value,
+            ];
+        }
+
+        return $fields;
+    }
+
     public function reorder(Request $request)
     {
         $order = $request->order;

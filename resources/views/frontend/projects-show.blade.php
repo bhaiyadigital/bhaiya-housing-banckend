@@ -273,6 +273,16 @@
                              </div>
                          @endif
 
+                         {{-- Custom fields added from the admin Project Details form --}}
+                         @foreach (($extra['custom_fields'] ?? []) as $field)
+                             @if (!empty($field['value']))
+                                 <div class="flex gap-8 py-4" style="border-bottom:1px solid #e0dbd4;">
+                                     <p class="text-sm font-light text-gray-500 w-40 flex-shrink-0">{{ $field['name'] ?? $field['key'] }}</p>
+                                     <p class="text-sm font-light text-gray-700">{{ $field['value'] }}</p>
+                                 </div>
+                             @endif
+                         @endforeach
+
                      </div>
                  </div>
 

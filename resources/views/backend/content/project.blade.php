@@ -131,6 +131,9 @@
                         </div>
                     </div>
 
+                    {{-- Custom Key / Name / Value fields --}}
+                    @include('backend.content.partials.custom-fields', ['customFields' => []])
+
                     {{-- Descriptions --}}
                     <div class="row">
                         <div class="col-md-12 mb-3">
