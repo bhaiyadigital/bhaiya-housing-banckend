@@ -75,6 +75,7 @@ class ContentController extends Controller
             'status_body_4'   => $request->input('extra_status_body_4', '1'),
             'title_body_4'  => $request->input('extra_title_body_4'),
             'custom_fields' => $this->customFields($request),
+            'features'      => $this->featureList($request),
         ]);
 
         $this->makeHeroCopy($request->input('type'), $paths ?? []);
@@ -279,6 +280,7 @@ class ContentController extends Controller
             'status_body_4'   => $request->input('extra_status_body_4'),
             'title_body_4'  => $request->input('extra_title_body_4'),
             'custom_fields' => $this->customFields($request),
+            'features'      => $this->featureList($request),
         ]);
 
         // ── Save ───────────────────────────────────────────────────
@@ -430,6 +432,14 @@ class ContentController extends Controller
         }
 
         return $fields;
+    }
+
+    /** Featured-feature text entries from the Project Details form (blank rows dropped). */
+    private function featureList(Request $request): array
+    {
+        $items = array_map(fn($v) => trim((string) $v), (array) $request->input('extra_features', []));
+
+        return array_values(array_filter($items, fn($v) => $v !== ''));
     }
 
     public function reorder(Request $request)

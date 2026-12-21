@@ -164,13 +164,14 @@
                                         </select>
                                     </div>
                                 </div>
+                            {{-- Featured features: text list, shown on the page when Featured? = Yes --}}
+                            @include('backend.content.partials.featured-features', ['features' => $extra['features'] ?? []])
                             </div>
                         </div>
                     </div>
 
                     {{-- Custom Key / Name / Value fields --}}
                     @include('backend.content.partials.custom-fields', ['customFields' => $extra['custom_fields'] ?? []])
-
                     {{-- Descriptions with Individual Status --}}
                     <div class="row mt-4">
                         {{-- Body 3: Short Description --}}

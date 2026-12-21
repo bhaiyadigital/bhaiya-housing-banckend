@@ -342,9 +342,13 @@
              </div>
          </section>
      @endif
-     {{-- MODERN FACILITIES SECTION HIDDEN: remove `false &&` below to show it again (featured projects only).
-          Its text is the same hard-coded list for every project (2,250 sq. ft., gym, rooftop garden...). --}}
-     @if (false && in_array(strtoupper((string) ($extra['featured'] ?? $project->featured ?? '')), ['YES', '1', 'TRUE'], true))
+     {{-- FEATURES SECTION: shown only when the project is Featured = Yes.
+          Lists the text entries the admin added under "Featured Features" in Project Details. --}}
+     @php
+         $isFeatured = in_array(strtoupper((string) ($extra['featured'] ?? $project->featured ?? '')), ['YES', '1', 'TRUE'], true);
+         $features   = array_values(array_filter(array_map('trim', (array) ($extra['features'] ?? [])), fn ($v) => $v !== ''));
+     @endphp
+     @if ($isFeatured && count($features))
      <section class="relative z-10 w-full overflow-hidden" style="font-family:'Jost',sans-serif;">
 
          <!-- BG Image -->
@@ -355,166 +359,20 @@
          </div>
 
          <!-- Content -->
-         <div class="relative z-10 container mx-auto px-6 lg:px-14 pt-16 pb-0">
+         <div class="relative z-10 container mx-auto px-6 lg:px-14 pt-16 pb-16">
 
-             <!-- Heading -->
              <h2 class="text-white font-light mb-16" style="font-size:clamp(24px,4vw,56px); font-weight:300;">
                  Modern facilities for comfortable living
              </h2>
 
-             <!-- Grid -->
-             <div class="w-full" style="border-top:1px solid rgba(255,255,255,0.15);">
-
-                 <!-- Row 1 -->
-                 <div class="flex" style="border-bottom:1px solid rgba(255,255,255,0.15);">
-
-                     <!-- Spacious Apartments -->
-                     <div class="flex-1 flex flex-col justify-between py-10 pr-8 hover:bg-white/5 transition-all duration-300 cursor-pointer"
-                         style="border-right:1px solid rgba(255,255,255,0.15);">
-                         <svg class="w-8 h-8 mb-16 opacity-80" viewBox="0 0 32 32" fill="none" stroke="white"
-                             stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-                             <rect x="4" y="8" width="24" height="20" rx="1" />
-                             <path d="M10 28V20h12v8" />
-                             <path d="M4 14h24" />
-                             <path d="M13 8V4h6v4" />
-                         </svg>
-                         <p class="text-white text-xs font-light uppercase opacity-80"
-                             style="letter-spacing:0.1em; line-height:1.8;">Spacious 2,250 Sq. Ft.<br />Apartments</p>
+             <!-- One cell per feature -->
+             <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); border-top:1px solid rgba(255,255,255,0.15); border-left:1px solid rgba(255,255,255,0.15);">
+                 @foreach ($features as $feature)
+                     <div class="py-10 px-8 hover:bg-white/5 transition-all duration-300"
+                         style="border-right:1px solid rgba(255,255,255,0.15); border-bottom:1px solid rgba(255,255,255,0.15);">
+                         <p class="text-white text-xs font-light uppercase opacity-80" style="letter-spacing:0.1em; line-height:1.8;">{{ $feature }}</p>
                      </div>
-
-                     <!-- Smart Access -->
-                     <div class="flex-1 flex flex-col justify-between py-10 px-8 hover:bg-white/5 transition-all duration-300 cursor-pointer"
-                         style="border-right:1px solid rgba(255,255,255,0.15);">
-                         <svg class="w-8 h-8 mb-16 opacity-80" viewBox="0 0 32 32" fill="none" stroke="white"
-                             stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-                             <circle cx="16" cy="16" r="10" />
-                             <circle cx="16" cy="16" r="4" />
-                             <path d="M16 2v4M16 26v4M2 16h4M26 16h4" />
-                         </svg>
-                         <p class="text-white text-xs font-light uppercase opacity-80"
-                             style="letter-spacing:0.1em; line-height:1.8;">Smart Access Control &amp;<br />Fire Safety</p>
-                     </div>
-
-                     <!-- Gym & Rooftop -->
-                     <div class="flex-1 flex flex-col justify-between py-10 px-8 hover:bg-white/5 transition-all duration-300 cursor-pointer"
-                         style="border-right:1px solid rgba(255,255,255,0.15);">
-                         <svg class="w-8 h-8 mb-16 opacity-80" viewBox="0 0 32 32" fill="none" stroke="white"
-                             stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-                             <path d="M4 16h4M24 16h4M8 16h2V10h4v12h4V10h4v6h2" />
-                             <circle cx="4" cy="16" r="2" />
-                             <circle cx="28" cy="16" r="2" />
-                         </svg>
-                         <p class="text-white text-xs font-light uppercase opacity-80"
-                             style="letter-spacing:0.1em; line-height:1.8;">Modern Gym &amp;<br />Rooftop Garden</p>
-                     </div>
-
-                     <!-- Children's Play Area -->
-                     <div class="flex-1 flex flex-col justify-between py-10 px-8 hover:bg-white/5 transition-all duration-300 cursor-pointer"
-                         style="border-right:1px solid rgba(255,255,255,0.15);">
-                         <svg class="w-8 h-8 mb-16 opacity-80" viewBox="0 0 32 32" fill="none" stroke="white"
-                             stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-                             <circle cx="16" cy="8" r="4" />
-                             <path d="M10 28v-8a6 6 0 0112 0v8" />
-                             <path d="M6 22h4M22 22h4" />
-                         </svg>
-                         <p class="text-white text-xs font-light uppercase opacity-80"
-                             style="letter-spacing:0.1em; line-height:1.8;">Children's Play Area &amp;<br />Easy City
-                             Access</p>
-                     </div>
-
-                     <!-- Walking Paths -->
-                     <div
-                         class="flex-1 flex flex-col justify-between py-10 pl-8 hover:bg-white/5 transition-all duration-300 cursor-pointer">
-                         <svg class="w-8 h-8 mb-16 opacity-80" viewBox="0 0 32 32" fill="none" stroke="white"
-                             stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-                             <path d="M6 28L16 8l10 20" />
-                             <path d="M10 20h12" />
-                             <path d="M16 8V4" />
-                             <path d="M13 4h6" />
-                         </svg>
-                         <p class="text-white text-xs font-light uppercase opacity-80"
-                             style="letter-spacing:0.1em; line-height:1.8;">Walking Paths &amp;<br />Landscaped
-                             Surroundings</p>
-                     </div>
-
-                 </div>
-
-                 <!-- Row 2 -->
-                 <div class="flex">
-
-                     <!-- CCTV -->
-                     <div class="flex-1 flex flex-col justify-between py-10 pr-8 hover:bg-white/5 transition-all duration-300 cursor-pointer"
-                         style="border-right:1px solid rgba(255,255,255,0.15);">
-                         <svg class="w-8 h-8 mb-16 opacity-80" viewBox="0 0 32 32" fill="none" stroke="white"
-                             stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-                             <circle cx="16" cy="14" r="6" />
-                             <circle cx="16" cy="14" r="2" />
-                             <path d="M16 20v8M10 28h12" />
-                             <path d="M8 8l-4-4M24 8l4-4" />
-                         </svg>
-                         <p class="text-white text-xs font-light uppercase opacity-80"
-                             style="letter-spacing:0.1em; line-height:1.8;">24/7 Security &amp;<br />CCTV Surveillance</p>
-                     </div>
-
-                     <!-- Elevator -->
-                     <div class="flex-1 flex flex-col justify-between py-10 px-8 hover:bg-white/5 transition-all duration-300 cursor-pointer"
-                         style="border-right:1px solid rgba(255,255,255,0.15);">
-                         <svg class="w-8 h-8 mb-16 opacity-80" viewBox="0 0 32 32" fill="none" stroke="white"
-                             stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-                             <rect x="6" y="2" width="20" height="28" rx="1" />
-                             <path d="M12 12l4-4 4 4M12 20l4 4 4-4" />
-                             <line x1="16" y1="8" x2="16" y2="24" />
-                         </svg>
-                         <p class="text-white text-xs font-light uppercase opacity-80"
-                             style="letter-spacing:0.1em; line-height:1.8;">High-Speed Elevators &amp;<br />Power Backup
-                         </p>
-                     </div>
-
-                     <!-- Parking -->
-                     <div class="flex-1 flex flex-col justify-between py-10 px-8 hover:bg-white/5 transition-all duration-300 cursor-pointer"
-                         style="border-right:1px solid rgba(255,255,255,0.15);">
-                         <svg class="w-8 h-8 mb-16 opacity-80" viewBox="0 0 32 32" fill="none" stroke="white"
-                             stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-                             <rect x="2" y="10" width="28" height="16" rx="2" />
-                             <path d="M8 26v4M24 26v4" />
-                             <path d="M2 16h28" />
-                             <circle cx="9" cy="22" r="2" />
-                             <circle cx="23" cy="22" r="2" />
-                         </svg>
-                         <p class="text-white text-xs font-light uppercase opacity-80"
-                             style="letter-spacing:0.1em; line-height:1.8;">Secure Parking &amp;<br />Community Hall</p>
-                     </div>
-
-                     <!-- Maintenance -->
-                     <div class="flex-1 flex flex-col justify-between py-10 px-8 hover:bg-white/5 transition-all duration-300 cursor-pointer"
-                         style="border-right:1px solid rgba(255,255,255,0.15);">
-                         <svg class="w-8 h-8 mb-16 opacity-80" viewBox="0 0 32 32" fill="none" stroke="white"
-                             stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-                             <circle cx="16" cy="16" r="4" />
-                             <path
-                                 d="M16 2v4M16 26v4M2 16h4M26 16h4M6.34 6.34l2.83 2.83M22.83 22.83l2.83 2.83M6.34 25.66l2.83-2.83M22.83 9.17l2.83-2.83" />
-                         </svg>
-                         <p class="text-white text-xs font-light uppercase opacity-80"
-                             style="letter-spacing:0.1em; line-height:1.8;">Dedicated Maintenance<br />Team</p>
-                     </div>
-
-                     <!-- Retail -->
-                     <div
-                         class="flex-1 flex flex-col justify-between py-10 pl-8 hover:bg-white/5 transition-all duration-300 cursor-pointer">
-                         <svg class="w-8 h-8 mb-16 opacity-80" viewBox="0 0 32 32" fill="none" stroke="white"
-                             stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-                             <path d="M4 6h24l-2 10H6L4 6z" />
-                             <path d="M6 16v10h20V16" />
-                             <path d="M13 28v-6h6v6" />
-                             <path d="M4 6H2M30 6h-2" />
-                         </svg>
-                         <p class="text-white text-xs font-light uppercase opacity-80"
-                             style="letter-spacing:0.1em; line-height:1.8;">Convenient Retail and<br />Dining Spaces Nearby
-                         </p>
-                     </div>
-
-                 </div>
-
+                 @endforeach
              </div>
          </div>
 
