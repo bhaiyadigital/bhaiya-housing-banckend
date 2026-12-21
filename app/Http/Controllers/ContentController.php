@@ -397,30 +397,35 @@ class ContentController extends Controller
         return 'videos/' . $videoName;
     }
     /**
-     * Custom Key / Name / Value rows from the Project Details form, saved as extra['custom_fields'].
-     * Key becomes a clean slug (spaces -> _), duplicate keys are dropped, empty rows are skipped.
+     * Custom Name / Value rows from the Project Details form, saved as extra['custom_fields'].
+     * The key is generated from the Name (rera no -> rera_no) and made unique (rera_no, rera_no_2, ...).
+     * Rows without a Name are skipped.
      */
     private function customFields(Request $request): array
     {
-        $keys   = (array) $request->input('custom_key', []);
         $names  = (array) $request->input('custom_name', []);
         $values = (array) $request->input('custom_value', []);
 
         $fields = [];
-        $seen   = [];
-        foreach ($keys as $i => $rawKey) {
-            $key = \Illuminate\Support\Str::slug(trim((string) $rawKey), '_');
-            if ($key === '' || isset($seen[$key])) {
+        $used   = [];
+        foreach ($names as $i => $rawName) {
+            $name = trim((string) $rawName);
+            if ($name === '') {
                 continue;
             }
-            $seen[$key] = true;
 
-            $name  = trim((string) ($names[$i] ?? ''));
-            $value = trim((string) ($values[$i] ?? ''));
+            $base = \Illuminate\Support\Str::slug($name, '_') ?: 'field';
+            $key  = $base;
+            $n    = 2;
+            while (isset($used[$key])) {
+                $key = $base . '_' . $n++;
+            }
+            $used[$key] = true;
+
             $fields[] = [
                 'key'   => $key,
-                'name'  => $name !== '' ? $name : $key,
-                'value' => $value,
+                'name'  => $name,
+                'value' => trim((string) ($values[$i] ?? '')),
             ];
         }
 
