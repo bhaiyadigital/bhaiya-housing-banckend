@@ -99,7 +99,6 @@
                                             <input type="text" name="extra_availability_text" id="extraAvailabilityText"
                                                 class="form-control form-control-sm" maxlength="120"
                                                 placeholder="Write availability text">
-                                            <small class="text-muted">Text likhle UI te Availability er jaygay etai show korbe. Blank rakhle Available show korbe.</small>
                                         </div>
                                         <button type="button" class="btn btn-sm btn-outline-success w-100 mt-2"
                                             onclick="toggleCustomAvailability()">+ Add Availability</button>
