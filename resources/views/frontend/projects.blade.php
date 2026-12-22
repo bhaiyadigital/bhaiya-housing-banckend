@@ -159,21 +159,21 @@
                          class="block group" data-id="{{ $p['id'] }}"
                          @if ($loop->index >= 8) style="display:none" @endif>
                          <div class="group cursor-pointer pl-4 md:pl-0">
-                             <div class="overflow-hidden mb-4 aspect-[4/5] w-full" style="position:relative;">
+                             <div class="overflow-hidden mb-4 aspect-[4/3] md:aspect-[4/5] w-full" style="position:relative;">
                                  @if ($p['sold_out'])
-                                     <span style="position:absolute;top:12px;left:12px;z-index:2;background:#b91c1c;color:#fff;font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;padding:5px 12px;border-radius:3px;">Sold Out</span>
+                                     <span class="absolute top-2 left-2 md:top-3 md:left-3 z-[2] text-white text-[10px] md:text-xs font-semibold tracking-[.08em] uppercase px-2 py-1 md:px-3 md:py-[5px] rounded-[3px] whitespace-nowrap" style="background:#b91c1c;">Sold Out</span>
                                  @elseif (($p['availability'] ?? '') === 'available')
-                                     <span style="position:absolute;top:12px;left:12px;z-index:2;background:#3d89ff;color:#fff;font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;padding:5px 12px;border-radius:3px;max-width:calc(100% - 24px);">{{ ($p['availability_text'] ?? '') !== '' ? $p['availability_text'] : 'Available' }}</span>
+                                     <span class="absolute top-2 left-2 md:top-3 md:left-3 z-[2] text-white text-[10px] md:text-xs font-semibold tracking-[.08em] uppercase px-2 py-1 md:px-3 md:py-[5px] rounded-[3px]" style="background:#3d89ff;max-width:calc(100% - 16px);">{{ ($p['availability_text'] ?? '') !== '' ? $p['availability_text'] : 'Available' }}</span>
                                  @elseif (($p['availability'] ?? '') === 'limited-units-available')
-                                     <span style="position:absolute;top:12px;left:12px;z-index:2;background:#3d89ff;color:#fff;font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;padding:5px 12px;border-radius:3px;">Limited Units Available</span>
+                                     <span class="absolute top-2 left-2 md:top-3 md:left-3 z-[2] text-white text-[10px] md:text-xs font-semibold tracking-[.08em] uppercase px-2 py-1 md:px-3 md:py-[5px] rounded-[3px] whitespace-nowrap" style="background:#3d89ff;">Limited Units Available</span>
                                  @endif
                                  <img src="{{ $p['img'] }}" alt="{{ $cardTitle }}" title="Photo: {{ $cardTitle }}" loading="lazy"
                                      class="w-full h-full object-cover transition-transform duration-700 ease-in-out group-hover:scale-105"
                                      onerror="this.parentElement.style.background='#c8bfb0'; this.style.display='none';" />
                              </div>
                              <div class="px-2 md:px-0">
-                                 <h3 class="text-lg md:text-xl font-medium text-gray-900">{{ $cardTitle }}</h3>
-                                 <p class="text-sm text-gray-500 mt-1">{{ html_entity_decode($p['location'] ?? '', ENT_QUOTES | ENT_HTML5, 'UTF-8') }}</p>
+                                 <h3 class="text-base md:text-xl font-medium text-gray-900">{{ $cardTitle }}</h3>
+                                 <p class="text-xs md:text-sm text-gray-500 mt-1">{{ html_entity_decode($p['location'] ?? '', ENT_QUOTES | ENT_HTML5, 'UTF-8') }}</p>
                              </div>
                          </div>
                      </a>
