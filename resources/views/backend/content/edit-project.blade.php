@@ -89,7 +89,6 @@
                                             $currentStatus = $extra['status'] ?? '';
                                             $isCustomStatus = $currentStatus !== '' && !in_array($currentStatus, $knownStatuses, true);
                                         @endphp
-                                        <div class="d-flex gap-2 align-items-center">
                                             <select name="extra_status" id="extraStatus" class="form-select form-select-sm">
                                                 <option value="ongoing"
                                                     {{ $currentStatus === 'ongoing' ? 'selected' : '' }}>Ongoing
@@ -110,21 +109,20 @@
                                                     {{ $currentStatus === 'sold-out' ? 'selected' : '' }}>Sold Out
                                                 </option>
                                             </select>
-                                            <button type="button" class="btn btn-sm btn-outline-success"
-                                                onclick="toggleCustomStatus()" title="Add custom status">+</button>
+                                        <div class="form-check mt-2">
+                                            <input class="form-check-input" type="checkbox" name="extra_sold_out" id="extraSoldOut" value="1" {{ !empty($extra['sold_out']) ? 'checked' : '' }}>
+                                            <label class="form-check-label small" for="extraSoldOut">
+                                                <b>Sold Out</b>
+                                            </label>
                                         </div>
+                                        <button type="button" class="btn btn-sm btn-outline-success w-100 mt-2"
+                                            onclick="toggleCustomStatus()">+ Add Status</button>
                                         <div id="customStatusRow" class="mt-2" style="display:{{ $isCustomStatus ? 'block' : 'none' }};">
                                             <input type="text" name="extra_custom_status" id="extraCustomStatus"
                                                 class="form-control form-control-sm" maxlength="80"
                                                 value="{{ $isCustomStatus ? $currentStatus : '' }}"
                                                 placeholder="Custom status, e.g. Ready to Move">
                                             <small class="text-muted">Custom status likhle dropdown er bodle etai show korbe.</small>
-                                        </div>
-                                        <div class="form-check mt-2">
-                                            <input class="form-check-input" type="checkbox" name="extra_sold_out" id="extraSoldOut" value="1" {{ !empty($extra['sold_out']) ? 'checked' : '' }}>
-                                            <label class="form-check-label small" for="extraSoldOut">
-                                                <b>Sold Out</b>
-                                            </label>
                                         </div>
                                     </div>
                                     <div class="col-md-6 mb-3">
@@ -165,7 +163,6 @@
                                             $currentFacing = $extra['facing'] ?? '';
                                             $isCustomFacing = $currentFacing !== '' && !in_array($currentFacing, $knownFacings, true);
                                         @endphp
-                                        <div class="d-flex gap-2 align-items-center">
                                             <select name="extra_facing" id="extraFacing" class="form-select form-select-sm">
                                                 <option value="">-- Select --</option>
                                                 @foreach ($knownFacings as $dir)
@@ -174,9 +171,8 @@
                                                         {{ $dir }}</option>
                                                 @endforeach
                                             </select>
-                                            <button type="button" class="btn btn-sm btn-outline-success"
-                                                onclick="toggleCustomFacing()" title="Add custom facing">+</button>
-                                        </div>
+                                        <button type="button" class="btn btn-sm btn-outline-success w-100 mt-2"
+                                            onclick="toggleCustomFacing()">+ Add Facing</button>
                                         <div id="customFacingRow" class="mt-2" style="display:{{ $isCustomFacing ? 'block' : 'none' }};">
                                             <input type="text" name="extra_custom_facing" id="extraCustomFacing"
                                                 class="form-control form-control-sm" maxlength="80"
