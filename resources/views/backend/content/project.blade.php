@@ -135,6 +135,14 @@
                                                 <option value="{{ $dir }}">{{ $dir }}</option>
                                             @endforeach
                                         </select>
+                                        <button type="button" class="btn btn-sm btn-outline-success w-100 mt-2"
+                                            onclick="toggleCustomFacing()">+ Add Facing</button>
+                                        <div id="customFacingRow" class="mt-2" style="display:none;">
+                                            <input type="text" name="extra_custom_facing" id="extraCustomFacing"
+                                                class="form-control form-control-sm" maxlength="80"
+                                                placeholder="Custom facing, e.g. South-East Facing">
+                                            <small class="text-muted">Custom facing likhle dropdown er bodle etai show korbe.</small>
+                                        </div>
                                     </div>
                                     <div class="col-md-6 mb-3">
                                         <label class="form-label small">Google Map Embed URL</label>

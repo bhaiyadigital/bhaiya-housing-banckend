@@ -190,6 +190,16 @@
                                                     {{ $dir }}</option>
                                             @endforeach
                                         </select>
+                                        @php($isCustomFacing = !empty($extra['facing']) && !in_array($extra['facing'], ['North', 'South', 'East', 'West', 'North-East', 'North-West', 'South-East', 'South-West', 'East-West', 'North-South'], true))
+                                        <button type="button" class="btn btn-sm btn-outline-success w-100 mt-2"
+                                            onclick="toggleCustomFacing()">+ Add Facing</button>
+                                        <div id="customFacingRow" class="mt-2" style="display:{{ $isCustomFacing ? 'block' : 'none' }};">
+                                            <input type="text" name="extra_custom_facing" id="extraCustomFacing"
+                                                class="form-control form-control-sm" maxlength="80"
+                                                value="{{ $isCustomFacing ? $extra['facing'] : '' }}"
+                                                placeholder="Custom facing, e.g. South-East Facing">
+                                            <small class="text-muted">Custom facing likhle dropdown er bodle etai show korbe.</small>
+                                        </div>
                                     </div>
                                     <div class="col-md-6 mb-3">
                                         <label class="form-label small">Google Map Embed URL</label>
