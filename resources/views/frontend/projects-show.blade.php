@@ -276,6 +276,10 @@
                              $statusValue = isset($availabilityLabels[strtolower($rawStatus)]) ? '' : $rawStatus;
                              $statusLabel = $statusLabels[strtolower($statusValue)] ?? $statusValue;
                              $availabilityLabel = $availabilityLabels[strtolower($availability)] ?? $availability;
+                             $availabilityText = trim($extra['availability_text'] ?? '');
+                             if (strtolower($availability) === 'available' && $availabilityText !== '') {
+                                 $availabilityLabel = $availabilityText;
+                             }
                          @endphp
                          @if ($statusLabel !== '')
                              <div class="flex gap-8 py-4" style="border-bottom:1px solid #e0dbd4;">

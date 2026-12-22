@@ -37,6 +37,15 @@ class ContentController extends Controller
         return $this->projectExtraValue($request, 'extra_availability', 'extra_custom_availability');
     }
 
+    private function projectAvailabilityText(Request $request): ?string
+    {
+        if ($this->projectAvailability($request) !== 'available') {
+            return null;
+        }
+        $text = trim((string) $request->input('extra_availability_text', ''));
+        return $text !== '' ? mb_substr($text, 0, 120) : null;
+    }
+
     private function projectFacing(Request $request): ?string
     {
         return $this->projectExtraValue($request, 'extra_facing', 'extra_custom_facing');
@@ -88,6 +97,7 @@ class ContentController extends Controller
             'status'          => $this->projectStatus($request),
             'availability'    => $this->projectAvailability($request),
             'sold_out'        => $this->projectAvailability($request) === 'sold-out',
+            'availability_text' => $this->projectAvailabilityText($request),
             'size'            => $sizeValue,
             'building_height' => $request->input('extra_height'),
             'facing'          => $this->projectFacing($request),
@@ -294,6 +304,7 @@ class ContentController extends Controller
             'status'          => $this->projectStatus($request),
             'availability'    => $this->projectAvailability($request),
             'sold_out'        => $this->projectAvailability($request) === 'sold-out',
+            'availability_text' => $this->projectAvailabilityText($request),
             'size'            => $sizeValue,
             'building_height' => $request->input('extra_height'),
             'facing'          => $this->projectFacing($request),

@@ -95,6 +95,12 @@
                                                 <option value="limited-units-available">Limited Units Available</option>
                                                 <option value="sold-out">Sold Out</option>
                                             </select>
+                                        <div id="availabilityTextRow" class="mt-2" style="display:none;">
+                                            <input type="text" name="extra_availability_text" id="extraAvailabilityText"
+                                                class="form-control form-control-sm" maxlength="120"
+                                                placeholder="Write availability text">
+                                            <small class="text-muted">Text likhle UI te Availability er jaygay etai show korbe. Blank rakhle Available show korbe.</small>
+                                        </div>
                                         <button type="button" class="btn btn-sm btn-outline-success w-100 mt-2"
                                             onclick="toggleCustomAvailability()">+ Add Availability</button>
                                         <div id="customAvailabilityRow" class="mt-2" style="display:none;">
@@ -494,6 +500,18 @@
                 input.value = '';
             }
         }
+
+
+        // ── Availability free text (only when Available is selected) ──
+        function toggleAvailabilityText() {
+            const select = document.getElementById('extraAvailability');
+            const row = document.getElementById('availabilityTextRow');
+            if (select && row) {
+                row.style.display = select.value === 'available' ? 'block' : 'none';
+            }
+        }
+        document.getElementById('extraAvailability')?.addEventListener('change', toggleAvailabilityText);
+        toggleAvailabilityText();
 
         // ── Custom project facing ──────────────────────────────────
         function toggleCustomFacing() {
