@@ -459,11 +459,10 @@
              @endphp
 
              <!-- Slider Track -->
-             <div class="relative z-10 w-full flex items-start gap-2 lg:gap-3 overflow-hidden px-0"
-                 style="height: clamp(300px, 45vw, 520px);">
+             <div class="relative z-10 w-full flex items-start gap-2 lg:gap-3 overflow-hidden px-0 h-[220px] lg:h-[clamp(300px,45vw,520px)]">
 
                  <!-- Far Left (half outside, smallest) -->
-                 <div class="flex-shrink-0 overflow-hidden cursor-pointer relative group"
+                 <div class="hidden lg:block flex-shrink-0 overflow-hidden cursor-pointer relative group"
                      style="width: clamp(50px, 7vw, 110px); height: 68%; margin-left: -30px; align-self: flex-start;"
                      onclick="galleryGoTo((galleryState.active - 2 + galleryState.total) % galleryState.total)">
                      <img id="leftImg1" src="{{ $slide(-2) }}" loading="lazy" alt="{{ $project->title }}" title="Photo: {{ $project->title }}"
@@ -472,8 +471,8 @@
                  </div>
 
                  <!-- Left (medium height) -->
-                 <div class="flex-shrink-0 overflow-hidden cursor-pointer relative group"
-                     style="width: 25%; height: 68%; align-self: flex-start;"
+                 <div class="flex-shrink-0 overflow-hidden cursor-pointer relative group h-[55%] lg:h-[68%]"
+                     style="width: 25%; align-self: flex-start;"
                      onclick="galleryGoTo((galleryState.active - 1 + galleryState.total) % galleryState.total)">
                      <img id="leftImg2" src="{{ $slide(-1) }}" loading="lazy" alt="{{ $project->title }}" title="Photo: {{ $project->title }}"
                          class="w-full h-full object-cover block transition-all duration-700 group-hover:scale-105"
@@ -499,8 +498,8 @@
                  </div>
 
                  <!-- Right (medium height) -->
-                 <div class="flex-shrink-0 overflow-hidden cursor-pointer relative group"
-                     style="width: clamp(70px, 11vw, 170px); height: 52%; align-self: flex-start;"
+                 <div class="flex-shrink-0 overflow-hidden cursor-pointer relative group w-[25%] lg:w-[clamp(70px,11vw,170px)] h-[55%] lg:h-[52%]"
+                     style="align-self: flex-start;"
                      onclick="galleryGoTo((galleryState.active + 1) % galleryState.total)">
                      <img id="rightImg1" src="{{ $slide(1) }}" loading="lazy" alt="{{ $project->title }}" title="Photo: {{ $project->title }}"
                          class="w-full h-full object-cover block transition-all duration-700 group-hover:scale-105"
@@ -508,7 +507,7 @@
                  </div>
 
                  <!-- Far Right (half outside, smallest) -->
-                 <div class="flex-shrink-0 overflow-hidden cursor-pointer relative group"
+                 <div class="hidden lg:block flex-shrink-0 overflow-hidden cursor-pointer relative group"
                      style="width: clamp(50px, 7vw, 110px); height: 52%; margin-right: -30px; align-self: flex-start;"
                      onclick="galleryGoTo((galleryState.active + 2) % galleryState.total)">
                      <img id="rightImg2" src="{{ $slide(2) }}" loading="lazy" alt="{{ $project->title }}" title="Photo: {{ $project->title }}"
