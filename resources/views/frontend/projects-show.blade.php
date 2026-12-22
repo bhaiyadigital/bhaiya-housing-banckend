@@ -656,7 +656,7 @@
              style="height:clamp(400px,55vw,600px); font-family:'Jost',sans-serif;">
 
              <div class="flex flex-col justify-between px-10 py-16 md:w-5/12 flex-shrink-0"
-                 style="background:#3d89ff; padding-left:100px;">
+                 style="background:#152018; padding-left:100px;">
                  <h2 class="text-white font-light" style="font-size:clamp(32px,5vw,72px); font-weight:300;">
                      Location
                  </h2>
