@@ -17,7 +17,7 @@
             }
             return is_array($e) ? $e : [];
         };
-        $statusLabels = ['upcoming' => 'Upcoming', 'ongoing' => 'Ongoing', 'complete' => 'Complete', 'available' => 'Available', 'limited-units-available' => 'Limited Units Available', 'sold-out' => 'Sold Out'];
+        $statusLabels = ['upcoming' => 'Upcoming', 'ongoing' => 'Ongoing', 'complete' => 'Handover', 'available' => 'Available', 'limited-units-available' => 'Limited Units Available', 'sold-out' => 'Sold Out'];
         $statusClass  = ['upcoming' => 'bg-info text-dark', 'ongoing' => 'bg-primary', 'complete' => 'bg-secondary', 'available' => 'bg-success', 'limited-units-available' => 'bg-warning text-dark', 'sold-out' => 'bg-danger'];
     @endphp
 
@@ -68,7 +68,7 @@
                                 <option value="all">All</option>
                                 <option value="upcoming">Upcoming</option>
                                 <option value="ongoing">Ongoing</option>
-                                <option value="complete">Complete</option>
+                                <option value="complete">Handover</option>
                                 <option value="available">Available</option>
                                 <option value="limited-units-available">Limited Units Available</option>
                                 <option value="sold-out">Sold Out</option>
