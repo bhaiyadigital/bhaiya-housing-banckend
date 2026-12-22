@@ -102,6 +102,8 @@ class ContentController extends Controller
             'title_body_3'  => $request->input('extra_title_body_3'),
             'status_body_4'   => $request->input('extra_status_body_4', '1'),
             'title_body_4'  => $request->input('extra_title_body_4'),
+            'custom_fields' => $this->customFields($request),
+            'features'      => $this->featureList($request),
         ]);
 
         $this->makeHeroCopy($request->input('type'), $paths ?? []);
@@ -306,7 +308,8 @@ class ContentController extends Controller
             'title_body_3'  => $request->input('extra_title_body_3'),
             'status_body_4'   => $request->input('extra_status_body_4'),
             'title_body_4'  => $request->input('extra_title_body_4'),
-
+            'custom_fields' => $this->customFields($request),
+            'features'      => $this->featureList($request),
         ]);
 
         // ── Save ───────────────────────────────────────────────────
@@ -424,6 +427,50 @@ class ContentController extends Controller
 
         return 'videos/' . $videoName;
     }
+    /**
+     * Custom Name / Value rows from the Project Details form, saved as extra['custom_fields'].
+     * The key is generated from the Name (rera no -> rera_no) and made unique (rera_no, rera_no_2, ...).
+     * Rows without a Name are skipped.
+     */
+    private function customFields(Request $request): array
+    {
+        $names  = (array) $request->input('custom_name', []);
+        $values = (array) $request->input('custom_value', []);
+
+        $fields = [];
+        $used   = [];
+        foreach ($names as $i => $rawName) {
+            $name = trim((string) $rawName);
+            if ($name === '') {
+                continue;
+            }
+
+            $base = \Illuminate\Support\Str::slug($name, '_') ?: 'field';
+            $key  = $base;
+            $n    = 2;
+            while (isset($used[$key])) {
+                $key = $base . '_' . $n++;
+            }
+            $used[$key] = true;
+
+            $fields[] = [
+                'key'   => $key,
+                'name'  => $name,
+                'value' => trim((string) ($values[$i] ?? '')),
+            ];
+        }
+
+        return $fields;
+    }
+
+    /** Featured-feature text entries from the Project Details form (blank rows dropped). */
+    private function featureList(Request $request): array
+    {
+        $items = array_map(fn($v) => trim((string) $v), (array) $request->input('extra_features', []));
+
+        return array_values(array_filter($items, fn($v) => $v !== ''));
+    }
+
     public function reorder(Request $request)
     {
         $order = $request->order;
