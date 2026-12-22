@@ -162,6 +162,10 @@
                              <div class="overflow-hidden mb-4 aspect-[4/5] w-full" style="position:relative;">
                                  @if ($p['sold_out'])
                                      <span style="position:absolute;top:12px;left:12px;z-index:2;background:#b91c1c;color:#fff;font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;padding:5px 12px;border-radius:3px;">Sold Out</span>
+                                 @elseif (($p['availability'] ?? '') === 'available')
+                                     <span style="position:absolute;top:12px;left:12px;z-index:2;background:#3d89ff;color:#fff;font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;padding:5px 12px;border-radius:3px;max-width:calc(100% - 24px);">{{ ($p['availability_text'] ?? '') !== '' ? $p['availability_text'] : 'Available' }}</span>
+                                 @elseif (($p['availability'] ?? '') === 'limited-units-available')
+                                     <span style="position:absolute;top:12px;left:12px;z-index:2;background:#3d89ff;color:#fff;font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;padding:5px 12px;border-radius:3px;">Limited Units Available</span>
                                  @endif
                                  <img src="{{ $p['img'] }}" alt="{{ $cardTitle }}" title="Photo: {{ $cardTitle }}" loading="lazy"
                                      class="w-full h-full object-cover transition-transform duration-700 ease-in-out group-hover:scale-105"

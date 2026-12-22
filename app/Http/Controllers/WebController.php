@@ -373,6 +373,7 @@ class WebController extends Controller
                     'img'      => $p->img_path ? asset(\App\Support\ImageOptimizer::small($p->img_path)) : asset('frontend/images/building.webp'),
                     'status'       => $status,
                     'availability' => $availability,
+                    'availability_text' => trim($extra['availability_text'] ?? ''),
                     'sold_out'     => $availability === 'sold-out',
 
                     'url'      => route('projects.show', ['name' => $slug]),
