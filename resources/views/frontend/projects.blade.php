@@ -172,7 +172,7 @@
                                      onerror="this.parentElement.style.background='#c8bfb0'; this.style.display='none';" />
                              </div>
                              <div class="px-2 md:px-0">
-                                 <h3 class="text-base md:text-xl font-medium text-gray-900">{{ $cardTitle }}</h3>
+                                 <h3 class="text-sm md:text-xl font-medium text-gray-900">{{ $cardTitle }}</h3>
                                  <p class="text-xs md:text-sm text-gray-500 mt-1">{{ html_entity_decode($p['location'] ?? '', ENT_QUOTES | ENT_HTML5, 'UTF-8') }}</p>
                              </div>
                          </div>
