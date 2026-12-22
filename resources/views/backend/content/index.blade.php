@@ -17,8 +17,8 @@
             }
             return is_array($e) ? $e : [];
         };
-        $statusLabels = ['upcoming' => 'Upcoming', 'ongoing' => 'Ongoing', 'complete' => 'Complete'];
-        $statusClass  = ['upcoming' => 'bg-info text-dark', 'ongoing' => 'bg-primary', 'complete' => 'bg-secondary'];
+        $statusLabels = ['upcoming' => 'Upcoming', 'ongoing' => 'Ongoing', 'complete' => 'Complete', 'available' => 'Available', 'limited-units-available' => 'Limited Units Available', 'sold-out' => 'Sold Out'];
+        $statusClass  = ['upcoming' => 'bg-info text-dark', 'ongoing' => 'bg-primary', 'complete' => 'bg-secondary', 'available' => 'bg-success', 'limited-units-available' => 'bg-warning text-dark', 'sold-out' => 'bg-danger'];
     @endphp
 
     <style>
@@ -69,6 +69,9 @@
                                 <option value="upcoming">Upcoming</option>
                                 <option value="ongoing">Ongoing</option>
                                 <option value="complete">Complete</option>
+                                <option value="available">Available</option>
+                                <option value="limited-units-available">Limited Units Available</option>
+                                <option value="sold-out">Sold Out</option>
                             </select>
                         </div>
                         <div style="flex: 1 1 130px;">
@@ -145,19 +148,29 @@
                             @foreach ($datas as $key => $item)
                                 @php
                                     $extra   = $isProject ? $extraOf($item) : [];
-                                    $pstatus = strtolower($extra['status'] ?? '');
-                                    $sold    = !empty($extra['sold_out']);
+                                    $rawStatus = strtolower(trim($extra['status'] ?? ''));
+                                    $availabilityValues = ['available', 'limited-units-available', 'sold-out'];
+                                    // Old records kept Available/Sold Out inside status, or only the sold_out flag.
+                                    $pavailability = strtolower(trim($extra['availability'] ?? ''));
+                                    if ($pavailability === '' && in_array($rawStatus, $availabilityValues, true)) {
+                                        $pavailability = $rawStatus;
+                                    }
+                                    if ($pavailability === '' && !empty($extra['sold_out'])) {
+                                        $pavailability = 'sold-out';
+                                    }
+                                    $pstatus = in_array($rawStatus, $availabilityValues, true) ? '' : $rawStatus;
+                                    $sold    = $pavailability === 'sold-out';
                                     $feat    = !empty($extra['featured']);
                                     $search  = mb_strtolower(strip_tags(
                                         $columns->keys()->map(fn($f) => is_scalar($item->$f) ? (string) $item->$f : '')->implode(' ')
-                                        . ' ' . $item->title . ' ' . $item->name
+                                        . ' ' . $item->title . ' ' . $item->name . ' ' . ($extra['status'] ?? '') . ' ' . ($extra['availability'] ?? '')
                                     ));
                                 @endphp
                                 <tr data-id="{{ $item->id }}"
                                     data-search="{{ $search }}"
                                     data-active="{{ $item->status == 1 ? 1 : 0 }}"
                                     @if ($isProject)
-                                        data-pstatus="{{ $pstatus ?: 'none' }}"
+                                        data-pstatus="{{ trim($pstatus . ' ' . $pavailability) ?: 'none' }}"
                                         data-sold="{{ $sold ? 1 : 0 }}"
                                         data-type="{{ strtolower($item->short ?? '') }}"
                                         data-featured="{{ $feat ? 1 : 0 }}"
@@ -185,14 +198,18 @@
                                         <td class="cl-badges">
                                             @if ($pstatus && isset($statusLabels[$pstatus]))
                                                 <span class="badge {{ $statusClass[$pstatus] }}">{{ $statusLabels[$pstatus] }}</span>
+                                            @elseif ($pstatus)
+                                                <span class="badge bg-light text-dark border">{{ $extra['status'] }}</span>
                                             @endif
-                                            @if ($sold)
-                                                <span class="badge bg-danger">Sold Out</span>
+                                            @if ($pavailability && isset($statusLabels[$pavailability]))
+                                                <span class="badge {{ $statusClass[$pavailability] }}">{{ $statusLabels[$pavailability] }}</span>
+                                            @elseif ($pavailability)
+                                                <span class="badge bg-light text-dark border">{{ $extra['availability'] }}</span>
                                             @endif
                                             @if ($feat)
                                                 <span class="badge bg-warning text-dark"><i class="bi bi-star-fill"></i> Featured</span>
                                             @endif
-                                            @if (!$pstatus && !$sold && !$feat)
+                                            @if (!$pstatus && !$pavailability && !$feat)
                                                 <span class="text-muted">—</span>
                                             @endif
                                         </td>
@@ -316,7 +333,13 @@
                     var ok = !q || (r.getAttribute('data-search') || '').indexOf(q) !== -1;
                     if (ok) {
                         selects.forEach(function (s) {
-                            if (s.value !== 'all' && (r.getAttribute('data-' + s.getAttribute('data-filter')) || '') !== s.value) ok = false;
+                            if (s.value !== 'all') {
+                                var attr = r.getAttribute('data-' + s.getAttribute('data-filter')) || '';
+                                var match = s.getAttribute('data-filter') === 'pstatus'
+                                    ? attr.split(' ').indexOf(s.value) !== -1
+                                    : attr === s.value;
+                                if (!match) ok = false;
+                            }
                         });
                     }
                     r.classList.toggle('cl-hidden', !ok);

@@ -15,6 +15,33 @@ class ContentController extends Controller
      */
     private const PLAIN_EXTRA_TYPES = ['settings', 'social'];
 
+    /** A custom value typed in admin wins over its dropdown. */
+    private function projectExtraValue(Request $request, string $dropdown, string $customField): ?string
+    {
+        $custom = trim((string) $request->input($customField, ''));
+        if ($custom !== '') {
+            return mb_substr($custom, 0, 80);
+        }
+
+        $value = trim((string) $request->input($dropdown, ''));
+        return $value !== '' ? $value : null;
+    }
+
+    private function projectStatus(Request $request): ?string
+    {
+        return $this->projectExtraValue($request, 'extra_status', 'extra_custom_status');
+    }
+
+    private function projectAvailability(Request $request): ?string
+    {
+        return $this->projectExtraValue($request, 'extra_availability', 'extra_custom_availability');
+    }
+
+    private function projectFacing(Request $request): ?string
+    {
+        return $this->projectExtraValue($request, 'extra_facing', 'extra_custom_facing');
+    }
+
     public function store(Request $request)
     {
 
@@ -58,11 +85,12 @@ class ContentController extends Controller
         $sizeValue = count($sizes) == 1 ? $sizes[0] : (count($sizes) > 1 ? $sizes : null);
 
         $extra = json_encode([
-            'status'          => $request->input('extra_status'),
-            'sold_out'        => $request->boolean('extra_sold_out'),
+            'status'          => $this->projectStatus($request),
+            'availability'    => $this->projectAvailability($request),
+            'sold_out'        => $this->projectAvailability($request) === 'sold-out',
             'size'            => $sizeValue,
             'building_height' => $request->input('extra_height'),
-            'facing'          => $request->input('extra_facing'),
+            'facing'          => $this->projectFacing($request),
             'featured'        => $request->input('extra_featured') == 'true',
             'map_url'         => $request->input('extra_map'),
 
@@ -263,11 +291,12 @@ class ContentController extends Controller
         $sizeValue = count($sizes) === 1 ? $sizes[0] : (count($sizes) > 1 ? $sizes : null);
 
         $extra = json_encode([
-            'status'          => $request->input('extra_status'),
-            'sold_out'        => $request->boolean('extra_sold_out'),
+            'status'          => $this->projectStatus($request),
+            'availability'    => $this->projectAvailability($request),
+            'sold_out'        => $this->projectAvailability($request) === 'sold-out',
             'size'            => $sizeValue,
             'building_height' => $request->input('extra_height'),
-            'facing'          => $request->input('extra_facing'),
+            'facing'          => $this->projectFacing($request),
             'featured'        => $request->input('extra_featured') === 'true',
             'map_url'         => $request->input('extra_map'),
 

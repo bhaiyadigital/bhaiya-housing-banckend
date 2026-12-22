@@ -92,6 +92,8 @@
                          <option value="upcoming">Upcoming</option>
                          <option value="ongoing">Ongoing</option>
                          <option value="complete">Complete</option>
+                         <option value="available">Available</option>
+                         <option value="limited-units-available">Limited Units Available</option>
                          <option value="sold-out">Sold Out</option>
                      </select>
                      <div class="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-gray-500">
@@ -221,12 +223,13 @@
              return extra.status || '';
          }
 
-         // ── Does a project match the selected status? "Sold Out" is a separate flag, so a project can be
-         //    e.g. Ongoing and Sold Out at the same time. ──
+         // ── Does a project match the selected status? Status (Ongoing/Complete) and
+         //    Availability (Available/Sold Out) are separate, so a project can be both. ──
          function statusMatches(p, selected) {
              if (selected === 'all') return true;
              if (selected === 'sold-out') return !!p.sold_out;
-             return getStatus(p).toLowerCase() === selected;
+             return getStatus(p).toLowerCase() === selected
+                 || (p.availability || '').toLowerCase() === selected;
          }
 
          // ── Helper to safely extract project Type ──
