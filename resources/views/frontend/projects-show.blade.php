@@ -280,13 +280,13 @@
                              if (strtolower($availability) === 'available' && $availabilityText !== '') {
                                  $availabilityLabel = $availabilityText;
                              }
-                             $availabilityColors = ['available' => '#3d89ff', 'limited-units-available' => '#3d89ff', 'sold-out' => '#b91c1c'];
-                             $availabilityColor = $availabilityColors[strtolower($availability)] ?? '#3d89ff';
+                             $availabilityColors = ['available' => '#1f6ae0', 'limited-units-available' => '#1f6ae0', 'sold-out' => '#b91c1c'];
+                             $availabilityColor = $availabilityColors[strtolower($availability)] ?? '#1f6ae0';
                          @endphp
                          @if ($statusLabel !== '')
                              <div class="flex gap-8 py-4" style="border-bottom:1px solid #e0dbd4;">
                                  <p class="text-sm font-light text-gray-500 w-40 flex-shrink-0">Status</p>
-                                 <p><span style="display:inline-block;background:#3d89ff;color:#fff;font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;padding:5px 12px;border-radius:3px;">{{ $statusLabel }}</span></p>
+                                 <p><span style="display:inline-block;background:#1f6ae0;color:#fff;font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;padding:5px 12px;border-radius:3px;">{{ $statusLabel }}</span></p>
                              </div>
                          @endif
                          @if ($availabilityLabel !== '')
