@@ -92,6 +92,8 @@
                          <option value="upcoming">Upcoming</option>
                          <option value="ongoing">Ongoing</option>
                          <option value="complete">Complete</option>
+                         <option value="available">Available</option>
+                         <option value="limited-units-available">Limited Units Available</option>
                          <option value="sold-out">Sold Out</option>
                      </select>
                      <div class="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-gray-500">

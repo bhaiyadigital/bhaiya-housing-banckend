@@ -84,17 +84,42 @@
                                 <div class="row">
                                     <div class="col-md-3 mb-3">
                                         <label class="form-label small">Project Status</label>
-                                        <select name="extra_status" id="extraStatus" class="form-select form-select-sm">
-                                            <option value="ongoing"
-                                                {{ ($extra['status'] ?? '') === 'ongoing' ? 'selected' : '' }}>Ongoing
-                                            </option>
-                                            <option value="upcoming"
-                                                {{ ($extra['status'] ?? '') === 'upcoming' ? 'selected' : '' }}>Upcoming
-                                            </option>
-                                            <option value="complete"
-                                                {{ ($extra['status'] ?? '') === 'complete' ? 'selected' : '' }}>Complete
-                                            </option>
-                                        </select>
+                                        @php
+                                            $knownStatuses = ['ongoing', 'upcoming', 'complete', 'available', 'limited-units-available', 'sold-out'];
+                                            $currentStatus = $extra['status'] ?? '';
+                                            $isCustomStatus = $currentStatus !== '' && !in_array($currentStatus, $knownStatuses, true);
+                                        @endphp
+                                        <div class="d-flex gap-2 align-items-center">
+                                            <select name="extra_status" id="extraStatus" class="form-select form-select-sm">
+                                                <option value="ongoing"
+                                                    {{ $currentStatus === 'ongoing' ? 'selected' : '' }}>Ongoing
+                                                </option>
+                                                <option value="upcoming"
+                                                    {{ $currentStatus === 'upcoming' ? 'selected' : '' }}>Upcoming
+                                                </option>
+                                                <option value="complete"
+                                                    {{ $currentStatus === 'complete' ? 'selected' : '' }}>Complete
+                                                </option>
+                                                <option value="available"
+                                                    {{ $currentStatus === 'available' ? 'selected' : '' }}>Available
+                                                </option>
+                                                <option value="limited-units-available"
+                                                    {{ $currentStatus === 'limited-units-available' ? 'selected' : '' }}>Limited Units Available
+                                                </option>
+                                                <option value="sold-out"
+                                                    {{ $currentStatus === 'sold-out' ? 'selected' : '' }}>Sold Out
+                                                </option>
+                                            </select>
+                                            <button type="button" class="btn btn-sm btn-outline-success"
+                                                onclick="toggleCustomStatus()" title="Add custom status">+</button>
+                                        </div>
+                                        <div id="customStatusRow" class="mt-2" style="display:{{ $isCustomStatus ? 'block' : 'none' }};">
+                                            <input type="text" name="extra_custom_status" id="extraCustomStatus"
+                                                class="form-control form-control-sm" maxlength="80"
+                                                value="{{ $isCustomStatus ? $currentStatus : '' }}"
+                                                placeholder="Custom status, e.g. Ready to Move">
+                                            <small class="text-muted">Custom status likhle dropdown er bodle etai show korbe.</small>
+                                        </div>
                                         <div class="form-check mt-2">
                                             <input class="form-check-input" type="checkbox" name="extra_sold_out" id="extraSoldOut" value="1" {{ !empty($extra['sold_out']) ? 'checked' : '' }}>
                                             <label class="form-check-label small" for="extraSoldOut">
@@ -607,6 +632,19 @@
             wrap.appendChild(video);
             wrap.appendChild(btn);
             preview.appendChild(wrap);
+        }
+
+        // ── Custom project status ──────────────────────────────────
+        function toggleCustomStatus() {
+            const row = document.getElementById('customStatusRow');
+            const input = document.getElementById('extraCustomStatus');
+            const opening = row.style.display === 'none';
+            row.style.display = opening ? 'block' : 'none';
+            if (opening) {
+                input.focus();
+            } else {
+                input.value = '';
+            }
         }
 
         // ── Size rows ──────────────────────────────────────────────

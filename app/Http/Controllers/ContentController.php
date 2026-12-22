@@ -15,6 +15,18 @@ class ContentController extends Controller
      */
     private const PLAIN_EXTRA_TYPES = ['settings', 'social'];
 
+    /** Project status: a custom status typed in admin wins over the dropdown. */
+    private function projectStatus(Request $request): ?string
+    {
+        $custom = trim((string) $request->input('extra_custom_status', ''));
+        if ($custom !== '') {
+            return mb_substr($custom, 0, 80);
+        }
+
+        $status = trim((string) $request->input('extra_status', ''));
+        return $status !== '' ? $status : null;
+    }
+
     public function store(Request $request)
     {
 
@@ -58,8 +70,8 @@ class ContentController extends Controller
         $sizeValue = count($sizes) == 1 ? $sizes[0] : (count($sizes) > 1 ? $sizes : null);
 
         $extra = json_encode([
-            'status'          => $request->input('extra_status'),
-            'sold_out'        => $request->boolean('extra_sold_out'),
+            'status'          => $this->projectStatus($request),
+            'sold_out'        => $request->boolean('extra_sold_out') || $this->projectStatus($request) === 'sold-out',
             'size'            => $sizeValue,
             'building_height' => $request->input('extra_height'),
             'facing'          => $request->input('extra_facing'),
@@ -261,8 +273,8 @@ class ContentController extends Controller
         $sizeValue = count($sizes) === 1 ? $sizes[0] : (count($sizes) > 1 ? $sizes : null);
 
         $extra = json_encode([
-            'status'          => $request->input('extra_status'),
-            'sold_out'        => $request->boolean('extra_sold_out'),
+            'status'          => $this->projectStatus($request),
+            'sold_out'        => $request->boolean('extra_sold_out') || $this->projectStatus($request) === 'sold-out',
             'size'            => $sizeValue,
             'building_height' => $request->input('extra_height'),
             'facing'          => $request->input('extra_facing'),

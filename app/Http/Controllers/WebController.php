@@ -360,7 +360,7 @@ class WebController extends Controller
                     'location' => $p->location ?? '',
                     'img'      => $p->img_path ? asset(\App\Support\ImageOptimizer::small($p->img_path)) : asset('frontend/images/building.webp'),
                     'status'   => strtolower($this->projectExtra($p)['status'] ?? 'ongoing'),
-                    'sold_out' => !empty($this->projectExtra($p)['sold_out']),
+                    'sold_out' => !empty($this->projectExtra($p)['sold_out']) || strtolower($this->projectExtra($p)['status'] ?? '') === 'sold-out',
 
                     'url'      => route('projects.show', ['name' => $slug]),
                 ];

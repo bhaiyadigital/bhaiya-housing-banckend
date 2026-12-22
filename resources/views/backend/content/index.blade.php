@@ -17,8 +17,8 @@
             }
             return is_array($e) ? $e : [];
         };
-        $statusLabels = ['upcoming' => 'Upcoming', 'ongoing' => 'Ongoing', 'complete' => 'Complete'];
-        $statusClass  = ['upcoming' => 'bg-info text-dark', 'ongoing' => 'bg-primary', 'complete' => 'bg-secondary'];
+        $statusLabels = ['upcoming' => 'Upcoming', 'ongoing' => 'Ongoing', 'complete' => 'Complete', 'available' => 'Available', 'limited-units-available' => 'Limited Units Available', 'sold-out' => 'Sold Out'];
+        $statusClass  = ['upcoming' => 'bg-info text-dark', 'ongoing' => 'bg-primary', 'complete' => 'bg-secondary', 'available' => 'bg-success', 'limited-units-available' => 'bg-warning text-dark', 'sold-out' => 'bg-danger'];
     @endphp
 
     <style>
@@ -69,6 +69,9 @@
                                 <option value="upcoming">Upcoming</option>
                                 <option value="ongoing">Ongoing</option>
                                 <option value="complete">Complete</option>
+                                <option value="available">Available</option>
+                                <option value="limited-units-available">Limited Units Available</option>
+                                <option value="sold-out">Sold Out</option>
                             </select>
                         </div>
                         <div style="flex: 1 1 130px;">
@@ -145,12 +148,12 @@
                             @foreach ($datas as $key => $item)
                                 @php
                                     $extra   = $isProject ? $extraOf($item) : [];
-                                    $pstatus = strtolower($extra['status'] ?? '');
-                                    $sold    = !empty($extra['sold_out']);
+                                    $pstatus = strtolower(trim($extra['status'] ?? ''));
+                                    $sold    = !empty($extra['sold_out']) || $pstatus === 'sold-out';
                                     $feat    = !empty($extra['featured']);
                                     $search  = mb_strtolower(strip_tags(
                                         $columns->keys()->map(fn($f) => is_scalar($item->$f) ? (string) $item->$f : '')->implode(' ')
-                                        . ' ' . $item->title . ' ' . $item->name
+                                        . ' ' . $item->title . ' ' . $item->name . ' ' . ($extra['status'] ?? '')
                                     ));
                                 @endphp
                                 <tr data-id="{{ $item->id }}"
@@ -185,8 +188,10 @@
                                         <td class="cl-badges">
                                             @if ($pstatus && isset($statusLabels[$pstatus]))
                                                 <span class="badge {{ $statusClass[$pstatus] }}">{{ $statusLabels[$pstatus] }}</span>
+                                            @elseif ($pstatus)
+                                                <span class="badge bg-light text-dark border">{{ $extra['status'] }}</span>
                                             @endif
-                                            @if ($sold)
+                                            @if ($sold && $pstatus !== 'sold-out')
                                                 <span class="badge bg-danger">Sold Out</span>
                                             @endif
                                             @if ($feat)
