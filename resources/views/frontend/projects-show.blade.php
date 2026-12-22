@@ -280,7 +280,7 @@
                              if (strtolower($availability) === 'available' && $availabilityText !== '') {
                                  $availabilityLabel = $availabilityText;
                              }
-                             $availabilityColors = ['available' => '#152018', 'limited-units-available' => '#b45309', 'sold-out' => '#b91c1c'];
+                             $availabilityColors = ['available' => '#152018', 'limited-units-available' => '#152018', 'sold-out' => '#b91c1c'];
                              $availabilityColor = $availabilityColors[strtolower($availability)] ?? '#152018';
                          @endphp
                          @if ($statusLabel !== '')
