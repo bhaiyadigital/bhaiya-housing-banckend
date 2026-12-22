@@ -280,13 +280,13 @@
                              if (strtolower($availability) === 'available' && $availabilityText !== '') {
                                  $availabilityLabel = $availabilityText;
                              }
-                             $availabilityColors = ['available' => '#152018', 'limited-units-available' => '#152018', 'sold-out' => '#b91c1c'];
-                             $availabilityColor = $availabilityColors[strtolower($availability)] ?? '#152018';
+                             $availabilityColors = ['available' => '#3d89ff', 'limited-units-available' => '#3d89ff', 'sold-out' => '#b91c1c'];
+                             $availabilityColor = $availabilityColors[strtolower($availability)] ?? '#3d89ff';
                          @endphp
                          @if ($statusLabel !== '')
                              <div class="flex gap-8 py-4" style="border-bottom:1px solid #e0dbd4;">
                                  <p class="text-sm font-light text-gray-500 w-40 flex-shrink-0">Status</p>
-                                 <p><span style="display:inline-block;background:#152018;color:#fff;font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;padding:5px 12px;border-radius:3px;">{{ $statusLabel }}</span></p>
+                                 <p><span style="display:inline-block;background:#3d89ff;color:#fff;font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;padding:5px 12px;border-radius:3px;">{{ $statusLabel }}</span></p>
                              </div>
                          @endif
                          @if ($availabilityLabel !== '')
@@ -656,7 +656,7 @@
              style="height:clamp(400px,55vw,600px); font-family:'Jost',sans-serif;">
 
              <div class="flex flex-col justify-between px-10 py-16 md:w-5/12 flex-shrink-0"
-                 style="background:#152018; padding-left:100px;">
+                 style="background:#3d89ff; padding-left:100px;">
                  <h2 class="text-white font-light" style="font-size:clamp(32px,5vw,72px); font-weight:300;">
                      Location
                  </h2>
