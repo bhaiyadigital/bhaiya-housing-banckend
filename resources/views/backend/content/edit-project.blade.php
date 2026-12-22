@@ -86,7 +86,7 @@
                                         <label class="form-label small">Project Status</label>
                                         @php
                                             $knownStatuses = ['ongoing', 'upcoming', 'complete', 'available', 'limited-units-available', 'sold-out'];
-                                            $currentStatus = $extra['status'] ?? '';
+                                            $currentStatus = !empty($extra['sold_out']) ? 'sold-out' : ($extra['status'] ?? '');
                                             $isCustomStatus = $currentStatus !== '' && !in_array($currentStatus, $knownStatuses, true);
                                         @endphp
                                             <select name="extra_status" id="extraStatus" class="form-select form-select-sm">
@@ -109,12 +109,6 @@
                                                     {{ $currentStatus === 'sold-out' ? 'selected' : '' }}>Sold Out
                                                 </option>
                                             </select>
-                                        <div class="form-check mt-2">
-                                            <input class="form-check-input" type="checkbox" name="extra_sold_out" id="extraSoldOut" value="1" {{ !empty($extra['sold_out']) ? 'checked' : '' }}>
-                                            <label class="form-check-label small" for="extraSoldOut">
-                                                <b>Sold Out</b>
-                                            </label>
-                                        </div>
                                         <button type="button" class="btn btn-sm btn-outline-success w-100 mt-2"
                                             onclick="toggleCustomStatus()">+ Add Status</button>
                                         <div id="customStatusRow" class="mt-2" style="display:{{ $isCustomStatus ? 'block' : 'none' }};">

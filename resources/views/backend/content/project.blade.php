@@ -80,12 +80,6 @@
                                                 <option value="limited-units-available">Limited Units Available</option>
                                                 <option value="sold-out">Sold Out</option>
                                             </select>
-                                        <div class="form-check mt-2">
-                                            <input class="form-check-input" type="checkbox" name="extra_sold_out" id="extraSoldOut" value="1">
-                                            <label class="form-check-label small" for="extraSoldOut">
-                                                <b>Sold Out</b>
-                                            </label>
-                                        </div>
                                         <button type="button" class="btn btn-sm btn-outline-success w-100 mt-2"
                                             onclick="toggleCustomStatus()">+ Add Status</button>
                                         <div id="customStatusRow" class="mt-2" style="display:none;">

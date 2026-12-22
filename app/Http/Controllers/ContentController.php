@@ -83,7 +83,7 @@ class ContentController extends Controller
 
         $extra = json_encode([
             'status'          => $this->projectStatus($request),
-            'sold_out'        => $request->boolean('extra_sold_out') || $this->projectStatus($request) === 'sold-out',
+            'sold_out'        => $this->projectStatus($request) === 'sold-out',
             'size'            => $sizeValue,
             'building_height' => $request->input('extra_height'),
             'facing'          => $this->projectFacing($request),
@@ -286,7 +286,7 @@ class ContentController extends Controller
 
         $extra = json_encode([
             'status'          => $this->projectStatus($request),
-            'sold_out'        => $request->boolean('extra_sold_out') || $this->projectStatus($request) === 'sold-out',
+            'sold_out'        => $this->projectStatus($request) === 'sold-out',
             'size'            => $sizeValue,
             'building_height' => $request->input('extra_height'),
             'facing'          => $this->projectFacing($request),
