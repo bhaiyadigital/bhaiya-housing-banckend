@@ -76,7 +76,7 @@
                                                 <option value="">-- Select --</option>
                                                 <option value="ongoing" selected>Ongoing</option>
                                                 <option value="upcoming">Upcoming</option>
-                                                <option value="complete">Complete</option>
+                                                <option value="complete">Handover</option>
                                             </select>
                                         <button type="button" class="btn btn-sm btn-outline-success w-100 mt-2"
                                             onclick="toggleCustomStatus()">+ Add Status</button>

@@ -91,7 +91,7 @@
                          <option value="all">All Status</option>
                          <option value="upcoming">Upcoming</option>
                          <option value="ongoing">Ongoing</option>
-                         <option value="complete">Complete</option>
+                         <option value="complete">Handover</option>
                          <option value="available">Available</option>
                          <option value="limited-units-available">Limited Units Available</option>
                          <option value="sold-out">Sold Out</option>
@@ -223,7 +223,7 @@
              return extra.status || '';
          }
 
-         // ── Does a project match the selected status? Status (Ongoing/Complete) and
+         // ── Does a project match the selected status? Status (Ongoing/Handover) and
          //    Availability (Available/Sold Out) are separate, so a project can be both. ──
          function statusMatches(p, selected) {
              if (selected === 'all') return true;
