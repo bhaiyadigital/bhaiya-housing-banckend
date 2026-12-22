@@ -83,10 +83,10 @@
              <div class="filter-bar flex flex-col sm:flex-row">
 
                  {{-- Status --}}
-                 <div class="filter-item flex-1 relative">
+                 <div class="filter-item flex-1 relative min-w-0">
                      <label for="filterStatus" class="sr-only">Filter by Status</label>
                      <select id="filterStatus" onchange="applyFilters()"
-                         class="w-full bg-transparent appearance-none text-sm font-light text-gray-700 py-3 md:py-4 pr-10 pl-4 sm:pl-6 cursor-pointer outline-none"
+                         class="w-full max-w-full truncate bg-transparent appearance-none text-sm font-light text-gray-700 py-3 md:py-4 pr-10 pl-4 sm:pl-6 cursor-pointer outline-none"
                          style="border:none;">
                          <option value="all">All Status</option>
                          <option value="upcoming">Upcoming</option>
@@ -102,10 +102,10 @@
                  </div>
 
                  {{-- Type --}}
-                 <div class="filter-item flex-1 relative">
+                 <div class="filter-item flex-1 relative min-w-0">
                      <label for="filterType" class="sr-only">Filter by Type</label>
                      <select id="filterType" onchange="applyFilters()"
-                         class="w-full bg-transparent appearance-none text-sm font-light text-gray-700 py-3 md:py-4 pr-10 pl-4 sm:pl-6 cursor-pointer outline-none"
+                         class="w-full max-w-full truncate bg-transparent appearance-none text-sm font-light text-gray-700 py-3 md:py-4 pr-10 pl-4 sm:pl-6 cursor-pointer outline-none"
                          style="border:none;">
                          <option value="all">All Types</option>
                          <option value="residential">Residential</option>
@@ -120,10 +120,10 @@
                  </div>
 
                  {{-- Location --}}
-                 <div class="filter-item flex-1 relative">
+                 <div class="filter-item flex-1 relative min-w-0">
                      <label for="filterLocation" class="sr-only">Filter by Location</label>
                      <select id="filterLocation" onchange="applyFilters()"
-                         class="w-full bg-transparent appearance-none text-sm font-light text-gray-700 py-3 md:py-4 pr-10 pl-4 sm:pl-6 cursor-pointer outline-none"
+                         class="w-full max-w-full truncate bg-transparent appearance-none text-sm font-light text-gray-700 py-3 md:py-4 pr-10 pl-4 sm:pl-6 cursor-pointer outline-none"
                          style="border:none;">
                          <option value="all">All Locations</option>
                          @foreach ($projectLocations as $loc)
