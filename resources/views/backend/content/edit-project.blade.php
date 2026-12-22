@@ -106,7 +106,7 @@
                                                     {{ $currentStatus === 'upcoming' ? 'selected' : '' }}>Upcoming
                                                 </option>
                                                 <option value="complete"
-                                                    {{ $currentStatus === 'complete' ? 'selected' : '' }}>Complete
+                                                    {{ $currentStatus === 'complete' ? 'selected' : '' }}>Handover
                                                 </option>
                                             </select>
                                         <button type="button" class="btn btn-sm btn-outline-success w-100 mt-2"

@@ -262,7 +262,7 @@
                          @endif
 
                          @php
-                             $statusLabels = ['ongoing' => 'Ongoing', 'upcoming' => 'Upcoming', 'complete' => 'Complete'];
+                             $statusLabels = ['ongoing' => 'Ongoing', 'upcoming' => 'Upcoming', 'complete' => 'Handover'];
                              $availabilityLabels = ['available' => 'Available', 'limited-units-available' => 'Limited Units Available', 'sold-out' => 'Sold Out'];
                              $rawStatus = trim($extra['status'] ?? '');
                              // Old records kept Available/Sold Out inside status, or only the sold_out flag.
