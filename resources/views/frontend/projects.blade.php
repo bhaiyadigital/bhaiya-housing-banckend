@@ -327,6 +327,7 @@
 
              visibleCount = PER_PAGE;
              renderGrid();
+             syncFilterLabels();
          }
 
          // ── Load More ──
@@ -335,8 +336,66 @@
              renderGrid();
          }
 
+         // ── Custom filter dropdown: native select list er width device er baire
+         //    chole jay, tai list ta nijer div e, filter box er soman width e ──
+         function syncFilterLabels() {
+             document.querySelectorAll('.filter-item select').forEach(function (sel) {
+                 const btn = sel.parentElement.querySelector('.filter-btn-label');
+                 if (btn && sel.selectedOptions[0]) btn.textContent = sel.selectedOptions[0].textContent;
+             });
+         }
+
+         function closeFilterMenus(except) {
+             document.querySelectorAll('.filter-menu').forEach(function (m) {
+                 if (m !== except) m.style.display = 'none';
+             });
+         }
+
+         document.querySelectorAll('.filter-item select').forEach(function (sel) {
+             const wrap = sel.parentElement;
+             sel.style.display = 'none';
+
+             const btn = document.createElement('button');
+             btn.type = 'button';
+             btn.className = 'w-full max-w-full text-left bg-transparent text-sm font-light text-gray-700 py-3 md:py-4 pr-10 pl-4 sm:pl-6 cursor-pointer outline-none';
+             btn.style.border = 'none';
+             btn.innerHTML = '<span class="filter-btn-label"></span>';
+             wrap.insertBefore(btn, sel.nextSibling);
+
+             const menu = document.createElement('div');
+             menu.className = 'filter-menu';
+             menu.style.cssText = 'display:none;position:absolute;left:0;right:0;top:100%;z-index:50;background:#fff;border:1px solid #c8c0b4;box-shadow:0 12px 30px rgba(0,0,0,.12);max-height:260px;overflow-y:auto;box-sizing:border-box;';
+             wrap.appendChild(menu);
+
+             btn.addEventListener('click', function (e) {
+                 e.stopPropagation();
+                 const opening = menu.style.display === 'none';
+                 closeFilterMenus(menu);
+                 if (!opening) { menu.style.display = 'none'; return; }
+                 menu.innerHTML = '';
+                 Array.from(sel.options).forEach(function (opt) {
+                     const item = document.createElement('button');
+                     item.type = 'button';
+                     item.textContent = opt.textContent;
+                     item.style.cssText = 'display:block;width:100%;text-align:left;background:' +
+                         (opt.value === sel.value ? '#f3efe8' : '#fff') +
+                         ';border:none;padding:10px 16px;font-size:14px;font-weight:300;color:#374151;cursor:pointer;white-space:normal;word-break:break-word;';
+                     item.addEventListener('click', function () {
+                         sel.value = opt.value;
+                         menu.style.display = 'none';
+                         applyFilters();
+                     });
+                     menu.appendChild(item);
+                 });
+                 menu.style.display = 'block';
+             });
+         });
+
+         document.addEventListener('click', function () { closeFilterMenus(null); });
+
          // ── Page load-এ প্রথমবার ড্রপডাউন ও গ্রিড সিঙ্ক করা ──
          updateLocationDropdown();
          renderGrid();
+         syncFilterLabels();
      </script>
  @endpush
