@@ -83,10 +83,10 @@
              <div class="filter-bar flex flex-col sm:flex-row">
 
                  {{-- Status --}}
-                 <div class="filter-item flex-1 relative">
+                 <div class="filter-item flex-1 relative min-w-0">
                      <label for="filterStatus" class="sr-only">Filter by Status</label>
                      <select id="filterStatus" onchange="applyFilters()"
-                         class="w-full bg-transparent appearance-none text-sm font-light text-gray-700 py-3 md:py-4 pr-10 pl-4 sm:pl-6 cursor-pointer outline-none"
+                         class="w-full max-w-full truncate bg-transparent appearance-none text-sm font-light text-gray-700 py-3 md:py-4 pr-10 pl-4 sm:pl-6 cursor-pointer outline-none"
                          style="border:none;">
                          <option value="all">All Status</option>
                          <option value="upcoming">Upcoming</option>
@@ -102,10 +102,10 @@
                  </div>
 
                  {{-- Type --}}
-                 <div class="filter-item flex-1 relative">
+                 <div class="filter-item flex-1 relative min-w-0">
                      <label for="filterType" class="sr-only">Filter by Type</label>
                      <select id="filterType" onchange="applyFilters()"
-                         class="w-full bg-transparent appearance-none text-sm font-light text-gray-700 py-3 md:py-4 pr-10 pl-4 sm:pl-6 cursor-pointer outline-none"
+                         class="w-full max-w-full truncate bg-transparent appearance-none text-sm font-light text-gray-700 py-3 md:py-4 pr-10 pl-4 sm:pl-6 cursor-pointer outline-none"
                          style="border:none;">
                          <option value="all">All Types</option>
                          <option value="residential">Residential</option>
@@ -120,10 +120,10 @@
                  </div>
 
                  {{-- Location --}}
-                 <div class="filter-item flex-1 relative">
+                 <div class="filter-item flex-1 relative min-w-0">
                      <label for="filterLocation" class="sr-only">Filter by Location</label>
                      <select id="filterLocation" onchange="applyFilters()"
-                         class="w-full bg-transparent appearance-none text-sm font-light text-gray-700 py-3 md:py-4 pr-10 pl-4 sm:pl-6 cursor-pointer outline-none"
+                         class="w-full max-w-full truncate bg-transparent appearance-none text-sm font-light text-gray-700 py-3 md:py-4 pr-10 pl-4 sm:pl-6 cursor-pointer outline-none"
                          style="border:none;">
                          <option value="all">All Locations</option>
                          @foreach ($projectLocations as $loc)
@@ -159,21 +159,21 @@
                          class="block group" data-id="{{ $p['id'] }}"
                          @if ($loop->index >= 8) style="display:none" @endif>
                          <div class="group cursor-pointer pl-4 md:pl-0">
-                             <div class="overflow-hidden mb-4 aspect-[4/5] w-full" style="position:relative;">
+                             <div class="overflow-hidden mb-4 aspect-[4/3] md:aspect-[4/5] w-full" style="position:relative;">
                                  @if ($p['sold_out'])
-                                     <span style="position:absolute;top:12px;left:12px;z-index:2;background:#b91c1c;color:#fff;font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;padding:5px 12px;border-radius:3px;">Sold Out</span>
+                                     <span class="absolute top-2 left-2 md:top-3 md:left-3 z-[2] text-white text-[10px] md:text-xs font-semibold tracking-[.08em] uppercase px-2 py-1 md:px-3 md:py-[5px] rounded-[3px] whitespace-nowrap" style="background:#b91c1c;">Sold Out</span>
                                  @elseif (($p['availability'] ?? '') === 'available')
-                                     <span style="position:absolute;top:12px;left:12px;z-index:2;background:#3d89ff;color:#fff;font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;padding:5px 12px;border-radius:3px;max-width:calc(100% - 24px);">{{ ($p['availability_text'] ?? '') !== '' ? $p['availability_text'] : 'Available' }}</span>
+                                     <span class="absolute top-2 left-2 md:top-3 md:left-3 z-[2] text-white text-[10px] md:text-xs font-semibold tracking-[.08em] uppercase px-2 py-1 md:px-3 md:py-[5px] rounded-[3px]" style="background:#3d89ff;max-width:calc(100% - 16px);">{{ ($p['availability_text'] ?? '') !== '' ? $p['availability_text'] : 'Available' }}</span>
                                  @elseif (($p['availability'] ?? '') === 'limited-units-available')
-                                     <span style="position:absolute;top:12px;left:12px;z-index:2;background:#3d89ff;color:#fff;font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;padding:5px 12px;border-radius:3px;">Limited Units Available</span>
+                                     <span class="absolute top-2 left-2 md:top-3 md:left-3 z-[2] text-white text-[10px] md:text-xs font-semibold tracking-[.08em] uppercase px-2 py-1 md:px-3 md:py-[5px] rounded-[3px] whitespace-nowrap" style="background:#3d89ff;"><span class="md:hidden">Limited Units</span><span class="hidden md:inline">Limited Units Available</span></span>
                                  @endif
                                  <img src="{{ $p['img'] }}" alt="{{ $cardTitle }}" title="Photo: {{ $cardTitle }}" loading="lazy"
                                      class="w-full h-full object-cover transition-transform duration-700 ease-in-out group-hover:scale-105"
                                      onerror="this.parentElement.style.background='#c8bfb0'; this.style.display='none';" />
                              </div>
                              <div class="px-2 md:px-0">
-                                 <h3 class="text-lg md:text-xl font-medium text-gray-900">{{ $cardTitle }}</h3>
-                                 <p class="text-sm text-gray-500 mt-1">{{ html_entity_decode($p['location'] ?? '', ENT_QUOTES | ENT_HTML5, 'UTF-8') }}</p>
+                                 <h3 class="text-base md:text-xl font-medium text-gray-900">{{ $cardTitle }}</h3>
+                                 <p class="text-xs md:text-sm text-gray-500 mt-1">{{ html_entity_decode($p['location'] ?? '', ENT_QUOTES | ENT_HTML5, 'UTF-8') }}</p>
                              </div>
                          </div>
                      </a>
@@ -327,6 +327,7 @@
 
              visibleCount = PER_PAGE;
              renderGrid();
+             syncFilterLabels();
          }
 
          // ── Load More ──
@@ -335,8 +336,66 @@
              renderGrid();
          }
 
+         // ── Custom filter dropdown: native select list er width device er baire
+         //    chole jay, tai list ta nijer div e, filter box er soman width e ──
+         function syncFilterLabels() {
+             document.querySelectorAll('.filter-item select').forEach(function (sel) {
+                 const btn = sel.parentElement.querySelector('.filter-btn-label');
+                 if (btn && sel.selectedOptions[0]) btn.textContent = sel.selectedOptions[0].textContent;
+             });
+         }
+
+         function closeFilterMenus(except) {
+             document.querySelectorAll('.filter-menu').forEach(function (m) {
+                 if (m !== except) m.style.display = 'none';
+             });
+         }
+
+         document.querySelectorAll('.filter-item select').forEach(function (sel) {
+             const wrap = sel.parentElement;
+             sel.style.display = 'none';
+
+             const btn = document.createElement('button');
+             btn.type = 'button';
+             btn.className = 'w-full max-w-full text-left bg-transparent text-sm font-light text-gray-700 py-3 md:py-4 pr-10 pl-4 sm:pl-6 cursor-pointer outline-none';
+             btn.style.border = 'none';
+             btn.innerHTML = '<span class="filter-btn-label"></span>';
+             wrap.insertBefore(btn, sel.nextSibling);
+
+             const menu = document.createElement('div');
+             menu.className = 'filter-menu';
+             menu.style.cssText = 'display:none;position:absolute;left:0;right:0;top:100%;z-index:50;background:#fff;border:1px solid #c8c0b4;box-shadow:0 12px 30px rgba(0,0,0,.12);max-height:260px;overflow-y:auto;box-sizing:border-box;';
+             wrap.appendChild(menu);
+
+             btn.addEventListener('click', function (e) {
+                 e.stopPropagation();
+                 const opening = menu.style.display === 'none';
+                 closeFilterMenus(menu);
+                 if (!opening) { menu.style.display = 'none'; return; }
+                 menu.innerHTML = '';
+                 Array.from(sel.options).forEach(function (opt) {
+                     const item = document.createElement('button');
+                     item.type = 'button';
+                     item.textContent = opt.textContent;
+                     item.style.cssText = 'display:block;width:100%;text-align:left;background:' +
+                         (opt.value === sel.value ? '#f3efe8' : '#fff') +
+                         ';border:none;padding:10px 16px;font-size:14px;font-weight:300;color:#374151;cursor:pointer;white-space:normal;word-break:break-word;';
+                     item.addEventListener('click', function () {
+                         sel.value = opt.value;
+                         menu.style.display = 'none';
+                         applyFilters();
+                     });
+                     menu.appendChild(item);
+                 });
+                 menu.style.display = 'block';
+             });
+         });
+
+         document.addEventListener('click', function () { closeFilterMenus(null); });
+
          // ── Page load-এ প্রথমবার ড্রপডাউন ও গ্রিড সিঙ্ক করা ──
          updateLocationDropdown();
          renderGrid();
+         syncFilterLabels();
      </script>
  @endpush
