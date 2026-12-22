@@ -85,11 +85,20 @@
                                     <div class="col-md-3 mb-3">
                                         <label class="form-label small">Project Status</label>
                                         @php
-                                            $knownStatuses = ['ongoing', 'upcoming', 'complete', 'available', 'limited-units-available', 'sold-out'];
-                                            $currentStatus = !empty($extra['sold_out']) ? 'sold-out' : ($extra['status'] ?? '');
+                                            $knownStatuses = ['ongoing', 'upcoming', 'complete'];
+                                            $knownAvailability = ['available', 'limited-units-available', 'sold-out'];
+                                            $rawStatus = $extra['status'] ?? '';
+                                            // Old records kept Available/Sold Out inside status, or only the sold_out flag.
+                                            $currentAvailability = $extra['availability']
+                                                ?? (in_array($rawStatus, $knownAvailability, true)
+                                                    ? $rawStatus
+                                                    : (!empty($extra['sold_out']) ? 'sold-out' : ''));
+                                            $currentStatus = in_array($rawStatus, $knownAvailability, true) ? '' : $rawStatus;
                                             $isCustomStatus = $currentStatus !== '' && !in_array($currentStatus, $knownStatuses, true);
+                                            $isCustomAvailability = $currentAvailability !== '' && !in_array($currentAvailability, $knownAvailability, true);
                                         @endphp
                                             <select name="extra_status" id="extraStatus" class="form-select form-select-sm">
+                                                <option value="" {{ $currentStatus === '' ? 'selected' : '' }}>-- Select --</option>
                                                 <option value="ongoing"
                                                     {{ $currentStatus === 'ongoing' ? 'selected' : '' }}>Ongoing
                                                 </option>
@@ -98,15 +107,6 @@
                                                 </option>
                                                 <option value="complete"
                                                     {{ $currentStatus === 'complete' ? 'selected' : '' }}>Complete
-                                                </option>
-                                                <option value="available"
-                                                    {{ $currentStatus === 'available' ? 'selected' : '' }}>Available
-                                                </option>
-                                                <option value="limited-units-available"
-                                                    {{ $currentStatus === 'limited-units-available' ? 'selected' : '' }}>Limited Units Available
-                                                </option>
-                                                <option value="sold-out"
-                                                    {{ $currentStatus === 'sold-out' ? 'selected' : '' }}>Sold Out
                                                 </option>
                                             </select>
                                         <button type="button" class="btn btn-sm btn-outline-success w-100 mt-2"
@@ -117,6 +117,30 @@
                                                 value="{{ $isCustomStatus ? $currentStatus : '' }}"
                                                 placeholder="Custom status, e.g. Ready to Move">
                                             <small class="text-muted">Custom status likhle dropdown er bodle etai show korbe.</small>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-3 mb-3">
+                                        <label class="form-label small">Project Availability</label>
+                                            <select name="extra_availability" id="extraAvailability" class="form-select form-select-sm">
+                                                <option value="" {{ $currentAvailability === '' ? 'selected' : '' }}>-- Select --</option>
+                                                <option value="available"
+                                                    {{ $currentAvailability === 'available' ? 'selected' : '' }}>Available
+                                                </option>
+                                                <option value="limited-units-available"
+                                                    {{ $currentAvailability === 'limited-units-available' ? 'selected' : '' }}>Limited Units Available
+                                                </option>
+                                                <option value="sold-out"
+                                                    {{ $currentAvailability === 'sold-out' ? 'selected' : '' }}>Sold Out
+                                                </option>
+                                            </select>
+                                        <button type="button" class="btn btn-sm btn-outline-success w-100 mt-2"
+                                            onclick="toggleCustomAvailability()">+ Add Availability</button>
+                                        <div id="customAvailabilityRow" class="mt-2" style="display:{{ $isCustomAvailability ? 'block' : 'none' }};">
+                                            <input type="text" name="extra_custom_availability" id="extraCustomAvailability"
+                                                class="form-control form-control-sm" maxlength="80"
+                                                value="{{ $isCustomAvailability ? $currentAvailability : '' }}"
+                                                placeholder="Custom availability, e.g. Booking Open">
+                                            <small class="text-muted">Custom availability likhle dropdown er bodle etai show korbe.</small>
                                         </div>
                                     </div>
                                     <div class="col-md-6 mb-3">
@@ -644,6 +668,19 @@
         function toggleCustomStatus() {
             const row = document.getElementById('customStatusRow');
             const input = document.getElementById('extraCustomStatus');
+            const opening = row.style.display === 'none';
+            row.style.display = opening ? 'block' : 'none';
+            if (opening) {
+                input.focus();
+            } else {
+                input.value = '';
+            }
+        }
+
+        // ── Custom project availability ────────────────────────────
+        function toggleCustomAvailability() {
+            const row = document.getElementById('customAvailabilityRow');
+            const input = document.getElementById('extraCustomAvailability');
             const opening = row.style.display === 'none';
             row.style.display = opening ? 'block' : 'none';
             if (opening) {

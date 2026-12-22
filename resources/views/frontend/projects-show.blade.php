@@ -261,19 +261,32 @@
                              </div>
                          @endif
 
-                         @if (!empty($extra['status']) || !empty($extra['sold_out']))
-                             @php
-                                 $statusLabels = ['ongoing' => 'Ongoing', 'upcoming' => 'Upcoming', 'complete' => 'Complete', 'available' => 'Available', 'limited-units-available' => 'Limited Units Available', 'sold-out' => 'Sold Out'];
-                                 $statusLabel = $statusLabels[strtolower(trim($extra['status'] ?? ''))] ?? ($extra['status'] ?? '');
-                             @endphp
+                         @php
+                             $statusLabels = ['ongoing' => 'Ongoing', 'upcoming' => 'Upcoming', 'complete' => 'Complete'];
+                             $availabilityLabels = ['available' => 'Available', 'limited-units-available' => 'Limited Units Available', 'sold-out' => 'Sold Out'];
+                             $rawStatus = trim($extra['status'] ?? '');
+                             // Old records kept Available/Sold Out inside status, or only the sold_out flag.
+                             $availability = trim($extra['availability'] ?? '');
+                             if ($availability === '' && isset($availabilityLabels[strtolower($rawStatus)])) {
+                                 $availability = strtolower($rawStatus);
+                             }
+                             if ($availability === '' && !empty($extra['sold_out'])) {
+                                 $availability = 'sold-out';
+                             }
+                             $statusValue = isset($availabilityLabels[strtolower($rawStatus)]) ? '' : $rawStatus;
+                             $statusLabel = $statusLabels[strtolower($statusValue)] ?? $statusValue;
+                             $availabilityLabel = $availabilityLabels[strtolower($availability)] ?? $availability;
+                         @endphp
+                         @if ($statusLabel !== '')
                              <div class="flex gap-8 py-4" style="border-bottom:1px solid #e0dbd4;">
                                  <p class="text-sm font-light text-gray-500 w-40 flex-shrink-0">Status</p>
-                                 <p class="text-sm font-light text-gray-700">
-                                     {{ $statusLabel }}
-                                     @if (!empty($extra['sold_out']) && strtolower(trim($extra['status'] ?? '')) !== 'sold-out')
-                                         <span style="display:inline-block;margin-left:{{ !empty($extra['status']) ? '8px' : '0' }};background:#b91c1c;color:#fff;font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;padding:3px 10px;border-radius:3px;vertical-align:middle;">Sold Out</span>
-                                     @endif
-                                 </p>
+                                 <p class="text-sm font-light text-gray-700">{{ $statusLabel }}</p>
+                             </div>
+                         @endif
+                         @if ($availabilityLabel !== '')
+                             <div class="flex gap-8 py-4" style="border-bottom:1px solid #e0dbd4;">
+                                 <p class="text-sm font-light text-gray-500 w-40 flex-shrink-0">Availability</p>
+                                 <p class="text-sm font-light text-gray-700">{{ $availabilityLabel }}</p>
                              </div>
                          @endif
 

@@ -15,28 +15,31 @@ class ContentController extends Controller
      */
     private const PLAIN_EXTRA_TYPES = ['settings', 'social'];
 
-    /** Project status: a custom status typed in admin wins over the dropdown. */
-    private function projectStatus(Request $request): ?string
+    /** A custom value typed in admin wins over its dropdown. */
+    private function projectExtraValue(Request $request, string $dropdown, string $customField): ?string
     {
-        $custom = trim((string) $request->input('extra_custom_status', ''));
+        $custom = trim((string) $request->input($customField, ''));
         if ($custom !== '') {
             return mb_substr($custom, 0, 80);
         }
 
-        $status = trim((string) $request->input('extra_status', ''));
-        return $status !== '' ? $status : null;
+        $value = trim((string) $request->input($dropdown, ''));
+        return $value !== '' ? $value : null;
     }
 
-    /** Project facing: a custom facing typed in admin wins over the dropdown. */
+    private function projectStatus(Request $request): ?string
+    {
+        return $this->projectExtraValue($request, 'extra_status', 'extra_custom_status');
+    }
+
+    private function projectAvailability(Request $request): ?string
+    {
+        return $this->projectExtraValue($request, 'extra_availability', 'extra_custom_availability');
+    }
+
     private function projectFacing(Request $request): ?string
     {
-        $custom = trim((string) $request->input('extra_custom_facing', ''));
-        if ($custom !== '') {
-            return mb_substr($custom, 0, 80);
-        }
-
-        $facing = trim((string) $request->input('extra_facing', ''));
-        return $facing !== '' ? $facing : null;
+        return $this->projectExtraValue($request, 'extra_facing', 'extra_custom_facing');
     }
 
     public function store(Request $request)
@@ -83,7 +86,8 @@ class ContentController extends Controller
 
         $extra = json_encode([
             'status'          => $this->projectStatus($request),
-            'sold_out'        => $this->projectStatus($request) === 'sold-out',
+            'availability'    => $this->projectAvailability($request),
+            'sold_out'        => $this->projectAvailability($request) === 'sold-out',
             'size'            => $sizeValue,
             'building_height' => $request->input('extra_height'),
             'facing'          => $this->projectFacing($request),
@@ -286,7 +290,8 @@ class ContentController extends Controller
 
         $extra = json_encode([
             'status'          => $this->projectStatus($request),
-            'sold_out'        => $this->projectStatus($request) === 'sold-out',
+            'availability'    => $this->projectAvailability($request),
+            'sold_out'        => $this->projectAvailability($request) === 'sold-out',
             'size'            => $sizeValue,
             'building_height' => $request->input('extra_height'),
             'facing'          => $this->projectFacing($request),

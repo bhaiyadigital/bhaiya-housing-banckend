@@ -352,6 +352,18 @@ class WebController extends Controller
             ->get()
             ->map(function ($p) {
                 $slug = !empty($p->name) ? $p->name : $p->id;
+                $extra = $this->projectExtra($p);
+                $rawStatus = strtolower(trim($extra['status'] ?? ''));
+                $availabilityValues = ['available', 'limited-units-available', 'sold-out'];
+                // Old records kept Available/Sold Out inside status, or only the sold_out flag.
+                $availability = strtolower(trim($extra['availability'] ?? ''));
+                if ($availability === '' && in_array($rawStatus, $availabilityValues, true)) {
+                    $availability = $rawStatus;
+                }
+                if ($availability === '' && !empty($extra['sold_out'])) {
+                    $availability = 'sold-out';
+                }
+                $status = in_array($rawStatus, $availabilityValues, true) ? '' : $rawStatus;
 
                 return [
                     'id'       => $p->id,
@@ -359,8 +371,9 @@ class WebController extends Controller
                     'type'     => strtolower($p->short ?? ''),
                     'location' => $p->location ?? '',
                     'img'      => $p->img_path ? asset(\App\Support\ImageOptimizer::small($p->img_path)) : asset('frontend/images/building.webp'),
-                    'status'   => strtolower($this->projectExtra($p)['status'] ?? 'ongoing'),
-                    'sold_out' => !empty($this->projectExtra($p)['sold_out']) || strtolower($this->projectExtra($p)['status'] ?? '') === 'sold-out',
+                    'status'       => $status,
+                    'availability' => $availability,
+                    'sold_out'     => $availability === 'sold-out',
 
                     'url'      => route('projects.show', ['name' => $slug]),
                 ];
