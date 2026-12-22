@@ -165,7 +165,7 @@
                                  @elseif (($p['availability'] ?? '') === 'available')
                                      <span class="absolute top-2 left-2 md:top-3 md:left-3 z-[2] text-white text-[10px] md:text-xs font-semibold tracking-[.08em] uppercase px-2 py-1 md:px-3 md:py-[5px] rounded-[3px]" style="background:#3d89ff;max-width:calc(100% - 16px);">{{ ($p['availability_text'] ?? '') !== '' ? $p['availability_text'] : 'Available' }}</span>
                                  @elseif (($p['availability'] ?? '') === 'limited-units-available')
-                                     <span class="absolute top-2 left-2 md:top-3 md:left-3 z-[2] text-white text-[10px] md:text-xs font-semibold tracking-[.08em] uppercase px-2 py-1 md:px-3 md:py-[5px] rounded-[3px] whitespace-nowrap" style="background:#3d89ff;">Limited Units Available</span>
+                                     <span class="absolute top-2 left-2 md:top-3 md:left-3 z-[2] text-white text-[10px] md:text-xs font-semibold tracking-[.08em] uppercase px-2 py-1 md:px-3 md:py-[5px] rounded-[3px] whitespace-nowrap" style="background:#3d89ff;"><span class="md:hidden">Limited Units</span><span class="hidden md:inline">Limited Units Available</span></span>
                                  @endif
                                  <img src="{{ $p['img'] }}" alt="{{ $cardTitle }}" title="Photo: {{ $cardTitle }}" loading="lazy"
                                      class="w-full h-full object-cover transition-transform duration-700 ease-in-out group-hover:scale-105"
