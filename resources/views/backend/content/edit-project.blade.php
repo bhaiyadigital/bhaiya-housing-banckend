@@ -160,14 +160,30 @@
                                     </div>
                                     <div class="col-md-3 mb-3">
                                         <label class="form-label small">Facing</label>
-                                        <select name="extra_facing" id="extraFacing" class="form-select form-select-sm">
-                                            <option value="">-- Select --</option>
-                                            @foreach (['North', 'South', 'East', 'West', 'North-East', 'North-West'] as $dir)
-                                                <option value="{{ $dir }}"
-                                                    {{ ($extra['facing'] ?? '') === $dir ? 'selected' : '' }}>
-                                                    {{ $dir }}</option>
-                                            @endforeach
-                                        </select>
+                                        @php
+                                            $knownFacings = ['North', 'South', 'East', 'West', 'North-East', 'North-West'];
+                                            $currentFacing = $extra['facing'] ?? '';
+                                            $isCustomFacing = $currentFacing !== '' && !in_array($currentFacing, $knownFacings, true);
+                                        @endphp
+                                        <div class="d-flex gap-2 align-items-center">
+                                            <select name="extra_facing" id="extraFacing" class="form-select form-select-sm">
+                                                <option value="">-- Select --</option>
+                                                @foreach ($knownFacings as $dir)
+                                                    <option value="{{ $dir }}"
+                                                        {{ $currentFacing === $dir ? 'selected' : '' }}>
+                                                        {{ $dir }}</option>
+                                                @endforeach
+                                            </select>
+                                            <button type="button" class="btn btn-sm btn-outline-success"
+                                                onclick="toggleCustomFacing()" title="Add custom facing">+</button>
+                                        </div>
+                                        <div id="customFacingRow" class="mt-2" style="display:{{ $isCustomFacing ? 'block' : 'none' }};">
+                                            <input type="text" name="extra_custom_facing" id="extraCustomFacing"
+                                                class="form-control form-control-sm" maxlength="80"
+                                                value="{{ $isCustomFacing ? $currentFacing : '' }}"
+                                                placeholder="Custom facing, e.g. South-East">
+                                            <small class="text-muted">Custom facing likhle dropdown er bodle etai show korbe.</small>
+                                        </div>
                                     </div>
                                     <div class="col-md-6 mb-3">
                                         <label class="form-label small">Google Map Embed URL</label>
@@ -638,6 +654,19 @@
         function toggleCustomStatus() {
             const row = document.getElementById('customStatusRow');
             const input = document.getElementById('extraCustomStatus');
+            const opening = row.style.display === 'none';
+            row.style.display = opening ? 'block' : 'none';
+            if (opening) {
+                input.focus();
+            } else {
+                input.value = '';
+            }
+        }
+
+        // ── Custom project facing ──────────────────────────────────
+        function toggleCustomFacing() {
+            const row = document.getElementById('customFacingRow');
+            const input = document.getElementById('extraCustomFacing');
             const opening = row.style.display === 'none';
             row.style.display = opening ? 'block' : 'none';
             if (opening) {

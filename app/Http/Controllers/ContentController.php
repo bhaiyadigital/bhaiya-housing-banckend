@@ -27,6 +27,18 @@ class ContentController extends Controller
         return $status !== '' ? $status : null;
     }
 
+    /** Project facing: a custom facing typed in admin wins over the dropdown. */
+    private function projectFacing(Request $request): ?string
+    {
+        $custom = trim((string) $request->input('extra_custom_facing', ''));
+        if ($custom !== '') {
+            return mb_substr($custom, 0, 80);
+        }
+
+        $facing = trim((string) $request->input('extra_facing', ''));
+        return $facing !== '' ? $facing : null;
+    }
+
     public function store(Request $request)
     {
 
@@ -74,7 +86,7 @@ class ContentController extends Controller
             'sold_out'        => $request->boolean('extra_sold_out') || $this->projectStatus($request) === 'sold-out',
             'size'            => $sizeValue,
             'building_height' => $request->input('extra_height'),
-            'facing'          => $request->input('extra_facing'),
+            'facing'          => $this->projectFacing($request),
             'featured'        => $request->input('extra_featured') == 'true',
             'map_url'         => $request->input('extra_map'),
 
@@ -277,7 +289,7 @@ class ContentController extends Controller
             'sold_out'        => $request->boolean('extra_sold_out') || $this->projectStatus($request) === 'sold-out',
             'size'            => $sizeValue,
             'building_height' => $request->input('extra_height'),
-            'facing'          => $request->input('extra_facing'),
+            'facing'          => $this->projectFacing($request),
             'featured'        => $request->input('extra_featured') === 'true',
             'map_url'         => $request->input('extra_map'),
 
